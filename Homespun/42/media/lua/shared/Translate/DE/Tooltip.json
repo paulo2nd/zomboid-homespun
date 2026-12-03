@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Geschnitzter Holzverbinder. Ersetzt Nägel bei einfachen Holzbauten (Tischlerei Stufe 1). Nägel funktionieren weiterhin.",
+    "Tooltip_HS_TallowTorch": "Brennt mit Talg. Funktioniert nur brennend in der Hand: erlischt beim Ablegen. Kann Brennöfen anzünden. Nicht nachfüllbar; stelle eine neue her.",
+    "Tooltip_HS_DoorParts": "Ersetzt das Metallteil bei der Holztür Stufe 1 und beim Holzzauntor. Eine Tür mit Holzgriff hat keinen Schlüssel.",
+    "Tooltip_HS_BoneShears": "Schneidet Stoff und Leder wie eine Schere, nutzt sich aber schnell ab. Mit Leim reparieren.",
+    "Tooltip_HS_Tallow": "Ausgelassenes Tierfett. Für Fackeln, Kerzen, versiegelte Deckel, getränkte Schnur und Lederfeldflaschen.",
+    "Tooltip_HS_AnimalFat": "Rohes Fett vom Schlachten. Neben offenem Feuer zu Talg auslassen. Verdirbt wie Fleisch.",
+    "Tooltip_HS_WoodenWedge": "Wird mit einem Vorschlaghammer zum Spalten von Stämmen eingeschlagen. Nutzt sich schnell ab.",
+    "Tooltip_HS_RoughPlank": "Hälfte eines gespaltenen Stamms. Zu einem Brett schnitzen.",
+    "Tooltip_HS_ClayCookingPot": "Fasst 1 L. Suppen und Eintöpfe über dem Feuer kochen.",
+    "Tooltip_HS_SealedLid": "Einweg-Deckel zum Einmachen.",
+    "Tooltip_HS_HideGlue": "Repariert Werkzeuge, die Leim annehmen, verbraucht aber mehr als gekaufter Leim.",
+    "Tooltip_HS_TreatedTwine": "Geflochtene, mit Talg gefettete Schnur. Ersetzt Draht beim Fischernetz.",
+    "Tooltip_HS_TallowCandle": "Schwächer und kurzlebiger als eine gekaufte Kerze.",
+    "Tooltip_HS_LeatherCanteen": "Fasst 0,4 L Wasser. Kann nicht erhitzt werden."
+}

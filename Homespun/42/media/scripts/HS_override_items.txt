@@ -1,0 +1,36 @@
+/*
+  Revistas vanilla redeclaradas inteiras (copia de vanilla-ref/items/literature.txt), so com a nossa receita
+  acrescentada em LearnedRecipes: a revista que ensina a receita original ensina tambem a versao Homespun.
+*/
+module Base
+{
+    item FarmingMag5
+    {
+        DisplayCategory = RecipeResource,
+        Weight = 0.5,
+        ItemType = base:literature,
+        Icon = MagazineFarming5,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = MakeJar;HS_MakeJarSealed,
+        StaticModel = Magazine,
+        WorldStaticModel = MagazineFarming5,
+        Tags = base:magazine,
+        OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
+    }
+
+    item FishingMag2
+    {
+        DisplayCategory = RecipeResource,
+        ItemType = base:literature,
+        Weight = 0.5,
+        Icon = MagazineFish2,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = MakeFishingNet;GetWireBack;HS_MakeFishingNetTwine,
+        StaticModel = Magazine,
+        WorldStaticModel = MagazineFish2Ground,
+        Tags = base:magazine,
+        OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
+    }
+}

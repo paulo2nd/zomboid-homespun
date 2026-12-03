@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Veistetty puukiinnike. Korvaa naulat yksinkertaisissa puurakennelmissa (puusepäntyö taso 1). Naulat toimivat edelleen.",
+    "Tooltip_HS_TallowTorch": "Polttaa talia. Toimii vain palavana ja kädessä: sammuu, kun sen laittaa pois. Voi sytyttää polttouunin. Ei voi täyttää; tee uusi.",
+    "Tooltip_HS_DoorParts": "Korvaa metalliosan tason 1 puuovessa ja puisessa aidan portissa. Puukahvalla tehdyssä ovessa ei ole avainta.",
+    "Tooltip_HS_BoneShears": "Leikkaa kangasta ja nahkaa kuin sakset, mutta kuluu nopeasti. Korjataan liimalla.",
+    "Tooltip_HS_Tallow": "Sulatettua eläinrasvaa. Soihtuihin, kynttilöihin, sinetöityihin kansiin, käsiteltyyn naruun ja nahkaisiin kenttäpulloihin.",
+    "Tooltip_HS_AnimalFat": "Raakaa rasvaa teurastuksesta. Sulata taliksi avotulen ääressä. Pilaantuu kuin liha.",
+    "Tooltip_HS_WoodenWedge": "Lyödään moukarilla tukin halkaisemiseksi. Kuluu nopeasti.",
+    "Tooltip_HS_RoughPlank": "Puolikas halkaistusta tukista. Veistä siitä lauta.",
+    "Tooltip_HS_ClayCookingPot": "Vetää 1 l. Keitä keittoja ja muhennoksia tulella.",
+    "Tooltip_HS_SealedLid": "Kertakäyttöinen kansi säilöntään.",
+    "Tooltip_HS_HideGlue": "Korjaa liimalla korjattavia työkaluja, mutta kuluttaa enemmän kuin kaupan liima.",
+    "Tooltip_HS_TreatedTwine": "Talilla rasvattu punottu naru. Korvaa rautalangan kalaverkossa.",
+    "Tooltip_HS_TallowCandle": "Valaisee heikommin ja palaa lyhyemmän aikaa kuin kaupan kynttilä.",
+    "Tooltip_HS_LeatherCanteen": "Vetää 0,4 l vettä. Ei voi lämmittää."
+}

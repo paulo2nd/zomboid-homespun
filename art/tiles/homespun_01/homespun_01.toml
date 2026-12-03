@@ -1,0 +1,20 @@
+[homespun_01_0]
+pos = [0, 0]
+size = [128, 256]
+
+[homespun_01_1]
+pos = [128, 0]
+size = [128, 256]
+
+[homespun_01_2]
+pos = [256, 0]
+size = [128, 256]
+
+[homespun_01_3]
+pos = [384, 0]
+size = [128, 256]
+
+[homespun_01_4]
+pos = [512, 0]
+size = [128, 256]
+

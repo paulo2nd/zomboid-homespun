@@ -1,0 +1,364 @@
+module Homespun
+{
+    /* Cavilha de madeira: substituto do prego. Sempre aceita junto com Base.Nails, nunca no lugar dele. */
+    item HS_WoodenPeg
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = HS_WoodenPeg,
+        Tooltip = Tooltip_HS_WoodenPeg,
+        StaticModel = Homespun.HS_WoodenPeg,
+        WorldStaticModel = Homespun.HS_WoodenPeg,
+        count = 5,
+    }
+
+    /* ---- Lote 1: fogo (ficha 06) ---- */
+
+    /* Gordura crua do abate. Perece como carne. Sai do esquartejamento (lua/shared/HS_AnimalFat.lua). */
+    item HS_AnimalFat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.3,
+        Icon = HS_AnimalFat,
+        Tooltip = Tooltip_HS_AnimalFat,
+        FoodType = NoExplicit,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -10.0,
+        UnhappyChange = 20,
+        Calories = 900.0,
+        Carbohydrates = 0.0,
+        Lipids = 100.0,
+        Proteins = 0.0,
+        StaticModel = Homespun.HS_AnimalFat,
+        WorldStaticModel = Homespun.HS_AnimalFat,
+    }
+
+    /* Sebo derretido: nao perece. Combustivel da tocha, selante (tampa) e trato do twine. */
+    item HS_Tallow
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = HS_Tallow,
+        Tooltip = Tooltip_HS_Tallow,
+        StaticModel = Homespun.HS_Tallow,
+        WorldStaticModel = Homespun.HS_Tallow,
+    }
+
+    /* Tocha apagada: guarda a carga. unlitlantern = o jogo trata como lampiao apagado. */
+    item HS_TallowTorch
+    {
+        DisplayCategory = LightSource,
+        ItemType = base:drainable,
+        Weight = 0.4,
+        Icon = HS_TallowTorch,
+        Tooltip = Tooltip_HS_TallowTorch,
+        UseDelta = 0.006,
+        cantBeConsolided = true,
+        UseWhileEquipped = false,
+        primaryAnimMask = HoldingUmbrellaRight,
+        secondaryAnimMask = HoldingUmbrellaLeft,
+        StaticModel = Homespun.HS_TallowTorch_Hand,
+        WorldStaticModel = Homespun.HS_TallowTorch,
+        Tags = base:unlitlantern,
+        DoubleClickRecipe = HS_LightTallowTorch,
+    }
+
+    /* Tocha acesa. Mais fraca que isqueiro/lampiao: gasta o dobro da vela (UseDelta). Luz entre a vela (5 / 1.2) e o lampiao (15 / 1.5).
+       Nao recarrega (Paulo, 2026-12-02): quando a carga acaba ela some e e preciso fazer outra.
+       startfire = vale nos 26 fornos sem sobrescrever nada. litlantern = o jogo apaga ao tirar da mao
+       (ISInventoryPaneContextMenu.unequipItem / troca de arma -> ISHurricaneLanternExtinguish -> ReplaceOnExtinguish).
+       primary/secondaryAnimMask (pose do guarda-chuva, cabo vertical; HandTorch usa HoldingTorch): sem eles o item nao aparece na mao
+       (a vela vanilla, que nao tem, tambem nao aparece; teste do Paulo, 2026-12-02). */
+    item HS_TallowTorchLit
+    {
+        DisplayCategory = LightSource,
+        ItemType = base:drainable,
+        Weight = 0.4,
+        Icon = HS_TallowTorchLit,
+        Tooltip = Tooltip_HS_TallowTorch,
+        ActivatedItem = false,
+        LightDistance = 11,
+        LightStrength = 1.4,
+        TorchCone = false,
+        UseDelta = 0.006,
+        cantBeConsolided = true,
+        primaryAnimMask = HoldingUmbrellaRight,
+        secondaryAnimMask = HoldingUmbrellaLeft,
+        StaticModel = Homespun.HS_TallowTorchLit_Hand,
+        WorldStaticModel = Homespun.HS_TallowTorchLit,
+        Tags = base:startfire;base:litlantern,
+        ReplaceOnExtinguish = Homespun.HS_TallowTorch,
+        DoubleClickRecipe = HS_ExtinguishTallowTorch,
+    }
+
+    /* ---- Lote 2: madeira e porta (fichas 01, 02) ---- */
+
+    /* Cunha de madeira: gasta rapido (ConditionLowerChanceOneIn = 3), mais fraca que cunha de metal. */
+    item HS_WoodenWedge
+    {
+        DisplayCategory = Tool,
+        ItemType = base:normal,
+        Weight = 0.5,
+        Icon = HS_WoodenWedge,
+        Tooltip = Tooltip_HS_WoodenWedge,
+        ConditionMax = 10,
+        ConditionLowerChanceOneIn = 3,
+        BreakSound = PlankBreak,
+        StaticModel = Homespun.HS_WoodenWedge,
+        WorldStaticModel = Homespun.HS_WoodenWedge,
+        Tags = base:isfirefuel,
+    }
+
+    /* Metade de tora rachada com cunha. Entalhada vira 1 Plank. */
+    item HS_RoughPlank
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 4.5,
+        Icon = HS_RoughPlank,
+        Tooltip = Tooltip_HS_RoughPlank,
+        StaticModel = Homespun.HS_RoughPlank,
+        WorldStaticModel = Homespun.HS_RoughPlank,
+        Tags = base:isfirefuel,
+    }
+
+    /* So entra na porta primitiva, nunca na porta vanilla (regra do substituto mais fraco). */
+    item HS_LeatherHinge
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = HS_LeatherHinge,
+        Tooltip = Tooltip_HS_DoorParts,
+        StaticModel = Homespun.HS_LeatherHinge,
+        WorldStaticModel = Homespun.HS_LeatherHinge,
+    }
+
+    /* Puxador: no lugar da macaneta, sem chave e sem tranca. */
+    item HS_WoodenHandle
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = HS_WoodenHandle,
+        Tooltip = Tooltip_HS_DoorParts,
+        StaticModel = Homespun.HS_WoodenHandle,
+        WorldStaticModel = Homespun.HS_WoodenHandle,
+        Tags = base:isfirefuel,
+    }
+
+    /* ---- Lote 3: ferramentas e cozinha (fichas 01-05) ---- */
+
+    /* Tesoura de osso: na tag base:scissors, vale nos 44 slots so-tesoura sem editar receita.
+       Mais fraca: 4 de condicao contra 10 da tesoura de metal; reparo so com cola. */
+    item HS_BoneShears
+    {
+        DisplayCategory = Tool,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = HS_BoneShears,
+        Tooltip = Tooltip_HS_BoneShears,
+        ConditionMax = 4,
+        ConditionLowerChanceOneIn = 1,
+        StaticModel = Homespun.HS_BoneShears,
+        WorldStaticModel = Homespun.HS_BoneShears,
+        Tags = base:scissors;base:repairwithglue,
+    }
+
+    item HS_ClayCookingPotUnfired
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.8,
+        Icon = HS_ClayCookingPotUnfired,
+        StaticModel = Homespun.HS_ClayCookingPotUnfired,
+        WorldStaticModel = Homespun.HS_ClayCookingPotUnfired,
+    }
+
+    /* Panela de barro: copia da PotForged sem metal. Mais fraca: 1 L contra 1,5 L. */
+    item HS_ClayCookingPot
+    {
+        DisplayCategory = Cooking,
+        ItemType = base:normal,
+        Weight = 0.8,
+        Icon = HS_ClayCookingPot,
+        Tooltip = Tooltip_HS_ClayCookingPot,
+        CanStoreWater = true,
+        EatType = Pot,
+        PourType = Pot,
+        Tags = base:cookable,
+        StaticModel = Homespun.HS_ClayCookingPot,
+        WorldStaticModel = Homespun.HS_ClayCookingPot,
+        FillFromLakeSound = GetWaterFromLakeSmall,
+        FillFromToiletSound = GetWaterFromToilet,
+        component FluidContainer
+        {
+            ContainerName = Pot,
+            RainFactor = 0.8,
+            Capacity = 1.0,
+            CustomDrinkSound = DrinkingFromMug,
+            TransferRate = 5.0,
+        }
+    }
+
+    /* Sopa e ensopado na panela de barro: copia de PotForgedSoupRecipe / PotForgedStew.
+       Sem a tag canbedividedinbowls de proposito: servir e pela receita HS_ServeClayPot. */
+    item HS_ClayPotSoup
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 2.0,
+        Icon = HS_ClayPotSoup,
+        CookingSound = BoilingFood,
+        EatType = Pot,
+        PourType = Pot,
+        IsCookable = true,
+        ReplaceOnUse = Homespun.HS_ClayCookingPot,
+        MinutesToCook = 50,
+        MinutesToBurn = 100,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        HungerChange = -30.0,
+        ThirstChange = -30.0,
+        UnhappyChange = -20,
+        Calories = 150.0,
+        Carbohydrates = 18.0,
+        Lipids = 3.5,
+        Proteins = 10.0,
+        CustomEatSound = EatingSoup,
+        StaticModel = Homespun.HS_ClayPotSoup,
+        WorldStaticModel = Homespun.HS_ClayPotSoup,
+        SoundMap = DumpContents EmptyPot,
+    }
+
+    item HS_ClayPotStew
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 2.0,
+        Icon = HS_ClayPotStew,
+        BadCold = true,
+        BadInMicrowave = true,
+        CookingSound = BoilingFood,
+        EatType = Pot,
+        PourType = Pot,
+        IsCookable = true,
+        ReplaceOnUse = Homespun.HS_ClayCookingPot,
+        MinutesToCook = 70,
+        MinutesToBurn = 140,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        HungerChange = -30.0,
+        ThirstChange = -30.0,
+        UnhappyChange = -20,
+        Calories = 230.0,
+        Carbohydrates = 19.5,
+        Lipids = 11.0,
+        Proteins = 3.0,
+        StaticModel = Homespun.HS_ClayPotStew,
+        WorldStaticModel = Homespun.HS_ClayPotStew,
+        SoundMap = DumpContents EmptyPot,
+    }
+
+    /* Tampa de madeira selada com sebo: uso unico (consumida na conserva). */
+    item HS_SealedLid
+    {
+        DisplayCategory = Cooking,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = HS_SealedLid,
+        Tooltip = Tooltip_HS_SealedLid,
+        StaticModel = Homespun.HS_SealedLid,
+        WorldStaticModel = Homespun.HS_SealedLid,
+    }
+
+    /* Cola de couro: como a Glue (drainable, 5 usos), mas o reparo pede 3 usos contra 2. */
+    item HS_HideGlue
+    {
+        DisplayCategory = Material,
+        ItemType = base:drainable,
+        Weight = 0.4,
+        Icon = HS_HideGlue,
+        Tooltip = Tooltip_HS_HideGlue,
+        UseDelta = 0.2,
+        UseWhileEquipped = false,
+        StaticModel = Homespun.HS_HideGlue,
+        WorldStaticModel = Homespun.HS_HideGlue,
+    }
+
+    /* Twine tratado com sebo: so substitui o arame na rede de pesca. */
+    item HS_TreatedTwine
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = HS_TreatedTwine,
+        Tooltip = Tooltip_HS_TreatedTwine,
+        StaticModel = Homespun.HS_TreatedTwine,
+        WorldStaticModel = Homespun.HS_TreatedTwine,
+    }
+
+    /* ---- Lote 4: vela de sebo e cantil de couro (2026-12-02) ---- */
+
+    /* Vela de sebo: copia de Candle/CandleLit. Mais fraca: dura metade (UseDelta 0.006 contra 0.003) e ilumina menos. */
+    item HS_TallowCandle
+    {
+        DisplayCategory = LightSource,
+        ItemType = base:drainable,
+        Weight = 0.2,
+        Icon = HS_TallowCandle,
+        Tooltip = Tooltip_HS_TallowCandle,
+        UseDelta = 0.006,
+        cantBeConsolided = true,
+        StaticModel = Homespun.HS_TallowCandle,
+        WorldStaticModel = Homespun.HS_TallowCandle,
+        UseWhileEquipped = false,
+        DoubleClickRecipe = HS_LightTallowCandle,
+    }
+
+    item HS_TallowCandleLit
+    {
+        DisplayCategory = LightSource,
+        ItemType = base:drainable,
+        Weight = 0.2,
+        Icon = HS_TallowCandleLit,
+        Tooltip = Tooltip_HS_TallowCandle,
+        ActivatedItem = false,
+        LightDistance = 4,
+        LightStrength = 1.0,
+        TorchCone = false,
+        UseDelta = 0.006,
+        UseWhileUnequipped = true,
+        cantBeConsolided = true,
+        StaticModel = Homespun.HS_TallowCandleLit,
+        WorldStaticModel = Homespun.HS_TallowCandleLit,
+        Tags = base:startfire,
+        ReplaceOnExtinguish = Homespun.HS_TallowCandle,
+        DoubleClickRecipe = HS_ExtinguishTallowCandle,
+    }
+
+    /* Cantil de couro: copia do CanteenClay (0,5 L). Mais fraco: 0,4 L e nao vai ao fogo (sem base:cookable). */
+    item HS_LeatherCanteen
+    {
+        DisplayCategory = WaterContainer,
+        Weight = 0.2,
+        CanStoreWater = true,
+        ItemType = base:normal,
+        Icon = HS_LeatherCanteen,
+        Tooltip = Tooltip_HS_LeatherCanteen,
+        StaticModel = Homespun.HS_LeatherCanteen,
+        WorldStaticModel = Homespun.HS_LeatherCanteen,
+        AttachmentType = Walkie,
+        FillFromLakeSound = GetWaterFromLakeSmall,
+        FillFromToiletSound = GetWaterFromToilet,
+        component FluidContainer
+        {
+            ContainerName = Canteen,
+            Capacity = 0.4,
+        }
+    }
+}

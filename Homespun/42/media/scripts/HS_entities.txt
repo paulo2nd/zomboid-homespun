@@ -1,0 +1,74 @@
+/*
+  Construcoes novas do Homespun. Sprites proprios do tileset homespun_01 (media/homespun.tiles +
+  texturepacks/homespun.pack, declarados no mod.info). O jogo recusa sprite repetido entre entities.
+*/
+module Homespun
+{
+    /* Coletor de chuva de couro (ficha 03): copia do RainCollector_Tarp com 60% da capacidade; nivel, tempo e xp iguais ao coletor vanilla (Paulo, 2026-12-02).
+       4 faces (a vanilla so tem S), para girar na construcao. */
+    entity HS_RainCollector_Leather
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_HS_RainCollectorLeather,
+            uiEnabled = false,
+        }
+        component FluidContainer
+        {
+            ContainerName = Collector,
+            Capacity = 240.0,
+            RainFactor = 0.24,
+            InitialPercentMin = 0.0,
+            InitialPercentMax = 0.0,
+        }
+        component SpriteConfig
+        {
+            face S
+            {
+                layer
+                {
+                    row = homespun_01_4,
+                }
+            }
+            face E
+            {
+                layer
+                {
+                    row = homespun_01_5,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = homespun_01_6,
+                }
+            }
+            face W
+            {
+                layer
+                {
+                    row = homespun_01_7,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWoodenStructureMedium,
+            time = 50,
+            category = Outdoors,
+            Tags = Carpentry,
+            SkillRequired = Woodwork:3,
+            xpAward = Woodwork:30,
+            Tooltip = Tooltip_craft_rainCollectorDesc,
+            inputs
+            {
+                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
+                item 4 [Base.Plank],
+                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
+                item 1 tags[base:leathercrudetannedlarge],
+            }
+        }
+    }
+}

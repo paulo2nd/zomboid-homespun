@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Vyřezaný dřevěný spoj. Nahrazuje hřebíky v jednoduchých dřevěných stavbách (tesařství úroveň 1). Hřebíky stále fungují.",
+    "Tooltip_HS_TallowTorch": "Spaluje lůj. Funguje jen zapálená v ruce: po odložení zhasne. Zapálí pec. Nedá se doplnit; vyrobte novou.",
+    "Tooltip_HS_DoorParts": "Nahrazuje kovovou část u dřevěných dveří úrovně 1 a dřevěné branky. Dveře s dřevěnou klikou nemají klíč.",
+    "Tooltip_HS_BoneShears": "Stříhají látku a kůži jako nůžky, ale rychle se opotřebí. Opravují se lepidlem.",
+    "Tooltip_HS_Tallow": "Vyškvařený zvířecí tuk. Na pochodně, svíčky, zalitá víčka, napuštěný provázek a kožené láhve.",
+    "Tooltip_HS_AnimalFat": "Syrový tuk z porážky. Vyškvařte na lůj u otevřeného ohně. Kazí se jako maso.",
+    "Tooltip_HS_WoodenWedge": "Zatlouká se palicí k rozštípání klády. Rychle se opotřebí.",
+    "Tooltip_HS_RoughPlank": "Polovina rozštípané klády. Vyřežte z ní prkno.",
+    "Tooltip_HS_ClayCookingPot": "Pojme 1 l. Vařte polévky a dušená jídla nad ohněm.",
+    "Tooltip_HS_SealedLid": "Jednorázové víčko na zavařování.",
+    "Tooltip_HS_HideGlue": "Opravuje nástroje, které berou lepidlo, ale spotřebuje ho víc než kupované lepidlo.",
+    "Tooltip_HS_TreatedTwine": "Spletený provázek namazaný lojem. Nahrazuje drát v rybářské síti.",
+    "Tooltip_HS_TallowCandle": "Svítí slaběji a hoří kratší dobu než kupovaná svíčka.",
+    "Tooltip_HS_LeatherCanteen": "Pojme 0,4 l vody. Nelze ohřívat."
+}

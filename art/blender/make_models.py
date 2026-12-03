@@ -1,0 +1,769 @@
+"""Gera modelos low poly, texturas, icones e HS_models.txt do Homespun.
+
+Rodar (background, sem abrir a interface):
+  /Applications/Blender.app/Contents/MacOS/Blender -b -P art/blender/make_models.py -- <raiz do projeto>
+
+Saida:
+  Homespun/42/media/models_X/WorldItems/HS_*.fbx     malhas (metros reais)
+  Homespun/42/media/textures/WorldItems/HS_*.png     texturas 128x128 (atlas 2x2)
+  Homespun/42/media/textures/Item_HS_*.png           icones 32x32 (Icon = HS_*)
+  Homespun/42/media/scripts/HS_models.txt            definicoes model (gerado, nao editar a mao)
+  art/renders/*.png                                  renders de conferencia
+Limite: 300 triangulos por modelo (o script falha se passar).
+"""
+import sys, os, math, random
+import bpy, bmesh
+import numpy as np
+from mathutils import Vector, Matrix
+
+ROOT = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else os.getcwd()
+MEDIA = os.path.join(ROOT, "Homespun/42/media")
+MESH_DIR = os.path.join(MEDIA, "models_X/WorldItems")
+TEX_DIR = os.path.join(MEDIA, "textures/WorldItems")
+ICON_DIR = os.path.join(MEDIA, "textures")
+RENDER_DIR = os.path.join(ROOT, "art/renders")
+for d in (MESH_DIR, TEX_DIR, ICON_DIR, RENDER_DIR):
+    os.makedirs(d, exist_ok=True)
+
+MAX_TRIS = 300
+TEX = 128   # textura 128x128, 4 quadrantes de 64x64
+ICON = 32   # ponytail: 32x32 como no B41; trocar aqui se o B42 pedir outro tamanho
+REGIONS = {0: (0.0, 0.5), 1: (0.5, 0.5), 2: (0.0, 0.0), 3: (0.5, 0.0)}
+
+# ---------- texturas ----------
+H = TEX // 2
+_yy, _xx = np.mgrid[0:H, 0:H] / H
+_r = np.hypot(_xx - 0.5, _yy - 0.5)
+
+
+def blotch(rng, k=8):
+    """Manchas organicas suaves: grade grossa aleatoria ampliada e borrada."""
+    g = np.kron(rng.random((k, k)) - 0.5, np.ones((H // k, H // k)))
+    for _ in range(3):
+        g = (g + np.roll(g, 2, 0) + np.roll(g, -2, 0) + np.roll(g, 2, 1) + np.roll(g, -2, 1)) / 5
+    return g
+
+
+def pattern(kind, rng):
+    n = rng.random((H, H)) - 0.5
+    b = blotch(rng)
+    return {
+        "bark": 0.35 * 0.5 * np.sin(_xx * 40 + n * 6) + 0.4 * n,
+        "grain": 0.12 * np.sin(_yy * 55 + np.sin(_xx * 6) * 2) + 0.2 * n,
+        "rings": 0.15 * np.sin(_r * 70) + 0.16 * n,
+        "weave": 0.12 * np.sin(_xx * 60) * np.sin(_yy * 60) + 0.5 * n,
+        "noise": 0.25 * n,
+        "lumps": 0.45 * b + 0.12 * n,
+        "glow": 0.7 * n + 0.4 - 0.9 * _r,
+        # voltas de pano ao redor do cabo (u segue o comprimento), com vinco escuro entre elas
+        "wrap": (-0.5 * (np.sin(_xx * 3 * 2 * np.pi + n * 0.6) < -0.75)
+                 + 0.1 * np.sin(_xx * 64) * np.sin(_yy * 64) + 0.35 * n),
+    }[kind]
+
+
+def make_atlas(pal):
+    """pal: {regiao: (padrao, (r, g, b))}"""
+    rng = np.random.default_rng(42)
+    img = np.ones((TEX, TEX, 4))
+    for reg, (kind, color) in pal.items():
+        u0, v0 = REGIONS[reg]
+        px = np.clip(np.array(color)[None, None, :] * (1 + pattern(kind, rng)[..., None]), 0, 1)
+        img[int(v0 * TEX):int(v0 * TEX) + H, int(u0 * TEX):int(u0 * TEX) + H, :3] = px
+    return img
+
+
+def save_png(path, pixels, size):
+    name = os.path.splitext(os.path.basename(path))[0]
+    img = bpy.data.images.new(name, size, size, alpha=True)
+    img.pixels = pixels.ravel().tolist()
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+    return img
+
+
+BARK = ("bark", (0.24, 0.17, 0.11))
+WOOD = ("grain", (0.66, 0.50, 0.32))
+END = ("rings", (0.72, 0.57, 0.38))
+LEATHER = ("noise", (0.42, 0.26, 0.15))
+TALLOW = ("noise", (0.90, 0.85, 0.68))
+CLAY_FIRED = ("noise", (0.66, 0.36, 0.22))
+CLAY_RAW = ("noise", (0.70, 0.62, 0.52))
+P_WOOD = {0: BARK, 1: WOOD, 2: END, 3: ("weave", (0.55, 0.47, 0.33))}
+# tocha: 0 casca do cabo, 1 pano com sebo (queimado na acesa), 2 ponta do cabo, 3 chama
+P_TORCH = {0: BARK, 1: ("wrap", (0.80, 0.72, 0.52)), 2: END, 3: ("glow", (1.0, 0.62, 0.18))}
+
+# ---------- malha ----------
+def new_bm():
+    bm = bmesh.new()
+    return bm, bm.faces.layers.int.new("reg")
+
+
+def face(bm, lay, verts, reg):
+    f = bm.faces.new(verts)
+    f[lay] = reg
+    return f
+
+
+def bridge(bm, lay, a, b, reg, closed=True):
+    k = len(a) if closed else len(a) - 1
+    return [face(bm, lay, (a[i], a[(i + 1) % len(a)], b[(i + 1) % len(b)], b[i]), reg) for i in range(k)]
+
+
+def ring_x(bm, n, r, x, arc=2 * math.pi, closed=True):
+    """Anel no plano YZ na posicao x (eixo longo = X)."""
+    cnt = n if closed else n + 1
+    return [bm.verts.new((x, math.cos(arc * i / n) * r, math.sin(arc * i / n) * r)) for i in range(cnt)]
+
+
+def lathe(bm, lay, prof, regs, n=8, z0=0.0, smooth=True):
+    """Perfil (raio, z) girado em torno de Z. r=0 nas pontas vira leque."""
+    rings = []
+    for r, z in prof:
+        if r == 0:
+            rings.append(bm.verts.new((0, 0, z + z0)))
+        else:
+            rings.append([bm.verts.new((math.cos(2 * math.pi * i / n) * r,
+                                        math.sin(2 * math.pi * i / n) * r, z + z0)) for i in range(n)])
+    for a, b, reg in zip(rings, rings[1:], regs):
+        if isinstance(a, list) and isinstance(b, list):
+            for f in bridge(bm, lay, a, b, reg):
+                f.smooth = smooth
+        else:
+            ringv, tip = (a, b) if isinstance(a, list) else (b, a)
+            for i in range(n):
+                face(bm, lay, (ringv[i], ringv[(i + 1) % n], tip), reg)
+    return rings
+
+
+def box(bm, lay, c, s, reg_side=1, reg_end=2):
+    v = [bm.verts.new((c[0] + sx * s[0] / 2, c[1] + sy * s[1] / 2, c[2] + sz * s[2] / 2))
+         for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    for idx, reg in (((0, 1, 3, 2), reg_end), ((4, 6, 7, 5), reg_end), ((0, 4, 5, 1), reg_side),
+                     ((2, 3, 7, 6), reg_side), ((0, 2, 6, 4), reg_side), ((1, 5, 7, 3), reg_side)):
+        face(bm, lay, [v[i] for i in idx], reg)
+    return v
+
+
+def finish(bm):
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.normal_update()
+    for e in bm.edges:  # laterais lisas, quina dura nas tampas e dobras fortes
+        fs = e.link_faces
+        if len(fs) == 2 and (fs[0].smooth != fs[1].smooth or fs[0].normal.angle(fs[1].normal, 0) > math.radians(50)):
+            e.smooth = False
+    return bm
+
+
+def jitter(verts, amt, seed, axes=(0, 1, 2)):
+    rnd = random.Random(seed)
+    for v in verts:
+        for k in axes:
+            v.co[k] += rnd.uniform(-amt, amt)
+
+
+def tube(bm, lay, pts, rad, n, reg, cap_regs=(None, None)):
+    """Tubo liso de n lados seguindo os pontos; rad = raio unico ou lista; tampas retas opcionais."""
+    pts = [Vector(p) for p in pts]
+    rings = []
+    for i, p in enumerate(pts):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        ref = Vector((0, 1, 0)) if abs(t.y) < 0.9 else Vector((1, 0, 0))
+        u = t.cross(ref).normalized()
+        w = t.cross(u)
+        r = rad[i] if isinstance(rad, (list, tuple)) else rad
+        rings.append([bm.verts.new(p + (u * math.cos(2 * math.pi * k / n) + w * math.sin(2 * math.pi * k / n)) * r)
+                      for k in range(n)])
+    for a, b in zip(rings, rings[1:]):
+        for f in bridge(bm, lay, a, b, reg):
+            f.smooth = True
+    if cap_regs[0] is not None:
+        face(bm, lay, list(reversed(rings[0])), cap_regs[0])
+    if cap_regs[1] is not None:
+        face(bm, lay, rings[-1], cap_regs[1])
+    return rings
+
+
+def slab(bm, lay, outline, z0, z1, reg_side, reg_top, reg_bot=None, smooth=False):
+    """Contorno 2D (x, y) extrudado de z0 a z1."""
+    lo = [bm.verts.new((x, y, z0)) for x, y in outline]
+    hi = [bm.verts.new((x, y, z1)) for x, y in outline]
+    for f in bridge(bm, lay, lo, hi, reg_side):
+        f.smooth = smooth
+    face(bm, lay, hi, reg_top)
+    face(bm, lay, list(reversed(lo)), reg_top if reg_bot is None else reg_bot)
+    return lo + hi
+
+
+# --- cunha de madeira: ~15 cm, gume fino, cabeca chanfrada e amassada de bater, casca no dorso ---
+def wedge():
+    bm, lay = new_bm()
+    L, W, Hh = 0.15, 0.05, 0.04
+    prof = [(0.0, 0.002), (0.005, 0.0), (L - 0.004, 0.0), (L + 0.002, 0.005), (L + 0.003, Hh - 0.007),
+            (L - 0.006, Hh), (0.006, 0.006)]
+    cx = sum(p[0] for p in prof) / len(prof)
+    cz = sum(p[1] for p in prof) / len(prof)
+    slices = []
+    for y, k in ((-W / 2, 0.88), (-W / 2 + 0.004, 1.0), (W / 2 - 0.004, 1.0), (W / 2, 0.88)):  # chanfro lateral
+        slices.append([bm.verts.new((cx + (x - cx) * k, y, cz + (z - cz) * k)) for x, z in prof])
+    jitter([v for sl in slices for v in sl], 0.0008, 11)
+    for a_, b_ in zip(slices, slices[1:]):
+        fs = bridge(bm, lay, a_, b_, 1)
+        fs[2][lay] = fs[3][lay] = 2   # cabeca de bater
+        fs[4][lay] = 2
+        fs[5][lay] = 0                # dorso com casca
+    face(bm, lay, list(reversed(slices[0])), 1)
+    face(bm, lay, slices[-1], 1)
+    return finish(bm)
+
+
+# --- prancha rachada: meia tora de 1,2 m, casca lisa e arqueada, face rachada irregular ---
+def rough_plank():
+    bm, lay = new_bm()
+    L, R, N = 1.2, 0.12, 8
+    xs = (0.0, 0.38, 0.8, L)
+    rings = [ring_x(bm, N, R * (1.0, 1.04, 1.02, 0.97)[k], x, arc=math.pi, closed=False) for k, x in enumerate(xs)]
+    bow = (0.0, 0.012, 0.01, 0.0)
+    for k, r in enumerate(rings):  # semicirculo para baixo, face plana em cima, leve curva no comprimento
+        for v in r:
+            v.co.z = -abs(v.co.z) + R
+            v.co.y += bow[k]
+    jitter([v for r in rings for v in r], 0.004, 5, axes=(1, 2))
+    for a_, b_ in zip(rings, rings[1:]):
+        for f in bridge(bm, lay, a_, b_, 0, closed=False):
+            f.smooth = True
+        face(bm, lay, (a_[0], b_[0], b_[-1], a_[-1]), 1)
+    face(bm, lay, rings[0], 2)
+    face(bm, lay, list(reversed(rings[-1])), 2)
+    return finish(bm)
+
+
+# --- tocha de sebo: cabo de galho 8 lados (afinado e levemente torto) + enrolamento de pano
+# 10 lados; a acesa ganha chama de icosaedro esticado. Laterais suaves, tampas com quina dura.
+def smooth_sides(faces):
+    for f in faces:
+        f.smooth = True
+
+
+def torch(lit=False):
+    bm, lay = new_bm()
+    # cabo: (x, raio, desvio lateral) -- base chanfrada, curva sutil no meio, sem tampa no topo (escondida)
+    stick = []
+    for x, r, dy in [(0.0, 0.010, 0.0), (0.012, 0.014, 0.0), (0.24, 0.016, 0.005), (0.46, 0.017, 0.0)]:
+        ring = ring_x(bm, 8, r, x)
+        for v in ring:
+            v.co.y += dy
+        stick.append(ring)
+    for a, b in zip(stick, stick[1:]):
+        smooth_sides(bridge(bm, lay, a, b, 0))
+    face(bm, lay, list(reversed(stick[0])), 2)
+    # enrolamento de pano encharcado de sebo
+    wrap = [ring_x(bm, 10, r, x) for x, r in
+            [(0.41, 0.019), (0.43, 0.033), (0.50, 0.038), (0.565, 0.034), (0.585, 0.022)]]
+    for a, b in zip(wrap, wrap[1:]):
+        smooth_sides(bridge(bm, lay, a, b, 1))
+    face(bm, lay, list(reversed(wrap[0])), 1)
+    if lit:  # topo fica dentro da chama: fecha reto
+        face(bm, lay, wrap[-1], 1)
+    else:    # topo abaulado de sebo
+        tip = bm.verts.new((0.60, 0, 0))
+        for i in range(10):
+            face(bm, lay, (wrap[-1][i], wrap[-1][(i + 1) % 10], tip), 1)
+    if lit:
+        fl = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)["verts"]  # 80 tris
+        for v in fl:
+            x, y, z = v.co
+            t = (x + 1) / 2                      # 0 na base, 1 na ponta
+            w = 0.042 * (1 - 0.8 * t ** 1.3)    # afina para a ponta
+            v.co = (0.56 + t * 0.21, y * w + 0.01 * t * t, z * w)  # ponta tombada de leve
+        fset = {f for v in fl for f in v.link_faces}
+        for f in fset:
+            f[lay] = 3
+        smooth_sides(fset)
+    finish(bm)
+    for e in bm.edges:  # quina dura onde face lisa encontra tampa
+        if len(e.link_faces) == 2 and e.link_faces[0].smooth != e.link_faces[1].smooth:
+            e.smooth = False
+    # pivo no ponto de pegada (1/3 do cabo)
+    bmesh.ops.translate(bm, verts=bm.verts[:], vec=(-0.18, 0, 0))
+    return bm
+
+
+def torch_lit():
+    return torch(True)
+
+
+def lay_along_x(bm):
+    bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, "Y"))
+
+
+# --- cavilha: pino de 8 cm, 8 lados, ponta afiada, cabeca chanfrada ---
+def peg():
+    bm, lay = new_bm()
+    rings = lathe(bm, lay, [(0, 0), (0.0022, 0.005), (0.0052, 0.018), (0.006, 0.07), (0.0066, 0.074),
+                            (0.0052, 0.08), (0, 0.08)], [2, 1, 1, 1, 1, 2], n=8)
+    jitter([v for r in rings[2:4] for v in r], 0.0004, 3, axes=(0, 1))
+    finish(bm)
+    lay_along_x(bm)
+    bmesh.ops.translate(bm, verts=bm.verts[:], vec=(0, 0, 0.0066))
+    return bm
+
+
+# --- gordura animal: pedaco mole e liso, com veio de carne num lado ---
+def animal_fat():
+    bm, lay = new_bm()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.05)
+    rnd = random.Random(7)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * 1.3, v.co.y, v.co.z * 0.55 + 0.028)) * (1 + rnd.uniform(-0.1, 0.1))
+    bm.normal_update()
+    for f in bm.faces:
+        c = f.calc_center_median()
+        f[lay] = 3 if c.x + 0.4 * c.y > 0.03 else 1
+        f.smooth = True
+    return finish(bm)
+
+
+# --- sebo: bolacha derretida em forma, borda arredondada, topo liso brilhante ---
+def tallow():
+    bm, lay = new_bm()
+    rings = lathe(bm, lay, [(0, 0), (0.044, 0), (0.049, 0.005), (0.05, 0.019), (0.047, 0.026), (0.04, 0.03),
+                            (0, 0.031)], [2, 1, 1, 1, 3, 3], n=12)
+    jitter([v for r in rings[1:-1] for v in r], 0.0012, 9, axes=(0, 1))
+    return finish(bm)
+
+
+# --- dobradica de couro: duas abas de couro de cantos cortados, presas por pegs,
+# dobradas em volta de um pino de madeira ---
+def leather_hinge():
+    bm, lay = new_bm()
+    for sgn in (-1, 1):
+        out = [(0.008, -0.026), (0.075, -0.026), (0.085, -0.016), (0.085, 0.016), (0.075, 0.026), (0.008, 0.026)]
+        out = [(x * sgn, y) for x, y in out]
+        slab(bm, lay, out if sgn > 0 else list(reversed(out)), 0.0, 0.005, 1, 3)
+        for px in (0.035, 0.065):  # cabecas das cavilhas que prendem a aba
+            rr = lathe(bm, lay, [(0.0035, 0.0), (0.0035, 0.002), (0.0022, 0.0035), (0, 0.0037)], [0, 0, 0],
+                       n=6, z0=0.005)
+            for v in [v for r in rr for v in (r if isinstance(r, list) else [r])]:
+                v.co.x += px * sgn
+    tube(bm, lay, [(0, -0.026, 0.008), (0, 0.026, 0.008)], 0.0095, 8, 3, (3, 3))   # couro dobrado
+    tube(bm, lay, [(0, -0.033, 0.008), (0, 0.033, 0.008)], 0.0045, 8, 2, (0, 0))   # pino
+    return finish(bm)
+
+
+# --- puxador de madeira: alca curvada de galho sobre duas sapatas chanfradas ---
+def wooden_handle():
+    bm, lay = new_bm()
+    arc = [(-0.063, 0, 0.006), (-0.06, 0, 0.026), (-0.04, 0, 0.041), (0, 0, 0.046), (0.04, 0, 0.041),
+           (0.06, 0, 0.026), (0.063, 0, 0.006)]
+    tube(bm, lay, arc, [0.0085, 0.009, 0.0095, 0.01, 0.0095, 0.009, 0.0085], 8, 1)
+    for sx in (-1, 1):
+        out = [(-0.013, -0.009), (-0.009, -0.013), (0.009, -0.013), (0.013, -0.009),
+               (0.013, 0.009), (0.009, 0.013), (-0.009, 0.013), (-0.013, 0.009)]
+        slab(bm, lay, [(x + 0.063 * sx, y) for x, y in out], 0.0, 0.008, 2, 2)
+    return finish(bm)
+
+
+# --- tesoura de osso: duas laminas de osso afinadas, cabos com no de osso, amarradas no pivo ---
+def bone_shears():
+    bm, lay = new_bm()
+    blade = [(-0.095, -0.008), (-0.085, -0.011), (0.0, -0.009), (0.06, -0.006), (0.1, 0.0),
+             (0.06, 0.004), (0.0, 0.006), (-0.085, 0.009), (-0.095, 0.006)]
+    for k, ang in enumerate((12, -12)):
+        z0 = 0.002 + k * 0.006
+        v = slab(bm, lay, blade, z0, z0 + 0.005, 1, 1, smooth=True)
+        knob = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)["verts"]
+        for kv in knob:
+            kv.co = Vector((kv.co.x * 0.013 - 0.098, kv.co.y * 0.012, kv.co.z * 0.006 + z0 + 0.0025))
+        for f in {f for kv in knob for f in kv.link_faces}:
+            f[lay] = 2
+            f.smooth = True
+        bmesh.ops.rotate(bm, verts=v + knob, cent=(0.0, 0, 0), matrix=Matrix.Rotation(math.radians(ang), 3, "Z"))
+    tube(bm, lay, [(0, 0, 0.0), (0, 0, 0.007), (0, 0, 0.015)], [0.009, 0.0115, 0.009], 8, 3, (3, 3))
+    return finish(bm)
+
+
+# --- panela de barro: ~24 cm, bojo arredondado, labio virado, duas alcas de pegar, conteudo ---
+def clay_pot():
+    bm, lay = new_bm()
+    lathe(bm, lay, [(0, 0), (0.07, 0), (0.098, 0.022), (0.112, 0.06), (0.106, 0.098), (0.1, 0.11),
+                    (0.118, 0.121), (0.112, 0.128), (0.099, 0.124), (0.093, 0.105), (0.1, 0.06),
+                    (0.068, 0.018), (0, 0.016)],
+          [2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2], n=10)
+    lathe(bm, lay, [(0, 0.085), (0.101, 0.085)], [3], n=10)  # superficie do conteudo
+    for sx in (-1, 1):  # alcas
+        v = box(bm, lay, (0.118 * sx, 0, 0.098), (0.026, 0.034, 0.01), 1, 1)
+        for vv in v:
+            if vv.co.x * sx > 0.12:
+                vv.co.y *= 0.6
+    return finish(bm)
+
+
+# --- tampa selada: disco de madeira com pegador torneado, cordao de sebo vedando a borda ---
+def sealed_lid():
+    bm, lay = new_bm()
+    lathe(bm, lay, [(0, 0), (0.04, 0), (0.047, 0.004), (0.048, 0.009), (0.043, 0.014), (0.037, 0.014),
+                    (0.012, 0.016), (0.011, 0.024), (0.014, 0.028), (0.008, 0.031), (0, 0.031)],
+          [1, 3, 3, 3, 3, 1, 0, 1, 1, 2], n=12)
+    return finish(bm)
+
+
+# --- cola de couro: tigelinha entalhada, cola ambar e graveto de mexer ---
+def hide_glue():
+    bm, lay = new_bm()
+    lathe(bm, lay, [(0, 0), (0.028, 0), (0.038, 0.018), (0.041, 0.034), (0.036, 0.037), (0.032, 0.03),
+                    (0.024, 0.012), (0, 0.012)], [1, 1, 1, 2, 2, 2, 2], n=10)
+    lathe(bm, lay, [(0, 0.026), (0.0335, 0.026)], [3], n=10)
+    tube(bm, lay, [(0.006, 0.0, 0.02), (0.02, 0.004, 0.05), (0.032, 0.006, 0.075)], 0.0028, 6, 0, (None, 2))
+    return finish(bm)
+
+
+# --- vela de sebo: 11 cm, escorrida e torta, cratera derretida no topo, pavio; a acesa ganha chama ---
+def tallow_candle(lit=False):
+    bm, lay = new_bm()
+    rings = lathe(bm, lay, [(0, 0), (0.013, 0), (0.0128, 0.03), (0.0122, 0.07), (0.012, 0.1), (0.0105, 0.108),
+                            (0.006, 0.104), (0.0015, 0.106), (0.0015, 0.12), (0, 0.122)],
+                  [1, 1, 1, 1, 1, 2, 2, 3, 3], n=8)
+    rnd = random.Random(4)
+    for r in rings[2:5]:  # escorridos de sebo
+        for i in (1, 2, 5):
+            r[i].co.x *= 1.12 + rnd.uniform(0, 0.08)
+            r[i].co.y *= 1.12 + rnd.uniform(0, 0.08)
+    jitter([v for r in rings[1:6] for v in r], 0.0005, 8, axes=(0, 1))
+    if lit:
+        fl = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)["verts"]
+        for v in fl:
+            x, y, z = v.co
+            t = (z + 1) / 2
+            w = 0.0065 * (1 - 0.85 * t ** 1.3)
+            v.co = (x * w + 0.0015 * t * t, y * w, 0.114 + t * 0.03)
+        for f in {f for v in fl for f in v.link_faces}:
+            f[lay] = 0
+            f.smooth = True
+    return finish(bm)
+
+
+def tallow_candle_lit():
+    return tallow_candle(True)
+
+
+# --- cantil de couro 0,5 L: bolsa achatada, gargalo amarrado com barbante, rolha de madeira ---
+def leather_canteen():
+    bm, lay = new_bm()
+    lathe(bm, lay, [(0, 0), (0.04, 0.004), (0.062, 0.04), (0.064, 0.08), (0.055, 0.12), (0.032, 0.15),
+                    (0.016, 0.158), (0.016, 0.166), (0.0195, 0.168), (0.0195, 0.175), (0.016, 0.177),
+                    (0.015, 0.181), (0.017, 0.192), (0.012, 0.198), (0, 0.199)],
+          [1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 2, 2, 0], n=8)
+    for v in bm.verts:
+        if v.co.z < 0.155:
+            v.co.y *= 0.55  # achatado como bolsa
+    return finish(bm)
+
+
+def torch_hand(lit=False):
+    """Tocha para a mao, no padrao das armas vanilla (Plank, LargeBranch): origem na pegada,
+    cabo ao longo do +Y do jogo (+Z no Blender, que o FBX exporta como Y para cima), chama na ponta."""
+    bm = torch(lit)
+    bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-90), 3, "Y"))
+    return bm
+
+
+# (mesh, funcao) e (item, mesh, paleta). Variantes do mesmo mesh so trocam textura.
+MESHES = {
+    "HS_WoodenWedge": wedge, "HS_RoughPlank": rough_plank, "HS_TallowTorch": torch,
+    "HS_WoodenPeg": peg, "HS_AnimalFat": animal_fat, "HS_Tallow": tallow,
+    "HS_LeatherHinge": leather_hinge,
+    "HS_WoodenHandle": wooden_handle, "HS_BoneShears": bone_shears,
+    "HS_ClayCookingPot": clay_pot, "HS_SealedLid": sealed_lid, "HS_HideGlue": hide_glue,
+    "HS_TallowTorch_Hand": torch_hand, "HS_TallowTorchLit": torch_lit,
+    "HS_TallowTorchLit_Hand": lambda: torch_hand(True),
+    "HS_TallowCandle": tallow_candle, "HS_TallowCandleLit": tallow_candle_lit,
+    "HS_LeatherCanteen": leather_canteen,
+}
+# Modelos de mao: (model, mesh, textura). Sem Prop1 (a malha ja esta no espaco do osso, como as armas);
+# Prop2 copiado do model Plank em vanilla-ref/scripts/generated/models_weapons.txt.
+HAND_MODELS = [
+    ("HS_TallowTorch_Hand", "HS_TallowTorch_Hand", "HS_TallowTorch"),
+    ("HS_TallowTorchLit_Hand", "HS_TallowTorchLit_Hand", "HS_TallowTorchLit"),
+]
+# Export FBX_SCALE_ALL + bake_space_transform: no identidade, vertices em metros, Y para cima.
+# Testes de 2026-12-02 foram inconsistentes (provavel cache de malha sem reiniciar o jogo). Mao em metros, como as armas.
+HAND_SCALE = 0.7  # Paulo pediu a tocha 30% menor (2026-12-02)
+# Vanilla (vanilla-ref/models/*.x): frame identidade, metros, Y para cima, como o nosso export.
+# Mas o vanilla encolhe itens compridos: Plank.x tem 0,56 m (tabua real ~2,4 m), Candle.x 0,12 m.
+# Itens pequenos ficam em tamanho real; a prancha rachada (1,2 m) vai para a escala da Plank.
+SCALES = {"HS_RoughPlank": 0.5, "HS_TallowTorch": 0.7, "HS_TallowTorchLit": 0.7}
+HAND_PROP2 = ("-0.0131 -0.0221 0.0007", "0.0 -86.9102 0.0")
+GRASS = ("noise", (0.3, 0.4, 0.2))
+ITEMS = [
+    ("HS_WoodenWedge", "HS_WoodenWedge", {0: BARK, 1: WOOD, 2: ("rings", (0.55, 0.42, 0.29)), 3: WOOD}),
+    ("HS_RoughPlank", "HS_RoughPlank", {0: BARK, 1: ("grain", (0.74, 0.58, 0.38)), 2: END, 3: WOOD}),
+    ("HS_TallowTorch", "HS_TallowTorch", P_TORCH),
+    ("HS_TallowTorchLit", "HS_TallowTorchLit", {**P_TORCH, 1: ("wrap", (0.42, 0.38, 0.33)),
+                                                3: ("glow", (1.0, 0.62, 0.18))}),
+    ("HS_WoodenPeg", "HS_WoodenPeg", {0: BARK, 1: ("grain", (0.76, 0.62, 0.42)), 2: ("rings", (0.6, 0.46, 0.3)),
+                                      3: WOOD}),
+    ("HS_AnimalFat", "HS_AnimalFat", {0: TALLOW, 1: ("lumps", (0.94, 0.88, 0.78)), 2: TALLOW,
+                                      3: ("lumps", (0.72, 0.3, 0.28))}),
+    ("HS_Tallow", "HS_Tallow", {0: TALLOW, 1: ("lumps", (0.86, 0.8, 0.62)), 2: ("noise", (0.75, 0.68, 0.5)),
+                                3: ("noise", (0.97, 0.93, 0.8))}),
+    ("HS_LeatherHinge", "HS_LeatherHinge", {0: END, 1: LEATHER, 2: WOOD, 3: ("noise", (0.3, 0.18, 0.1))}),
+    ("HS_WoodenHandle", "HS_WoodenHandle", {0: BARK, 1: ("grain", (0.62, 0.45, 0.28)), 2: ("rings", (0.5, 0.37, 0.24)),
+                                            3: WOOD}),
+    ("HS_BoneShears", "HS_BoneShears", {0: LEATHER, 1: ("noise", (0.9, 0.86, 0.74)), 2: ("lumps", (0.8, 0.74, 0.6)),
+                                        3: ("wrap", (0.38, 0.24, 0.13))}),
+    ("HS_ClayCookingPotUnfired", "HS_ClayCookingPot", {0: CLAY_RAW, 1: CLAY_RAW,
+                                                       2: ("noise", (0.6, 0.53, 0.44)),
+                                                       3: ("noise", (0.6, 0.53, 0.44))}),
+    ("HS_ClayCookingPot", "HS_ClayCookingPot", {0: CLAY_FIRED, 1: CLAY_FIRED,
+                                                2: ("noise", (0.45, 0.24, 0.15)),
+                                                3: ("noise", (0.42, 0.22, 0.14))}),
+    ("HS_ClayPotSoup", "HS_ClayCookingPot", {0: CLAY_FIRED, 1: CLAY_FIRED,
+                                             2: ("noise", (0.45, 0.24, 0.15)),
+                                             3: ("lumps", (0.85, 0.6, 0.28))}),
+    ("HS_ClayPotStew", "HS_ClayCookingPot", {0: CLAY_FIRED, 1: CLAY_FIRED,
+                                             2: ("noise", (0.45, 0.24, 0.15)),
+                                             3: ("lumps", (0.5, 0.3, 0.16))}),
+    ("HS_SealedLid", "HS_SealedLid", {0: ("grain", (0.5, 0.36, 0.22)), 1: WOOD, 2: END, 3: ("lumps", (0.93, 0.88, 0.72))}),
+    ("HS_TallowCandle", "HS_TallowCandle", {0: ("glow", (1.0, 0.65, 0.2)), 1: ("lumps", (0.9, 0.85, 0.68)),
+                                            2: ("noise", (0.97, 0.93, 0.8)), 3: ("noise", (0.2, 0.15, 0.1))}),
+    ("HS_TallowCandleLit", "HS_TallowCandleLit", {0: ("glow", (1.0, 0.65, 0.2)), 1: ("lumps", (0.9, 0.85, 0.68)),
+                                                  2: ("noise", (0.97, 0.9, 0.72)), 3: ("noise", (0.08, 0.06, 0.05))}),
+    ("HS_LeatherCanteen", "HS_LeatherCanteen", {0: END, 1: ("lumps", (0.44, 0.27, 0.15)), 2: WOOD,
+                                                3: ("wrap", (0.7, 0.58, 0.36))}),
+    ("HS_HideGlue", "HS_HideGlue", {0: BARK, 1: WOOD, 2: END, 3: ("noise", (0.6, 0.38, 0.12))}),
+]
+
+# Itens que usam a MALHA VANILLA (chamada pelo nome, nao distribuimos a malha) com textura vanilla recolorida.
+# item: (malha vanilla em WorldItems, fbx e png em vanilla-ref/models, scale do model vanilla, tinta RGB)
+VANILLA = {
+    "HS_TreatedTwine": ("Twine", "Twine", "Twine", 0.6, (0.92, 0.72, 0.42)),  # barbante encerado com sebo: cor de mel
+}
+VREF = os.path.join(ROOT, "vanilla-ref/models")
+
+
+def tint_png(src, dst, color):
+    img = bpy.data.images.load(src)
+    w, h = img.size
+    px = np.array(img.pixels[:]).reshape(h, w, 4)
+    lum = px[..., :3] @ np.array((0.299, 0.587, 0.114))
+    lum = np.clip((lum - lum.mean()) * 1.2 + 0.62, 0, 1)  # mais contraste e um tom mais escuro, de cera
+    out = px.copy()
+    out[..., :3] = lum[..., None] * np.array(color)[None, None, :]
+    name = os.path.splitext(os.path.basename(dst))[0]
+    o = bpy.data.images.new(name, w, h, alpha=True)
+    o.pixels = out.ravel().tolist()
+    o.filepath_raw = dst
+    o.file_format = "PNG"
+    o.save()
+    bpy.data.images.remove(img)
+    return o
+
+
+def import_vanilla(item):
+    mesh, fbx, _, _, _ = VANILLA[item]
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=os.path.join(VREF, fbx + ".fbx"))
+    ob = [o for o in bpy.data.objects if o not in before][0]
+    mat = bpy.data.materials.new(item)
+    mat.use_nodes = True
+    tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.interpolation = "Closest"
+    mat.node_tree.links.new(tex.outputs["Color"], mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    ob.data.materials.clear()
+    ob.data.materials.append(mat)
+    return ob
+
+
+def uv_faces(bm):
+    """Projeta cada face no quadrante dela (projecao pelo eixo dominante da normal)."""
+    uv = bm.loops.layers.uv.verify()
+    lay = bm.faces.layers.int["reg"]
+    m = 0.03
+    for f in bm.faces:
+        u0, v0 = REGIONS[f[lay]]
+        ax = max(range(3), key=lambda i: abs(f.normal[i]))
+        a, b = [i for i in range(3) if i != ax]
+        pts = [(l.vert.co[a], l.vert.co[b]) for l in f.loops]
+        mins = [min(p[k] for p in pts) for k in (0, 1)]
+        span = max(max(p[k] for p in pts) - mins[k] for k in (0, 1)) or 1
+        for l, (pa, pb) in zip(f.loops, pts):
+            l[uv].uv = (u0 + m + (pa - mins[0]) / span * (0.5 - 2 * m),
+                        v0 + m + (pb - mins[1]) / span * (0.5 - 2 * m))
+
+
+def make_obj(name, bm):
+    bm.normal_update()
+    uv_faces(bm)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.interpolation = "Closest"
+    mat.node_tree.links.new(tex.outputs["Color"], mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    me.materials.append(mat)
+    return ob
+
+
+def set_tex(ob, img):
+    ob.data.materials[0].node_tree.nodes["Image Texture"].image = img
+
+
+def tris(ob):
+    return sum(len(p.vertices) - 2 for p in ob.data.polygons)
+
+
+def make_icon(src, dst):
+    img = bpy.data.images.load(src)
+    s = img.size[0]
+    px = np.array(img.pixels[:]).reshape(s, s, 4)
+    k = s // ICON
+    a = px[..., 3:4]
+    small = (px[..., :3] * a).reshape(ICON, k, ICON, k, 3).mean((1, 3))
+    alpha = a.reshape(ICON, k, ICON, k).mean((1, 3))
+    rgb = np.where(alpha[..., None] > 0, small / np.maximum(alpha, 1e-6)[..., None], 0)
+    solid = alpha > 0.35
+    # contorno escuro de 1 px, como os icones vanilla
+    grow = solid.copy()
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        grow |= np.roll(solid, (dy, dx), (0, 1))
+    out = np.zeros((ICON, ICON, 4))
+    out[solid, :3], out[solid, 3] = rgb[solid], 1
+    edge = grow & ~solid
+    out[edge] = (0.12, 0.09, 0.07, 1)
+    save_png(dst, out, ICON)
+    bpy.data.images.remove(img)
+
+
+
+# ---------- build / export / checar ----------
+if __name__ == "__main__":
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    objs = {name: make_obj(name, fn()) for name, fn in MESHES.items()}
+    texs = {item: save_png(os.path.join(TEX_DIR, item + ".png"), make_atlas(pal), TEX) for item, _, pal in ITEMS}
+
+    for name, ob in objs.items():
+        t = tris(ob)
+        print(f"[HS] {name}: {t} triangulos, dim {tuple(round(d, 3) for d in ob.dimensions)}")
+        assert t <= MAX_TRIS, f"{name} passou de {MAX_TRIS} triangulos"
+        set_tex(ob, texs[name if name in texs else next((i for i, m, _ in ITEMS if m == name), None)
+                        or next(t for _, m, t in HAND_MODELS if m == name)])
+        for o in bpy.context.scene.objects:
+            o.select_set(o is ob)
+        bpy.ops.export_scene.fbx(filepath=os.path.join(MESH_DIR, name + ".fbx"), use_selection=True,
+                                 object_types={"MESH"}, apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL", bake_space_transform=True,
+                                 axis_forward="-Z", axis_up="Y", mesh_smooth_type="FACE", path_mode="STRIP")
+
+    for name in objs:  # reimporta e confere triangulos e UV
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=os.path.join(MESH_DIR, name + ".fbx"))
+        imp = [o for o in bpy.data.objects if o not in before][0]
+        assert tris(imp) == tris(objs[name]) and imp.data.uv_layers, name
+        bpy.data.objects.remove(imp)
+    print("[HS] reimport OK de", len(objs), "FBX")
+
+    # ---------- HS_models.txt (gerado) ----------
+    with open(os.path.join(MEDIA, "scripts/HS_models.txt"), "w") as fh:
+        fh.write("""/*
+  GERADO por art/blender/make_models.py. Nao editar a mao: rode o script de novo.
+  Formato copiado do vanilla B42: vanilla-ref/scripts/generated/models_items.txt
+  (Log, TreeBranch, CandleGround, HandTorch/HandTorchOn) e models_weapons.txt (Plank).
+  Malhas em metros, Y para cima, frame identidade, como os .x vanilla (vanilla-ref/models).
+  Uso nos itens: StaticModel = Homespun.<model>, WorldStaticModel = Homespun.<model>,
+  Icone: Icon = <item> (arquivo media/textures/Item_<item>.png, 32x32).
+*/
+module Homespun
+{
+""")
+        for item, mesh, _ in ITEMS:
+            fh.write(f"    model {item}\n    {{\n        mesh = WorldItems/{mesh},\n"
+                     f"        texture = WorldItems/{item},\n        scale = {SCALES.get(item, 1.0)},\n    }}\n\n")
+        for item, (mesh, _, _, scale, _) in VANILLA.items():
+            fh.write(f"    model {item}\n    {{\n        mesh = WorldItems/{mesh},\n"
+                     f"        texture = WorldItems/{item},\n        scale = {scale},\n    }}\n\n")
+        for model, mesh, tex in HAND_MODELS:
+            fh.write(f"    model {model}\n    {{\n        mesh = WorldItems/{mesh},\n"
+                     f"        texture = WorldItems/{tex},\n        scale = {HAND_SCALE},\n"
+                     f"        attachment Bip01_Prop2\n        {{\n            offset = {HAND_PROP2[0]},\n"
+                     f"            rotate = {HAND_PROP2[1]},\n        }}\n    }}\n\n")
+        fh.write("}\n")
+
+    # ---------- renders e icones ----------
+    sc = bpy.context.scene
+    sc.render.engine = "BLENDER_WORKBENCH"
+    sc.display.shading.light = "STUDIO"
+    sc.display.shading.color_type = "TEXTURE"
+    sc.display.shading.show_cavity = True
+    sc.world = bpy.data.worlds.new("w")
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    cam.data.type = "ORTHO"
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    VIEW = Vector((1.0, -1.1, 1.0)).normalized()
+
+
+    def shoot(show, path, res, pad=1.1):
+        for o in sc.objects:
+            if o.type == "MESH":
+                o.hide_render = o not in show
+        pts = [o.matrix_world @ v.co for o in show for v in o.data.vertices]
+        c = sum(pts, Vector()) / len(pts)
+        cam.location = c + VIEW * 5
+        cam.rotation_euler = (-VIEW).to_track_quat("-Z", "Y").to_euler()
+        bpy.context.view_layer.update()
+        inv = cam.matrix_world.inverted()
+        loc = [inv @ p for p in pts]
+        cam.data.ortho_scale = pad * max(max(p[k] for p in loc) - min(p[k] for p in loc) for k in (0, 1))
+        xs, ys = [p.x for p in loc], [p.y for p in loc]
+        cam.location = cam.matrix_world @ Vector(((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, 0))
+        sc.render.resolution_x = sc.render.resolution_y = res
+        sc.render.filepath = path
+        bpy.ops.render.render(write_still=True)
+
+
+    sc.render.film_transparent = True
+    for item, mesh, _ in ITEMS:
+        ob = objs[mesh]
+        set_tex(ob, texs[item])
+        tmp = os.path.join(RENDER_DIR, "_icon_tmp.png")
+        shoot([ob], tmp, ICON * 4, pad=1.15)
+        make_icon(tmp, os.path.join(ICON_DIR, f"Item_{item}.png"))
+        sc.render.film_transparent = False
+        shoot([ob], os.path.join(RENDER_DIR, item + ".png"), 400)
+        sc.render.film_transparent = True
+    for item, (_, _, png, _, color) in VANILLA.items():
+        ob = import_vanilla(item)
+        set_tex(ob, tint_png(os.path.join(VREF, png + ".png"), os.path.join(TEX_DIR, item + ".png"), color))
+        tmp = os.path.join(RENDER_DIR, "_icon_tmp.png")
+        shoot([ob], tmp, ICON * 4, pad=1.15)
+        make_icon(tmp, os.path.join(ICON_DIR, f"Item_{item}.png"))
+        sc.render.film_transparent = False
+        shoot([ob], os.path.join(RENDER_DIR, item + ".png"), 400)
+        sc.render.film_transparent = True
+    os.remove(os.path.join(RENDER_DIR, "_icon_tmp.png"))
+
+    # folha de contato com todos os icones ampliados 4x, para conferir
+    sheet_items = [i for i, _, _ in ITEMS] + list(VANILLA)
+    sheet_n = len(sheet_items)
+    cols = 6
+    rows = math.ceil(sheet_n / cols)
+    S = ICON * 4
+    sheet = np.full((rows * S, cols * S, 4), (0.25, 0.25, 0.25, 1.0))
+    for i, item in enumerate(sheet_items):
+        img = bpy.data.images.load(os.path.join(ICON_DIR, f"Item_{item}.png"))
+        ic = np.array(img.pixels[:]).reshape(ICON, ICON, 4).repeat(4, 0).repeat(4, 1)
+        r, c = rows - 1 - i // cols, i % cols
+        blk = sheet[r * S:(r + 1) * S, c * S:(c + 1) * S]
+        blk[:] = blk * (1 - ic[..., 3:4]) + ic * ic[..., 3:4]
+        bpy.data.images.remove(img)
+    sv = bpy.data.images.new("sheet", cols * S, rows * S, alpha=True)
+    sv.pixels = sheet.ravel().tolist()
+    sv.filepath_raw = os.path.join(RENDER_DIR, "icones_x4.png")
+    sv.file_format = "PNG"
+    sv.save()
+    print("[HS] pronto")

@@ -1,0 +1,564 @@
+module Homespun
+{
+    craftRecipe HS_MakeWoodenPeg
+    {
+        time = 150,
+        Tags = AnySurfaceCraft,
+        xpAward = Carving:5,
+        SkillRequired = Carving:1,
+        timedAction = SharpenStakeWood,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.TreeBranch2;Base.WoodenStick2] flags[Prop2],
+        }
+        outputs
+        {
+            item 3 Homespun.HS_WoodenPeg,
+        }
+    }
+
+    /* ---- Lote 1: fogo (ficha 06) ---- */
+
+    /* Recipiente que vai ao fogo, de lata para cima (Paulo, 2026-12-02); a tag base:cookable aceitava copo de vidro, garrafa etc. */
+    craftRecipe HS_RenderTallow
+    {
+        timedAction = MixingBowl,
+        time = 200,
+        OnTest = RecipeCodeOnTest.openFire,
+        Tooltip = Tooltip_Recipe_OpenFire,
+        Tags = AnySurfaceCraft,
+        category = Cooking,
+        xpAward = Cooking:5,
+        inputs
+        {
+            item 2 [Homespun.HS_AnimalFat] flags[ItemCount],
+            item 1 [Base.TinCanEmpty;Base.WaterRationCanEmpty;Base.Saucepan;Base.SaucepanCopper;Base.Pot;Base.PotForged;Base.RoastingPan;Base.ClayJar;Base.ClayJarGlazed;Homespun.HS_ClayCookingPot] mode:keep,
+        }
+        outputs
+        {
+            item 1 Homespun.HS_Tallow,
+        }
+    }
+
+    craftRecipe HS_MakeTallowTorch
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Base.TreeBranch2;Base.WoodenStick2;Base.LongStick] flags[Prop1],
+            item 1 [Base.RippedSheets;Base.BurlapPiece;Base.LeatherStrips],
+            item 1 [Homespun.HS_Tallow;Base.Lard] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowTorch,
+        }
+    }
+
+    /* acender: 3 jeitos (fonte de fogo, fogueira acesa perto, friccao). Sempre nasce acesa na mao.
+       A fonte de fogo e a lista de base:startfire SEM a propria tocha acesa: com a tag, a tocha acesa
+       mostrava "Acender tocha" no menu dela (Paulo, 2026-12-02). */
+    craftRecipe HS_LightTallowTorch
+    {
+        timedAction = Making,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_TallowTorch] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+            item 1 [Base.Lighter;Base.LighterDisposable;Base.LighterBBQ;Base.Lighter_Battery;Base.MagnesiumFirestarter;Base.Matchbox;Base.Matches;Base.CandleLit],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowTorchLit flags[EquipSecondary;SetActivated],
+        }
+    }
+
+    craftRecipe HS_LightTallowTorchAtFire
+    {
+        timedAction = Making,
+        time = 30,
+        OnTest = RecipeCodeOnTest.openFire,
+        Tooltip = Tooltip_Recipe_OpenFire,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_TallowTorch] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowTorchLit flags[EquipSecondary;SetActivated],
+        }
+    }
+
+    craftRecipe HS_LightTallowTorchFriction
+    {
+        timedAction = SharpenStakeWood,
+        time = 600,
+        Tags = AnySurfaceCraft,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_TallowTorch] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+            item 1 [Base.PercedWood] mode:keep flags[Prop2],
+            item 1 [Base.TreeBranch2;Base.WoodenStick2] mode:keep flags[Prop1],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowTorchLit flags[EquipSecondary;SetActivated],
+        }
+    }
+
+    craftRecipe HS_ExtinguishTallowTorch
+    {
+        timedAction = Making,
+        time = 5,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_TallowTorchLit] mode:destroy flags[InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowTorch,
+        }
+    }
+
+    /* ---- Lote 2: madeira e porta (fichas 01, 02) ---- */
+
+    craftRecipe HS_CarveWoodenWedge
+    {
+        time = 250,
+        SkillRequired = Carving:5,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:20,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.LargeBranch] flags[Prop2],
+        }
+        outputs
+        {
+            item 2 Homespun.HS_WoodenWedge,
+        }
+    }
+
+    /* Rachar tora: 2 pranchas (serra de metal da 3 tabuas). */
+    craftRecipe HS_SplitLogWedge
+    {
+        timedAction = HS_SplitLog,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Carpentry,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 1 [Base.Log] flags[Prop2],
+            item 2 [Homespun.HS_WoodenWedge] mode:keep flags[MayDegrade],
+            item 1 tags[base:stonemaul;base:sledgehammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Homespun.HS_RoughPlank,
+            item 1 Base.Splinters,
+        }
+    }
+
+    craftRecipe HS_CarveRoughPlank
+    {
+        time = 200,
+        SkillRequired = Carving:2,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:10,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Homespun.HS_RoughPlank] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Base.Plank,
+        }
+    }
+
+    craftRecipe HS_MakeLeatherHinge
+    {
+        timedAction = CraftWeapon1H,
+        time = 80,
+        Tags = AnySurfaceCraft,
+        category = Carpentry,
+        inputs
+        {
+            item 1 [Base.LeatherStrips],
+            item 2 [Homespun.HS_WoodenPeg;Base.Nails],
+            item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_LeatherHinge,
+        }
+    }
+
+    craftRecipe HS_CarveWoodenHandle
+    {
+        time = 100,
+        SkillRequired = Carving:1,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:5,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.TreeBranch2;Base.WoodenStick2] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_WoodenHandle,
+        }
+    }
+
+    /* ---- Lote 3: ferramentas e cozinha (fichas 01-05) ---- */
+
+    craftRecipe HS_MakeBoneShears
+    {
+        time = 250,
+        SkillRequired = Carving:4,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeBone,
+        xpAward = Carving:20,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 2 [Base.SharpBoneFragment] flags[Prop2],
+            item 1 [Base.LeatherStrips],
+            item 1 [Homespun.HS_WoodenPeg;Base.Nails],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_BoneShears,
+        }
+    }
+
+    /* Cabeca de maca sem ferramenta de metal (Paulo, 2026-12-02): mesma pericia da vanilla (Masonry 8),
+       mas aceita marreta de pedra e martelos alem da clubhammer, e cinzel de pedra alem do de metal.
+       Sai Base.StoneMaceHead, entao a montagem vanilla (AssembleStoneMace) faz a maca de 1 e de 2 maos. */
+    craftRecipe HS_MakeStoneMaceHead
+    {
+        time = 300,
+        SkillRequired = Masonry:8,
+        xpAward = Masonry:80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Masonry,
+        timedAction = HammerStoneStanding,
+        OnCreate = RecipeCodeOnCreate.minorCondition,
+        inputs
+        {
+            item 1 [Base.FlatStone] flags[Prop2],
+            item 1 tags[base:stonemaul;base:clubhammer;base:sledgehammer;base:hammer;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:crudechisel;base:masonschisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.StoneMaceHead,
+        }
+    }
+
+    craftRecipe HS_MakeClayCookingPot
+    {
+        timedAction = Craft_PotteryWheel,
+        time = 120,
+        Tags = PotteryWheel,
+        xpAward = Pottery:15,
+        category = Pottery,
+        inputs
+        {
+            item 4 [Base.Clay],
+            item 1 [*] mode:keep flags[ItemIsFluid;HandcraftOnly],
+            -fluid 0.25 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayCookingPotUnfired,
+        }
+    }
+
+    craftRecipe HS_FireClayCookingPot
+    {
+        time = 20,
+        timedAction = Making_With_Kiln,
+        Tags = KilnSmall;KilnLarge,
+        category = Pottery,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayCookingPotUnfired],
+            item 1 tags[base:startfire],
+            item 1 tags[base:log;base:charcoal],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayCookingPot,
+        }
+    }
+
+    /* Servir: 2 tigelas (a panela de metal serve ate 4). */
+    craftRecipe HS_ServeClayPot
+    {
+        timedAction = MixingBowl,
+        time = 80,
+        OnCreate = RecipeCodeOnCreate.inheritFoodNameBowl,
+        Tooltip = Tooltip_Recipe_CookedPortion,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        inputs
+        {
+            item 2 [Base.Bowl;Base.ClayBowl] mode:destroy flags[ItemCount],
+            item 1 [Homespun.HS_ClayPotSoup;Homespun.HS_ClayPotStew] mappers[bowlType;potType] flags[InheritCondition;InheritCooked;InheritFood;ItemCount],
+        }
+        outputs
+        {
+            item 2 mapper:bowlType flags[DontInheritCondition],
+            item 1 mapper:potType,
+        }
+        itemMapper bowlType
+        {
+            Base.SoupBowl = Homespun.HS_ClayPotSoup,
+            Base.StewBowl = Homespun.HS_ClayPotStew,
+        }
+        itemMapper potType
+        {
+            Homespun.HS_ClayCookingPot = Homespun.HS_ClayPotSoup,
+            Homespun.HS_ClayCookingPot = Homespun.HS_ClayPotStew,
+        }
+    }
+
+    craftRecipe HS_CarveSealedLid
+    {
+        time = 120,
+        SkillRequired = Carving:1,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:5,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.TreeBranch2;Base.WoodenStick2] flags[Prop2],
+            item 1 [Homespun.HS_Tallow;Base.Lard] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_SealedLid,
+        }
+    }
+
+    /* Copia da MakeJar com a tampa de madeira. Mesmo pre-requisito da vanilla (Paulo, 2026-12-02): aprendida pela
+       revista FarmingMag5 (HS_override_items.txt) ou sozinha aos 8 de Cooking. */
+    craftRecipe HS_MakeJarSealed
+    {
+        timedAction = MixingBowl,
+        time = 100,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:8,
+        OnCreate = RecipeCodeOnCreate.makeJar,
+        Tags = InHandCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:10,
+        inputs
+        {
+            item 1 tags[base:dullknife;base:sharpknife;base:meatcleaver] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:jar] mode:destroy flags[ItemCount],
+            item 1 [Homespun.HS_SealedLid],
+            item 6 [Base.BellPepper;5:Base.Broccoli;2:Base.Cabbage;5:Base.Carrots;3:Base.Eggplant;4:Base.Leek;3:Base.Potato;15:Base.RedRadish;4:Base.Tomato;1:Base.FishRoe] mappers[veggieType] flags[InheritFood;ItemCount] mode:destroy,
+            item 2.0 tags[base:vinegar],
+            item 1.0 [Base.Salt;Base.SeasoningSalt],
+            item 1 [*],
+            -fluid 0.5 [Water],
+        }
+        outputs
+        {
+            item 1 mapper:veggieType,
+        }
+        itemMapper veggieType
+        {
+            Base.CannedBellPepper = Base.BellPepper,
+            Base.CannedBroccoli = Base.Broccoli,
+            Base.CannedCabbage = Base.Cabbage,
+            Base.CannedCarrots = Base.Carrots,
+            Base.CannedEggplant = Base.Eggplant,
+            Base.CannedLeek = Base.Leek,
+            Base.CannedPotato = Base.Potato,
+            Base.CannedRedRadish = Base.RedRadish,
+            Base.CannedTomato = Base.Tomato,
+            Base.CannedRoe = Base.FishRoe,
+        }
+    }
+
+    craftRecipe HS_MakeHideGlue
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        OnTest = RecipeCodeOnTest.openFire,
+        Tooltip = Tooltip_Recipe_OpenFire,
+        Tags = AnySurfaceCraft,
+        category = Cooking,
+        inputs
+        {
+            item 2 [Base.LeatherStrips;Base.AnimalBone;Base.SmallAnimalBone],
+            item 1 [Base.TinCanEmpty;Base.WaterRationCanEmpty;Base.Saucepan;Base.SaucepanCopper;Base.Pot;Base.PotForged;Base.RoastingPan;Base.ClayJar;Base.ClayJarGlazed;Homespun.HS_ClayCookingPot] mode:keep,
+            -fluid 0.5 [Water],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_HideGlue,
+        }
+    }
+
+    /* Copia da FixWithGlue: 3 usos de cola de couro contra 2 da cola de loot, e mais tempo. */
+    craftRecipe HS_FixWithHideGlue
+    {
+        time = 240,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Repair,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:5,
+        OnCreate = RecipeCodeOnCreate.genericFixing,
+        Tooltip = Tooltip_Recipe_CanFailAndDamage,
+        inputs
+        {
+            item 1 tags[base:repairwithglue] mode:keep flags[Prop2;IsDamaged],
+            item 3 [Homespun.HS_HideGlue] flags[Prop1],
+        }
+        outputs
+        {
+        }
+    }
+
+    craftRecipe HS_MakeTreatedTwine
+    {
+        timedAction = Knitting,
+        time = 200,
+        OnTest = RecipeCodeOnTest.openFire,
+        Tooltip = Tooltip_Recipe_OpenFire,
+        SkillRequired = Tailoring:2,
+        Tags = AnySurfaceCraft,
+        category = Tailoring,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 3 [Base.Twine],
+            item 1 [Homespun.HS_Tallow;Base.Lard] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TreatedTwine,
+        }
+    }
+
+    /* Copia da MakeFishingNet trocando o arame. Mesmo pre-requisito da vanilla: revista FishingMag2 ou sozinha aos 6 de Fishing. */
+    craftRecipe HS_MakeFishingNetTwine
+    {
+        timedAction = Knitting,
+        time = 200,
+        NeedToBeLearn = true,
+        AutoLearnAny = Fishing:6,
+        Tags = InHandCraft;Fishing,
+        category = Fishing,
+        inputs
+        {
+            item 10 [Base.Twine],
+            item 5 [Homespun.HS_TreatedTwine],
+        }
+        outputs
+        {
+            item 1 Base.FishingNet,
+        }
+    }
+
+    /* ---- Lote 4: vela de sebo e cantil de couro (2026-12-02) ---- */
+
+    craftRecipe HS_MakeTallowCandle
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_Tallow] flags[ItemCount],
+            item 1 [Base.Twine],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowCandle,
+        }
+    }
+
+    craftRecipe HS_LightTallowCandle
+    {
+        timedAction = Making,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_TallowCandle] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+            item 1 tags[base:startfire],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowCandleLit flags[EquipSecondary;SetActivated],
+        }
+    }
+
+    craftRecipe HS_ExtinguishTallowCandle
+    {
+        timedAction = Making,
+        time = 5,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_TallowCandleLit] mode:destroy flags[InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_TallowCandle,
+        }
+    }
+
+    craftRecipe HS_MakeLeatherCanteen
+    {
+        timedAction = SewingCloth,
+        time = 200,
+        SkillRequired = Tailoring:2,
+        Tags = AnySurfaceCraft,
+        category = Tailoring,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 [Homespun.HS_Tallow] flags[ItemCount],
+            item 1 [Base.Twine],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_LeatherCanteen,
+        }
+    }
+}

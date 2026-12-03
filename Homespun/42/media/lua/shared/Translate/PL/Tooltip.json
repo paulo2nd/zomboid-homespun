@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Wyrzeźbiony drewniany łącznik. Zastępuje gwoździe w prostych drewnianych konstrukcjach (stolarstwo poziom 1). Gwoździe nadal działają.",
+    "Tooltip_HS_TallowTorch": "Spala łój. Działa tylko zapalona i trzymana w ręce: gaśnie po odłożeniu. Może rozpalić piec. Nie da się jej uzupełnić; zrób nową.",
+    "Tooltip_HS_DoorParts": "Zastępuje metalową część w drewnianych drzwiach poziomu 1 i drewnianej furtce. Drzwi z drewnianym uchwytem nie mają klucza.",
+    "Tooltip_HS_BoneShears": "Tną tkaninę i skórę jak nożyczki, ale szybko się zużywają. Naprawa klejem.",
+    "Tooltip_HS_Tallow": "Wytopiony tłuszcz zwierzęcy. Do pochodni, świec, uszczelnionych pokrywek, nasączonego sznurka i skórzanych manierek.",
+    "Tooltip_HS_AnimalFat": "Surowy tłuszcz z uboju. Wytop z niego łój przy otwartym ogniu. Psuje się jak mięso.",
+    "Tooltip_HS_WoodenWedge": "Wbijany młotem, by rozłupać kłodę. Szybko się zużywa.",
+    "Tooltip_HS_RoughPlank": "Połowa rozłupanej kłody. Wyrzeźbij z niej deskę.",
+    "Tooltip_HS_ClayCookingPot": "Mieści 1 l. Gotuj zupy i gulasze nad ogniem.",
+    "Tooltip_HS_SealedLid": "Jednorazowa pokrywka do przetworów.",
+    "Tooltip_HS_HideGlue": "Naprawia narzędzia, które przyjmują klej, ale zużywa go więcej niż kupny klej.",
+    "Tooltip_HS_TreatedTwine": "Pleciony sznurek natłuszczony łojem. Zastępuje drut w sieci rybackiej.",
+    "Tooltip_HS_TallowCandle": "Świeci słabiej i krócej niż kupna świeca.",
+    "Tooltip_HS_LeatherCanteen": "Mieści 0,4 l wody. Nie można jej podgrzewać."
+}

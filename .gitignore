@@ -1,0 +1,23 @@
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# Blender
+*.blend1
+
+# Referências internas do projeto (ficam só na máquina)
+/docs/
+/gaps/
+
+# Arquivos do jogo (direitos autorais da The Indie Stone): só o README entra
+/vanilla-ref/*
+!/vanilla-ref/README.md
+
+# Ferramentas de terceiros, com git próprio: só o README entra
+/tools/*
+!/tools/README.md
+
+# Gerados só para conferência
+/art/renders/
+/art/tiles/_check/

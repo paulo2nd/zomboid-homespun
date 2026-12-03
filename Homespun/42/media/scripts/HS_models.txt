@@ -1,0 +1,175 @@
+/*
+  GERADO por art/blender/make_models.py. Nao editar a mao: rode o script de novo.
+  Formato copiado do vanilla B42: vanilla-ref/scripts/generated/models_items.txt
+  (Log, TreeBranch, CandleGround, HandTorch/HandTorchOn) e models_weapons.txt (Plank).
+  Malhas em metros, Y para cima, frame identidade, como os .x vanilla (vanilla-ref/models).
+  Uso nos itens: StaticModel = Homespun.<model>, WorldStaticModel = Homespun.<model>,
+  Icone: Icon = <item> (arquivo media/textures/Item_<item>.png, 32x32).
+*/
+module Homespun
+{
+    model HS_WoodenWedge
+    {
+        mesh = WorldItems/HS_WoodenWedge,
+        texture = WorldItems/HS_WoodenWedge,
+        scale = 1.0,
+    }
+
+    model HS_RoughPlank
+    {
+        mesh = WorldItems/HS_RoughPlank,
+        texture = WorldItems/HS_RoughPlank,
+        scale = 0.5,
+    }
+
+    model HS_TallowTorch
+    {
+        mesh = WorldItems/HS_TallowTorch,
+        texture = WorldItems/HS_TallowTorch,
+        scale = 0.7,
+    }
+
+    model HS_TallowTorchLit
+    {
+        mesh = WorldItems/HS_TallowTorchLit,
+        texture = WorldItems/HS_TallowTorchLit,
+        scale = 0.7,
+    }
+
+    model HS_WoodenPeg
+    {
+        mesh = WorldItems/HS_WoodenPeg,
+        texture = WorldItems/HS_WoodenPeg,
+        scale = 1.0,
+    }
+
+    model HS_AnimalFat
+    {
+        mesh = WorldItems/HS_AnimalFat,
+        texture = WorldItems/HS_AnimalFat,
+        scale = 1.0,
+    }
+
+    model HS_Tallow
+    {
+        mesh = WorldItems/HS_Tallow,
+        texture = WorldItems/HS_Tallow,
+        scale = 1.0,
+    }
+
+    model HS_LeatherHinge
+    {
+        mesh = WorldItems/HS_LeatherHinge,
+        texture = WorldItems/HS_LeatherHinge,
+        scale = 1.0,
+    }
+
+    model HS_WoodenHandle
+    {
+        mesh = WorldItems/HS_WoodenHandle,
+        texture = WorldItems/HS_WoodenHandle,
+        scale = 1.0,
+    }
+
+    model HS_BoneShears
+    {
+        mesh = WorldItems/HS_BoneShears,
+        texture = WorldItems/HS_BoneShears,
+        scale = 1.0,
+    }
+
+    model HS_ClayCookingPotUnfired
+    {
+        mesh = WorldItems/HS_ClayCookingPot,
+        texture = WorldItems/HS_ClayCookingPotUnfired,
+        scale = 1.0,
+    }
+
+    model HS_ClayCookingPot
+    {
+        mesh = WorldItems/HS_ClayCookingPot,
+        texture = WorldItems/HS_ClayCookingPot,
+        scale = 1.0,
+    }
+
+    model HS_ClayPotSoup
+    {
+        mesh = WorldItems/HS_ClayCookingPot,
+        texture = WorldItems/HS_ClayPotSoup,
+        scale = 1.0,
+    }
+
+    model HS_ClayPotStew
+    {
+        mesh = WorldItems/HS_ClayCookingPot,
+        texture = WorldItems/HS_ClayPotStew,
+        scale = 1.0,
+    }
+
+    model HS_SealedLid
+    {
+        mesh = WorldItems/HS_SealedLid,
+        texture = WorldItems/HS_SealedLid,
+        scale = 1.0,
+    }
+
+    model HS_TallowCandle
+    {
+        mesh = WorldItems/HS_TallowCandle,
+        texture = WorldItems/HS_TallowCandle,
+        scale = 1.0,
+    }
+
+    model HS_TallowCandleLit
+    {
+        mesh = WorldItems/HS_TallowCandleLit,
+        texture = WorldItems/HS_TallowCandleLit,
+        scale = 1.0,
+    }
+
+    model HS_LeatherCanteen
+    {
+        mesh = WorldItems/HS_LeatherCanteen,
+        texture = WorldItems/HS_LeatherCanteen,
+        scale = 1.0,
+    }
+
+    model HS_HideGlue
+    {
+        mesh = WorldItems/HS_HideGlue,
+        texture = WorldItems/HS_HideGlue,
+        scale = 1.0,
+    }
+
+    model HS_TreatedTwine
+    {
+        mesh = WorldItems/Twine,
+        texture = WorldItems/HS_TreatedTwine,
+        scale = 0.6,
+    }
+
+    model HS_TallowTorch_Hand
+    {
+        mesh = WorldItems/HS_TallowTorch_Hand,
+        texture = WorldItems/HS_TallowTorch,
+        scale = 0.7,
+        attachment Bip01_Prop2
+        {
+            offset = -0.0131 -0.0221 0.0007,
+            rotate = 0.0 -86.9102 0.0,
+        }
+    }
+
+    model HS_TallowTorchLit_Hand
+    {
+        mesh = WorldItems/HS_TallowTorchLit_Hand,
+        texture = WorldItems/HS_TallowTorchLit,
+        scale = 0.7,
+        attachment Bip01_Prop2
+        {
+            offset = -0.0131 -0.0221 0.0007,
+            rotate = 0.0 -86.9102 0.0,
+        }
+    }
+
+}

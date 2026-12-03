@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Oyulmuş ahşap bağlantı. Basit ahşap yapılarda (marangozluk 1. seviye) çivi yerine kullanılır. Çiviler de çalışır.",
+    "Tooltip_HS_TallowTorch": "İç yağı yakar. Yalnızca yanarken ve elde tutulurken çalışır: kaldırınca söner. Fırınları yakabilir. Doldurulamaz; yenisini yapın.",
+    "Tooltip_HS_DoorParts": "1. seviye ahşap kapıda ve ahşap çit kapısında metal parçanın yerini alır. Ahşap kulpla yapılan kapının anahtarı olmaz.",
+    "Tooltip_HS_BoneShears": "Kumaş ve deriyi makas gibi keser ama çabuk aşınır. Tutkalla onarılır.",
+    "Tooltip_HS_Tallow": "Eritilmiş hayvansal yağ. Meşale, mum, mühürlü kapak, işlenmiş sicim ve deri matara için kullanılır.",
+    "Tooltip_HS_AnimalFat": "Kesimden çıkan çiğ yağ. Açık ateşin yanında iç yağına eritin. Et gibi bozulur.",
+    "Tooltip_HS_WoodenWedge": "Kütük yarmak için balyozla çakılır. Çabuk aşınır.",
+    "Tooltip_HS_RoughPlank": "Yarılmış kütüğün yarısı. Oyarak kalas yapın.",
+    "Tooltip_HS_ClayCookingPot": "1 L alır. Ateşte çorba ve yahni pişirin.",
+    "Tooltip_HS_SealedLid": "Konserve için tek kullanımlık kapak.",
+    "Tooltip_HS_HideGlue": "Tutkal kabul eden aletleri onarır ama hazır tutkaldan fazla harcar.",
+    "Tooltip_HS_TreatedTwine": "İç yağıyla yağlanmış örgü sicim. Balık ağında telin yerini alır.",
+    "Tooltip_HS_TallowCandle": "Hazır mumdan daha az ışık verir ve daha kısa yanar.",
+    "Tooltip_HS_LeatherCanteen": "0,4 L su alır. Isıtılamaz."
+}

@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Subjecció de fusta tallada. Substitueix els claus en construccions senzilles de fusta (fusteria nivell 1). Els claus continuen servint.",
+    "Tooltip_HS_TallowTorch": "Crema sèu. Només funciona encesa i a la mà: s'apaga en desar-la. Pot encendre forns. No es pot recarregar; fes-ne una altra.",
+    "Tooltip_HS_DoorParts": "Substitueix la peça de metall a la porta de fusta nivell 1 i a la porta de tanca de fusta. Una porta feta amb tirador de fusta no té clau.",
+    "Tooltip_HS_BoneShears": "Talla roba i cuir com unes tisores, però es desgasta ràpid. Es repara amb cola.",
+    "Tooltip_HS_Tallow": "Greix animal fos. Serveix per a torxes, espelmes, tapes segellades, cordill tractat i cantimplores de cuir.",
+    "Tooltip_HS_AnimalFat": "Greix cru de l'escorxament. Fon-lo en sèu al costat d'un foc obert. Es fa malbé com la carn.",
+    "Tooltip_HS_WoodenWedge": "Es colpeja amb una maça per partir troncs. Es desgasta ràpid.",
+    "Tooltip_HS_RoughPlank": "Meitat d'un tronc partit. Talla'l per obtenir un tauló.",
+    "Tooltip_HS_ClayCookingPot": "Hi caben 1 L. Fes sopes i estofats al foc.",
+    "Tooltip_HS_SealedLid": "Tapa d'un sol ús per a conserves.",
+    "Tooltip_HS_HideGlue": "Repara eines que admeten cola, però en gasta més que la cola comprada.",
+    "Tooltip_HS_TreatedTwine": "Cordill trenat i greixat amb sèu. Substitueix el filferro a la xarxa de pesca.",
+    "Tooltip_HS_TallowCandle": "Il·lumina menys i dura menys que una espelma comprada.",
+    "Tooltip_HS_LeatherCanteen": "Hi caben 0,4 L d'aigua. No es pot escalfar."
+}

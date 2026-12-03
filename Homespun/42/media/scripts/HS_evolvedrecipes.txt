@@ -1,0 +1,25 @@
+/* Sopa e ensopado na panela de barro (copia de SoupForged / StewForged). Menos ingredientes: 4 contra 6. */
+module Homespun
+{
+    evolvedrecipe HS_SoupClayPot
+    {
+        BaseItem = Homespun.HS_ClayCookingPot,
+        MaxItems = 4,
+        ResultItem = Homespun.HS_ClayPotSoup,
+        Cookable = true,
+        Name = Prepare Soup,
+        Template = Soup,
+        MinimumWater = 0.6,
+    }
+
+    evolvedrecipe HS_StewClayPot
+    {
+        BaseItem = Homespun.HS_ClayCookingPot,
+        MaxItems = 4,
+        ResultItem = Homespun.HS_ClayPotStew,
+        Cookable = true,
+        Name = Prepare Stew,
+        Template = Stew,
+        MinimumWater = 0.6,
+    }
+}

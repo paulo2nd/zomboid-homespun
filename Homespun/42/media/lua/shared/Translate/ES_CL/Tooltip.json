@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Sujeción de madera tallada. Sustituye a los clavos en construcciones de madera sencillas (carpintería nivel 1). Los clavos siguen sirviendo.",
+    "Tooltip_HS_TallowTorch": "Quema sebo. Solo funciona encendida y en la mano: se apaga al guardarla. Puede encender hornos. No se recarga; haz otra.",
+    "Tooltip_HS_DoorParts": "Sustituye la pieza de metal en la puerta de madera nivel 1 y en la puerta de valla de madera. Una puerta hecha con tirador de madera no tiene llave.",
+    "Tooltip_HS_BoneShears": "Corta tela y cuero como unas tijeras, pero se desgasta rápido. Se repara con cola.",
+    "Tooltip_HS_Tallow": "Grasa animal derretida. Sirve para antorchas, velas, tapas selladas, cordel tratado y cantimploras de cuero.",
+    "Tooltip_HS_AnimalFat": "Grasa cruda del despiece. Derrítela en sebo junto a un fuego abierto. Se estropea como la carne.",
+    "Tooltip_HS_WoodenWedge": "Se golpea con un mazo para partir troncos. Se desgasta rápido.",
+    "Tooltip_HS_RoughPlank": "Mitad de un tronco partido. Tállalo para obtener un tablón.",
+    "Tooltip_HS_ClayCookingPot": "Contiene 1 L. Prepara sopas y guisos al fuego.",
+    "Tooltip_HS_SealedLid": "Tapa de un solo uso para conservas.",
+    "Tooltip_HS_HideGlue": "Repara herramientas que admiten cola, pero gasta más que la cola comprada.",
+    "Tooltip_HS_TreatedTwine": "Cordel trenzado y engrasado con sebo. Sustituye al alambre en la red de pesca.",
+    "Tooltip_HS_TallowCandle": "Ilumina menos y dura menos que una vela comprada.",
+    "Tooltip_HS_LeatherCanteen": "Contiene 0,4 L de agua. No se puede calentar."
+}

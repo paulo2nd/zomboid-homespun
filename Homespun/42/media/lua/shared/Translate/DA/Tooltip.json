@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Snittet træsamling. Erstatter søm i simple træbygninger (tømrerarbejde niveau 1). Søm virker stadig.",
+    "Tooltip_HS_TallowTorch": "Brænder talg. Virker kun tændt og holdt i hånden: slukker, når den lægges væk. Kan tænde brændeovne. Kan ikke genopfyldes; lav en ny.",
+    "Tooltip_HS_DoorParts": "Erstatter metaldelen i trædøren niveau 1 og trælågen. En dør med træhåndtag har ingen nøgle.",
+    "Tooltip_HS_BoneShears": "Klipper stof og læder som en saks, men slides hurtigt. Repareres med lim.",
+    "Tooltip_HS_Tallow": "Smeltet dyrefedt. Bruges til fakler, lys, forseglede låg, behandlet snor og læderfeltflasker.",
+    "Tooltip_HS_AnimalFat": "Råt fedt fra slagtning. Smelt det til talg ved et åbent bål. Fordærves som kød.",
+    "Tooltip_HS_WoodenWedge": "Slås i med en forhammer for at kløve stammer. Slides hurtigt.",
+    "Tooltip_HS_RoughPlank": "Halvdelen af en kløvet stamme. Snit den til en planke.",
+    "Tooltip_HS_ClayCookingPot": "Rummer 1 L. Kog supper og gryderetter over bål.",
+    "Tooltip_HS_SealedLid": "Engangslåg til henkogning.",
+    "Tooltip_HS_HideGlue": "Reparerer værktøj, der tager lim, men bruger mere end købt lim.",
+    "Tooltip_HS_TreatedTwine": "Flettet snor smurt med talg. Erstatter ståltråd i fiskenettet.",
+    "Tooltip_HS_TallowCandle": "Svagere og kortere brændetid end et købt lys.",
+    "Tooltip_HS_LeatherCanteen": "Rummer 0,4 L vand. Kan ikke opvarmes."
+}

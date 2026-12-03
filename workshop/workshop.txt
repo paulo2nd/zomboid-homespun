@@ -1,0 +1,5 @@
+version=1
+title=Homespun: Pre-Industrial Survival
+description=Survive 100% in the wild: handmade, weaker substitutes for industrial items. Wooden pegs, tallow torch and candle, bone shears, clay cooking pot, leather hinge, hide glue, leather rain collector and canteen. Metal items still work. Build 42, multiplayer compatible.
+tags=Build 42;Items;Realistic;Multiplayer
+visibility=public

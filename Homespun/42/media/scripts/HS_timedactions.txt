@@ -1,0 +1,16 @@
+/* Acoes com som proprio do Homespun (2026-12-03). Mesmo modulo das vanilla (generated/timedactions.txt). */
+module Base
+{
+    /* Rachar tora: marreta batendo na cunha, um golpe de madeira a cada batida da animacao (modelo: HammerStoneStanding). */
+    timedAction HS_SplitLog
+    {
+        metabolics = HeavyWork,
+        actionAnim = HammerSmashSurface,
+        sound = Hammering,
+        soundTime = animation_event,
+        completionSound = BreakWoodItem,
+        muscleStrainFactor = 0.0133,
+        muscleStrainSkill = Strength,
+        muscleStrainParts = Hand_R;ForeArm_R;UpperArm_R,
+    }
+}

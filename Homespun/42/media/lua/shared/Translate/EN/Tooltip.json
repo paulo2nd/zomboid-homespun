@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Carved wooden fastener. Accepted instead of nails in simple wooden builds (level 1 carpentry). Nails still work.",
+    "Tooltip_HS_TallowTorch": "Burns tallow. Only works lit and held in hand: it goes out when unequipped. Can light kilns. Cannot be refuelled; make a new one.",
+    "Tooltip_HS_DoorParts": "Replaces the metal part in the level 1 wooden door and the wooden fence gate. A door built with the wooden pull has no key.",
+    "Tooltip_HS_BoneShears": "Cuts cloth and leather like scissors, but wears out fast. Repair with glue.",
+    "Tooltip_HS_Tallow": "Rendered animal fat. Used for torches, candles, sealed lids, treated twine and leather canteens.",
+    "Tooltip_HS_AnimalFat": "Raw fat from butchering. Render it into tallow next to an open fire. Spoils like meat.",
+    "Tooltip_HS_WoodenWedge": "Hammered with a maul to split logs. Wears out quickly.",
+    "Tooltip_HS_RoughPlank": "Half of a split log. Carve it into a plank.",
+    "Tooltip_HS_ClayCookingPot": "Holds 1 L. Cook soups and stews over a fire.",
+    "Tooltip_HS_SealedLid": "Single-use lid for preserving jars.",
+    "Tooltip_HS_HideGlue": "Repairs tools that accept glue, but uses more than store-bought glue.",
+    "Tooltip_HS_TreatedTwine": "Twine braided and greased with tallow. Replaces wire in the fishing net.",
+    "Tooltip_HS_TallowCandle": "Dimmer and shorter-lived than a store candle.",
+    "Tooltip_HS_LeatherCanteen": "Holds 0.4 L of water. Cannot be heated."
+}

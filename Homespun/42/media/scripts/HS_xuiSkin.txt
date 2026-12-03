@@ -1,0 +1,15 @@
+/* Nome e icone das construcoes novas no menu (modelo: vanilla entities/walls/entity_woodendoorlvl1_xuiSkin.txt).
+   Icon de construcao = nome exato do PNG em media/textures (vanilla: Build_CrateWood.png), sem o prefixo Item_ automatico dos itens.
+   Tem de ficar no module Base: o jogo ignora xuiSkin em outro modulo ("skin needs to be module Base"). */
+module Base
+{
+    xuiSkin default
+    {
+        entity ES_HS_RainCollectorLeather
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = Leather Rain Collector,
+            Icon = Item_HS_RainCollectorLeather,
+        }
+    }
+}

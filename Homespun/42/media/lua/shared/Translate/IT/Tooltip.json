@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Fissaggio di legno intagliato. Sostituisce i chiodi nelle costruzioni semplici in legno (falegnameria livello 1). I chiodi funzionano ancora.",
+    "Tooltip_HS_TallowTorch": "Brucia sego. Funziona solo accesa e tenuta in mano: si spegne se la riponi. Può accendere le fornaci. Non si ricarica; creane un'altra.",
+    "Tooltip_HS_DoorParts": "Sostituisce il pezzo di metallo nella porta di legno livello 1 e nel cancello di legno. Una porta fatta con la maniglia di legno non ha chiave.",
+    "Tooltip_HS_BoneShears": "Taglia stoffa e cuoio come le forbici, ma si consuma in fretta. Si ripara con la colla.",
+    "Tooltip_HS_Tallow": "Grasso animale sciolto. Serve per torce, candele, coperchi sigillati, spago trattato e borracce di cuoio.",
+    "Tooltip_HS_AnimalFat": "Grasso crudo della macellazione. Scioglilo in sego vicino a un fuoco aperto. Si guasta come la carne.",
+    "Tooltip_HS_WoodenWedge": "Si batte con una mazza per spaccare i tronchi. Si consuma in fretta.",
+    "Tooltip_HS_RoughPlank": "Metà di un tronco spaccato. Intaglialo per ottenere un'asse.",
+    "Tooltip_HS_ClayCookingPot": "Contiene 1 L. Prepara zuppe e stufati sul fuoco.",
+    "Tooltip_HS_SealedLid": "Coperchio monouso per conserve.",
+    "Tooltip_HS_HideGlue": "Ripara gli attrezzi che accettano la colla, ma ne consuma più della colla comprata.",
+    "Tooltip_HS_TreatedTwine": "Spago intrecciato e ingrassato col sego. Sostituisce il filo di ferro nella rete da pesca.",
+    "Tooltip_HS_TallowCandle": "Fa meno luce e dura meno di una candela comprata.",
+    "Tooltip_HS_LeatherCanteen": "Contiene 0,4 L d'acqua. Non può essere scaldata."
+}

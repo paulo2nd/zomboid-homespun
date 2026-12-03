@@ -1,0 +1,11 @@
+name=Homespun: Pre-Industrial Survival
+id=Homespun
+description=Survive 100% in the wild. Handmade, weaker substitutes for industrial items: wooden pegs for nails, tallow torch and candle for fire, bone shears, clay cooking pot, leather hinge, hide glue, leather rain collector and canteen. Metal items are still accepted everywhere. Multiplayer compatible.
+poster=poster.png
+icon=icon.png
+author=Darksome
+url=https://steamcommunity.com/profiles/76561198006443976/
+modversion=0.1.0
+versionMin=42.22
+pack=homespun
+tiledef=homespun 7311

@@ -1,0 +1,16 @@
+{
+    "Tooltip_HS_WoodenPeg": "Gesneden houten verbinding. Vervangt spijkers bij eenvoudige houten bouwwerken (timmeren niveau 1). Spijkers werken nog steeds.",
+    "Tooltip_HS_TallowTorch": "Brandt op talg. Werkt alleen brandend in de hand: dooft als je hem wegdoet. Kan ovens aansteken. Niet bij te vullen; maak een nieuwe.",
+    "Tooltip_HS_DoorParts": "Vervangt het metalen onderdeel in de houten deur niveau 1 en het houten hekwerkpoortje. Een deur met houten greep heeft geen sleutel.",
+    "Tooltip_HS_BoneShears": "Knipt stof en leer als een schaar, maar slijt snel. Repareren met lijm.",
+    "Tooltip_HS_Tallow": "Uitgesmolten dierlijk vet. Voor fakkels, kaarsen, verzegelde deksels, behandeld touw en leren veldflessen.",
+    "Tooltip_HS_AnimalFat": "Rauw vet van het slachten. Smelt het uit tot talg bij een open vuur. Bederft als vlees.",
+    "Tooltip_HS_WoodenWedge": "Wordt met een moker ingeslagen om stammen te splijten. Slijt snel.",
+    "Tooltip_HS_RoughPlank": "Helft van een gespleten stam. Snijd er een plank van.",
+    "Tooltip_HS_ClayCookingPot": "Bevat 1 L. Kook soepen en stoofpotten boven het vuur.",
+    "Tooltip_HS_SealedLid": "Deksel voor eenmalig gebruik bij inmaken.",
+    "Tooltip_HS_HideGlue": "Repareert gereedschap dat lijm aanneemt, maar verbruikt meer dan gekochte lijm.",
+    "Tooltip_HS_TreatedTwine": "Gevlochten touw, ingevet met talg. Vervangt ijzerdraad in het visnet.",
+    "Tooltip_HS_TallowCandle": "Geeft minder licht en brandt korter dan een gekochte kaars.",
+    "Tooltip_HS_LeatherCanteen": "Bevat 0,4 L water. Kan niet verwarmd worden."
+}

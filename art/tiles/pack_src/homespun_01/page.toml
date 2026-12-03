@@ -1,0 +1,18 @@
+name = "homespun_01"
+
+[entries.homespun_01_4]
+pos = [512, 0]
+size = [128, 256]
+
+[entries.homespun_01_5]
+pos = [640, 0]
+size = [128, 256]
+
+[entries.homespun_01_6]
+pos = [768, 0]
+size = [128, 256]
+
+[entries.homespun_01_7]
+pos = [896, 0]
+size = [128, 256]
+
