@@ -1,4 +1,5 @@
 #!/bin/sh
+# IMPORTANTE: workshop.txt guarda id=3850315912 (item publicado). Sem ele o upload cria um item NOVO na Steam.
 # Monta a pasta de upload em ~/Zomboid/Workshop/Homespun a partir do projeto.
 # Uso: sh workshop/build_workshop.sh   (depois: menu principal do jogo > Workshop > Homespun > upload)
 set -e
