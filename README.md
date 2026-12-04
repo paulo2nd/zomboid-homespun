@@ -1,71 +1,50 @@
+![Homespun: Pre-Industrial Survival](https://i.postimg.cc/rFRYzJRK/banner-hero.png)
+
 # Homespun: Pre-Industrial Survival
 
-Mod de Project Zomboid (Build 42, versionMin 42.22) para sobreviver 100% na natureza:
-substitutos feitos à mão, sempre mais fracos que a versão de metal, para itens que hoje
-dependem de loot industrial. Itens de metal continuam aceitos em todas as receitas.
-Compatível com multiplayer. Módulo e mod id: `Homespun`, prefixo `HS_`.
+A Project Zomboid (Build 42) mod for people who'd rather live in the woods than loot another hardware store.
 
-## Estrutura
+You know the feeling. You've got a cabin, a garden, a trap line, and then you need nails. Or matches to fire a pot. Or scissors to cut a sheet. And it's back to town you go.
 
-| Pasta | Conteúdo |
-|---|---|
-| `mod/` | o mod pronto para jogar (`42/` + `common/`; vira `Contents/mods/Homespun` na Workshop), inclusive os arquivos gerados |
-| `art/blender/` | scripts Blender que geram modelos, texturas, ícones e o tileset |
-| `art/branding/` | imagens-fonte (poster, preview, vitrines) |
-| `art/tiles/` | fonte do tileset `homespun_01` (entrada do pz-pack) |
-| `scripts/` | `gen_pegs.py`: gera a sobrescrita "prego OU cavilha" |
-| `workshop/` | página da Steam Workshop e script de montagem do upload |
+Homespun fixes that. Every industrial item that locks you out of a proper wilderness run gets a handmade version you can make from what you hunt, carve and gather. The catch: **the homemade stuff is always worse than the real thing.** Wooden pegs cost more to make, the tallow torch burns out fast, bone shears wear down quickly. Metal and store-bought items still work everywhere, so looting is still worth it. You just aren't stuck without it anymore.
 
-## Arquivos gerados (não editar à mão)
+**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850315912)**
 
-| Arquivo | Gerado por |
-|---|---|
-| `mod/42/media/scripts/HS_models.txt`, `media/models_X/WorldItems/*.fbx`, `media/textures/**/HS_*.png`, `art/renders/` | `art/blender/make_models.py` |
-| `mod/42/media/homespun.tiles`, `media/texturepacks/homespun.pack`, `art/tiles/` | `art/blender/make_tiles.py` (usa `tools/pz-pack`) |
-| `mod/42/icon.png`, `art/branding/icon.png` | `art/blender/make_branding.py` |
-| `mod/42/media/lua/shared/HS_NailRecipes.lua` | `scripts/gen_pegs.py` (lê `vanilla-ref/`) |
+## What's in it
 
-Poster, preview e vitrines são imagens feitas à parte e não são geradas por script.
+![Fire and light](https://i.postimg.cc/0ygXSw7K/items-fire-light.png)
 
-## Requisitos para regerar (fora do repositório)
+**Fire.** Butcher an animal and you get animal fat (more from a cow than a rabbit, none from a mouse). Render it into tallow over a campfire, then wrap a stick in a rag soaked in it: that's your improvised torch. It only burns while you hold it, it can't be refuelled, but it lights a pottery kiln. No more hoarding matches just to fire clay. There's a tallow candle too, if you want a bit of light at home.
 
-Três scripts usam pastas locais que não vão para o git:
+![Wood and building](https://i.postimg.cc/Cxyr8qbj/items-wood-building.png)
 
-| Pasta local | Usada por | Como recriar |
-|---|---|---|
-| `vanilla-ref/scripts/` | `scripts/gen_pegs.py` | copiar `media/scripts/` do jogo (inclui `generated/`) |
-| `vanilla-ref/models/` | `art/blender/make_models.py` | malhas vanilla de referência de escala (`Candle`, `HandTorch`, `Log`, `Plank`, `JarLid`...) |
-| `tools/pz-pack/` | `art/blender/make_tiles.py` | `git clone https://github.com/ScottyThePilot/pz-pack` e `cargo build --release` |
+**Wood.** Carve wooden pegs and use them instead of nails on the simple stuff: basic walls, floors, frames, fences, starter furniture, farm stations. Hinges and door knobs get a leather and wood version for the basic wooden door and the fence gate (no key though). No saw? Carve some wedges, split the log with a stone maul and carve the halves into planks. You'll get 2 planks per log instead of 3. There's also a leather rain collector that holds a bit less than the tarp one.
 
-Os arquivos do jogo são da The Indie Stone e não podem ser redistribuídos; no Mac ficam em
-`~/Library/Application Support/Steam/steamapps/common/ProjectZomboid/Project Zomboid.app/Contents/Java/media/`.
+![Cooking and water](https://i.postimg.cc/RZrptHwW/items-cooking-water.png)
 
-## Comandos (na raiz do projeto)
+**Tools and kitchen.** Bone shears that count as scissors (tailoring unlocked). A clay cooking pot for soups and stews. A wooden lid sealed with tallow for canning. Hide glue for repairs. Tallow-treated twine to make a fishing net without wire. A stone mace head without metal tools. A leather canteen.
 
-```sh
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
-$BLENDER -b -P art/blender/make_models.py   -- "$PWD"
-$BLENDER -b -P art/blender/make_tiles.py    -- "$PWD"
-$BLENDER -b -P art/blender/make_branding.py -- "$PWD"
-python3 scripts/gen_pegs.py          # depois de atualizar vanilla-ref com uma versão nova do jogo
-sh workshop/build_workshop.sh        # monta ~/Zomboid/Workshop/Homespun para o upload
-```
+## Good to know
 
-Para testar no jogo sem upload, um atalho para a pasta do mod:
-`ln -sfn "$PWD/mod" ~/Zomboid/mods/Homespun`
+- **Build 42**, tested on 42.22.
+- **Multiplayer works.** Server and clients stay in sync.
+- **Safe to add mid-save.** It doesn't replace any game file. If another mod already changed one of the recipes Homespun touches, Homespun leaves that recipe alone.
+- **Tweak it in the sandbox settings** (Homespun page): yields, costs, how far pegs go, and so on.
+- **28 languages**, the same ones the game has.
+- A few nail uses are hardcoded by the game and still need real nails: barricading, sheet ropes and some traps. Dismantling furniture still needs a metal saw.
 
-## Versões
+For servers: Workshop ID `3850315912`, Mod ID `Homespun`.
 
-Um commit por mudança lógica; uma tag por versão publicada na Workshop (`v0.1.0`, ...),
-igual ao `modversion` do `mod/42/mod.info`.
+## Found a bug? Have an idea?
 
-## Licença
+Open an issue here or leave a comment on the Workshop page. Screenshots and your `console.txt` help a lot.
 
-Pode copiar, modificar e redistribuir, inclusive em outros mods, **desde que dê o crédito**
-("Homespun, por Darksome — github.com/paulo2nd/zomboid-homespun").
+## For modders
 
-- **Código** (`.lua`, `.py`, `.sh`, scripts `.txt` e traduções `.json` do mod): [MIT](LICENSE).
-- **Arte e textos** (modelos `.fbx`, texturas e ícones `.png`, tileset, imagens de `art/` e `workshop/`,
-  descrição da Workshop): [CC BY 4.0](LICENSE-ART.md).
-- **Exceção:** trechos copiados dos scripts do jogo (as revistas em `HS_override_items.txt` e as linhas de
-  receita vanilla em `HS_NailRecipes.lua`) continuam da The Indie Stone e não entram nessas licenças.
+Want to poke around, build it yourself or borrow something? Build notes are in [BUILDING.md](BUILDING.md) (in Portuguese for now), and changes per version are in the [CHANGELOG](CHANGELOG.md).
+
+## License
+
+Feel free to use, change and share it, even inside your own mods, as long as you give credit ("Homespun, by Darksome"). Code is [MIT](LICENSE), art and text are [CC BY 4.0](LICENSE-ART.md). The few lines copied from the game's own recipes still belong to The Indie Stone.
+
+Made by [Darksome](https://steamcommunity.com/profiles/76561198006443976/).
