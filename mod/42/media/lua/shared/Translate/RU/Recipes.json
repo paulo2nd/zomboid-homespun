@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Сделать сальную свечу",
     "HS_LightTallowCandle": "Зажечь сальную свечу",
     "HS_ExtinguishTallowCandle": "Потушить сальную свечу",
-    "HS_MakeLeatherCanteen": "Сшить кожаную флягу"
+    "HS_MakeLeatherCanteen": "Сшить кожаную флягу",
+    "HS_CarveWoodenGambrel": "Вырезать деревянную распорку",
+    "HS_CarveBoneBuckle": "Вырезать костяную пряжку",
+    "HS_CarveWoodenJacks": "Вырезать деревянные щипцы для стекла",
+    "HS_MakeStoneHoe": "Сделать каменную мотыгу",
+    "HS_CarveWoodenLever": "Вырезать деревянный рычаг",
+    "HS_MakeClayBakingTray": "Вылепить глиняный противень",
+    "HS_FireClayBakingTray": "Обжечь глиняный противень",
+    "HS_MakeClayFryingPan": "Вылепить глиняную сковороду",
+    "HS_FireClayFryingPan": "Обжечь глиняную сковороду",
+    "HS_MakeChocolateCookieDoughClay": "Подготовить тесто для шоколадного печенья (глина)",
+    "HS_MakeChocolateChipCookieDoughClay": "Подготовить тесто для печенья с шоколадной крошкой (глина)",
+    "HS_MakeOatmealCookieDoughClay": "Подготовить тесто для овсяного печенья (глина)",
+    "HS_MakeSugarCookieDoughClay": "Подготовить тесто для сахарного печенья (глина)",
+    "HS_MakeShortbreadCookieDoughClay": "Подготовить тесто для песочного печенья (глина)",
+    "HS_Get6CookiesClay": "Достать 6 печений (глина)"
 }

@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Vyrobit lojovou svíčku",
     "HS_LightTallowCandle": "Zapálit lojovou svíčku",
     "HS_ExtinguishTallowCandle": "Uhasit lojovou svíčku",
-    "HS_MakeLeatherCanteen": "Ušít koženou polní láhev"
+    "HS_MakeLeatherCanteen": "Ušít koženou polní láhev",
+    "HS_CarveWoodenGambrel": "Vyřezat dřevěnou rozpěrku",
+    "HS_CarveBoneBuckle": "Vyřezat kostěnou přezku",
+    "HS_CarveWoodenJacks": "Vyřezat dřevěné kleště na sklo",
+    "HS_MakeStoneHoe": "Vyrobit kamennou motyku",
+    "HS_CarveWoodenLever": "Vyřezat dřevěnou páku",
+    "HS_MakeClayBakingTray": "Vytvarovat hliněný plech",
+    "HS_FireClayBakingTray": "Vypálit hliněný plech",
+    "HS_MakeClayFryingPan": "Vytvarovat hliněnou pánev",
+    "HS_FireClayFryingPan": "Vypálit hliněnou pánev",
+    "HS_MakeChocolateCookieDoughClay": "Připravit čokoládové sušenky (hlína)",
+    "HS_MakeChocolateChipCookieDoughClay": "Připravit těsto na sušenky s čokoládovými kousky (hlína)",
+    "HS_MakeOatmealCookieDoughClay": "Připravit ovesné sušenky (hlína)",
+    "HS_MakeSugarCookieDoughClay": "Připravit cukrové sušenky (hlína)",
+    "HS_MakeShortbreadCookieDoughClay": "Připravit máslové sušenky (hlína)",
+    "HS_Get6CookiesClay": "Získat 6 cookies (hlína)"
 }

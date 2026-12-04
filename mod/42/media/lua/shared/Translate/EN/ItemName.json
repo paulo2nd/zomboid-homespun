@@ -18,5 +18,20 @@
     "Homespun.HS_TreatedTwine": "Tallow-Treated Twine",
     "Homespun.HS_TallowCandle": "Tallow Candle",
     "Homespun.HS_TallowCandleLit": "Lit Tallow Candle",
-    "Homespun.HS_LeatherCanteen": "Leather Canteen"
+    "Homespun.HS_LeatherCanteen": "Leather Canteen",
+    "Homespun.HS_WoodenGambrel": "Wooden Gambrel",
+    "Homespun.HS_BoneBuckle": "Bone Buckle",
+    "Homespun.HS_WoodenJacks": "Wooden Glass Jacks",
+    "Homespun.HS_StoneHoe": "Stone Hoe",
+    "Homespun.HS_WoodenLever": "Wooden Lever",
+    "Homespun.HS_ClayBakingTrayUnfired": "Unfired Clay Baking Tray",
+    "Homespun.HS_ClayBakingTray": "Clay Baking Tray",
+    "Homespun.HS_ClayFryingPanUnfired": "Unfired Clay Frying Pan",
+    "Homespun.HS_ClayFryingPan": "Clay Frying Pan",
+    "Homespun.HS_ClayCookiesChocolateDough": "Baking Tray with Chocolate Cookies (clay)",
+    "Homespun.HS_ClayCookieChocolateChipDough": "Baking Tray with Chocolate Chip Cookies (clay)",
+    "Homespun.HS_ClayCookiesOatmealDough": "Baking Tray with Oatmeal Cookies (clay)",
+    "Homespun.HS_ClayCookiesSugarDough": "Baking Tray with Sugar Cookies (clay)",
+    "Homespun.HS_ClayCookiesShortbreadDough": "Baking Tray with Shortbread Cookies (clay)",
+    "Homespun.HS_ClayPanFriedVegetables": "Stir Fry (clay)"
 }

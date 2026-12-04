@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "처리한 노끈과 어망",
     "Sandbox_Homespun_TreatedTwine_tooltip": "수지 처리한 노끈과 그것으로 만드는 어망을 켠다.",
     "Sandbox_Homespun_RecipesNeedLearning": "병조림과 어망은 배워야 함",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "나무 뚜껑 병조림과 처리한 노끈 어망은 원래 레시피처럼 배워야 한다(잡지 또는 기술). 끄기: 처음부터 알고 있다."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "나무 뚜껑 병조림과 처리한 노끈 어망은 원래 레시피처럼 배워야 한다(잡지 또는 기술). 끄기: 처음부터 알고 있다.",
+    "Sandbox_Homespun_WoodenLever": "나무 지렛대",
+    "Sandbox_Homespun_WoodenLever_tooltip": "나무 지렛대를 켠다(바리케이드 제거).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "나무 지렛대: 조각 레벨",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "나무 지렛대를 깎는 데 필요한 조각 레벨.",
+    "Sandbox_Homespun_StoneHoeDurability": "돌 괭이: 내구도",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "새로 만든 돌 괭이의 내구도(금속: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "나무 유리 집게: 내구도",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "새로 만든 나무 유리 집게의 내구도.",
+    "Sandbox_Homespun_BoneBuckle": "뼈 버클",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "가죽과 벨트 레시피에서 뼈 버클도 쓸 수 있고, 깎아 만들 수 있다.",
+    "Sandbox_Homespun_WoodenGambrel": "나무 도축 갈고리대",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "도축 갈고리에서 나무 갈고리대도 쓸 수 있고, 깎아 만들 수 있다."
 }

@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Getränkte Schnur und Fischernetz",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Aktiviert die talggetränkte Schnur und das daraus hergestellte Fischernetz.",
     "Sandbox_Homespun_RecipesNeedLearning": "Einmachen und Netz müssen erlernt werden",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Das Einmachglas mit Holzdeckel und das Netz aus getränkter Schnur müssen wie die Originalrezepte erlernt werden (Zeitschrift oder Fertigkeit). Aus: von Anfang an bekannt."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Das Einmachglas mit Holzdeckel und das Netz aus getränkter Schnur müssen wie die Originalrezepte erlernt werden (Zeitschrift oder Fertigkeit). Aus: von Anfang an bekannt.",
+    "Sandbox_Homespun_WoodenLever": "Holzhebel",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Aktiviert den Holzhebel (entfernt Barrikaden).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Holzhebel: Schnitzstufe",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Benötigte Schnitzstufe für den Holzhebel.",
+    "Sandbox_Homespun_StoneHoeDurability": "Steinhacke: Haltbarkeit",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Haltbarkeit neuer Steinhacken (Metallhacke: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Hölzerne Glaszange: Haltbarkeit",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Haltbarkeit neuer hölzerner Glaszangen.",
+    "Sandbox_Homespun_BoneBuckle": "Knochenschnalle",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Leder- und Gürtelrezepte akzeptieren auch die Knochenschnalle, und sie kann geschnitzt werden.",
+    "Sandbox_Homespun_WoodenGambrel": "Hölzerner Schlachthaken",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Der Schlachthaken akzeptiert auch den hölzernen Schlachthaken, und er kann geschnitzt werden."
 }

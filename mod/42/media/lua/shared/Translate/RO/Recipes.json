@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Fă o lumânare de seu",
     "HS_LightTallowCandle": "Aprinde lumânarea de seu",
     "HS_ExtinguishTallowCandle": "Stinge lumânarea de seu",
-    "HS_MakeLeatherCanteen": "Coase un bidon de piele"
+    "HS_MakeLeatherCanteen": "Coase un bidon de piele",
+    "HS_CarveWoodenGambrel": "Cioplește un distanțier de lemn",
+    "HS_CarveBoneBuckle": "Cioplește o cataramă de os",
+    "HS_CarveWoodenJacks": "Cioplește un clește de lemn pentru sticlă",
+    "HS_MakeStoneHoe": "Fă o sapă de piatră",
+    "HS_CarveWoodenLever": "Cioplește o pârghie de lemn",
+    "HS_MakeClayBakingTray": "Modelează o tavă de copt din lut",
+    "HS_FireClayBakingTray": "Arde tava de copt din lut",
+    "HS_MakeClayFryingPan": "Modelează o tigaie de lut",
+    "HS_FireClayFryingPan": "Arde tigaia de lut",
+    "HS_MakeChocolateCookieDoughClay": "Prepară Fursecuri cu Ciocolată (lut)",
+    "HS_MakeChocolateChipCookieDoughClay": "Prepară Fursecuri cu Fulgi de Ciocolată (lut)",
+    "HS_MakeOatmealCookieDoughClay": "Prepară Fursecuri cu Ovăz (lut)",
+    "HS_MakeSugarCookieDoughClay": "Prepară Fursecuri cu Zahăr (lut)",
+    "HS_MakeShortbreadCookieDoughClay": "Prepară Fursecuri cu Unt (lut)",
+    "HS_Get6CookiesClay": "Obține 6 Fursecuri (lut)"
 }

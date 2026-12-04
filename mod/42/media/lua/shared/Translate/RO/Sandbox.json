@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Sfoară tratată și plasă de pescuit",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Activează sfoara tratată cu seu și plasa de pescuit făcută din ea.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conservele și plasa trebuie învățate",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Borcanul cu capac de lemn și plasa din sfoară tratată se învață ca rețetele originale (revistă sau abilitate). Dezactivat: cunoscute de la început."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Borcanul cu capac de lemn și plasa din sfoară tratată se învață ca rețetele originale (revistă sau abilitate). Dezactivat: cunoscute de la început.",
+    "Sandbox_Homespun_WoodenLever": "Pârghie de lemn",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Activează pârghia de lemn (scoate baricadele).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Pârghie de lemn: nivel de cioplit",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Nivelul de cioplit necesar pentru pârghia de lemn.",
+    "Sandbox_Homespun_StoneHoeDurability": "Sapă de piatră: durabilitate",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Durabilitatea noilor sape de piatră (cea de metal: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Clește de lemn pentru sticlă: durabilitate",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Durabilitatea noilor clești de lemn pentru sticlă.",
+    "Sandbox_Homespun_BoneBuckle": "Cataramă de os",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Rețetele din piele și curele acceptă și catarama de os, care se poate ciopli.",
+    "Sandbox_Homespun_WoodenGambrel": "Distanțier de lemn pentru carcase",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Cârligul de măcelar acceptă și distanțierul de lemn, care se poate ciopli."
 }

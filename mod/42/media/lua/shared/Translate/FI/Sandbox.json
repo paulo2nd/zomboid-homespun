@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Käsitelty naru ja kalaverkko",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Ottaa käyttöön talilla käsitellyn narun ja siitä tehdyn kalaverkon.",
     "Sandbox_Homespun_RecipesNeedLearning": "Säilöntä ja verkko on opittava",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Puukantinen säilöntäpurkki ja käsitellystä narusta tehty verkko on opittava kuten alkuperäiset reseptit (lehti tai taito). Pois: tunnettu alusta asti."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Puukantinen säilöntäpurkki ja käsitellystä narusta tehty verkko on opittava kuten alkuperäiset reseptit (lehti tai taito). Pois: tunnettu alusta asti.",
+    "Sandbox_Homespun_WoodenLever": "Puinen vipu",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Ottaa käyttöön puisen vivun (purkaa barrikadeja).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Puinen vipu: veistotaso",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Puisen vivun veistämiseen vaadittava veistotaso.",
+    "Sandbox_Homespun_StoneHoeDurability": "Kivikuokka: kestävyys",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Uusien kivikuokkien kestävyys (metallinen: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Puiset lasipihdit: kestävyys",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Uusien puisten lasipihtien kestävyys.",
+    "Sandbox_Homespun_BoneBuckle": "Luusolki",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Nahka- ja vyöreseptit hyväksyvät myös luusoljen, jonka voi veistää.",
+    "Sandbox_Homespun_WoodenGambrel": "Puinen ruhohaarukka",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Teurastuskoukku hyväksyy myös puisen ruhohaarukan, jonka voi veistää."
 }

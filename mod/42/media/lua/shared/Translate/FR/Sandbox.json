@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Ficelle traitée et filet de pêche",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Active la ficelle traitée au suif et le filet de pêche fabriqué avec.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conserves et filet à apprendre",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Le bocal avec couvercle en bois et le filet en ficelle traitée doivent être appris comme les recettes d'origine (magazine ou compétence). Désactivé : connus dès le départ."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Le bocal avec couvercle en bois et le filet en ficelle traitée doivent être appris comme les recettes d'origine (magazine ou compétence). Désactivé : connus dès le départ.",
+    "Sandbox_Homespun_WoodenLever": "Levier en bois",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Active le levier en bois (retire les barricades).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Levier en bois: niveau de sculpture",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Niveau de sculpture requis pour tailler le levier en bois.",
+    "Sandbox_Homespun_StoneHoeDurability": "Houe en pierre: durabilité",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Durabilité des nouvelles houes en pierre (houe en métal : 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Pince à verre en bois: durabilité",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Durabilité des nouvelles pinces à verre en bois.",
+    "Sandbox_Homespun_BoneBuckle": "Boucle en os",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Les recettes de cuir et de ceinture acceptent aussi la boucle en os, qui peut être taillée.",
+    "Sandbox_Homespun_WoodenGambrel": "Tinet en bois",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Le crochet de boucher accepte aussi le tinet en bois, qui peut être taillé."
 }

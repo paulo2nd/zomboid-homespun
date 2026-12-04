@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Lav talglys",
     "HS_LightTallowCandle": "Tænd talglys",
     "HS_ExtinguishTallowCandle": "Sluk talglys",
-    "HS_MakeLeatherCanteen": "Sy læderfeltflaske"
+    "HS_MakeLeatherCanteen": "Sy læderfeltflaske",
+    "HS_CarveWoodenGambrel": "Snit slagtespreder af træ",
+    "HS_CarveBoneBuckle": "Snit knoglespænde",
+    "HS_CarveWoodenJacks": "Snit glastang af træ",
+    "HS_MakeStoneHoe": "Lav stenhakke",
+    "HS_CarveWoodenLever": "Snit træløftestang",
+    "HS_MakeClayBakingTray": "Form lerbageplade",
+    "HS_FireClayBakingTray": "Brænd lerbageplade",
+    "HS_MakeClayFryingPan": "Form lerpande",
+    "HS_FireClayFryingPan": "Brænd lerpande",
+    "HS_MakeChocolateCookieDoughClay": " (ler)",
+    "HS_MakeChocolateChipCookieDoughClay": " (ler)",
+    "HS_MakeOatmealCookieDoughClay": " (ler)",
+    "HS_MakeSugarCookieDoughClay": " (ler)",
+    "HS_MakeShortbreadCookieDoughClay": " (ler)",
+    "HS_Get6CookiesClay": " (ler)"
 }

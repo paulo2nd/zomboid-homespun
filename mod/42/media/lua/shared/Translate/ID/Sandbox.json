@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Tali berlapis dan jaring ikan",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Mengaktifkan tali berlapis gajih dan jaring ikan yang dibuat darinya.",
     "Sandbox_Homespun_RecipesNeedLearning": "Pengawetan dan jaring harus dipelajari",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Toples dengan tutup kayu dan jaring dari tali berlapis harus dipelajari seperti resep aslinya (majalah atau keahlian). Mati: sudah diketahui sejak awal."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Toples dengan tutup kayu dan jaring dari tali berlapis harus dipelajari seperti resep aslinya (majalah atau keahlian). Mati: sudah diketahui sejak awal.",
+    "Sandbox_Homespun_WoodenLever": "Tuas Kayu",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Mengaktifkan tuas kayu (melepas barikade).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Tuas Kayu: level ukir",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Level ukir yang dibutuhkan untuk tuas kayu.",
+    "Sandbox_Homespun_StoneHoeDurability": "Cangkul Batu: ketahanan",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Ketahanan cangkul batu baru (logam: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Penjepit Kaca Kayu: ketahanan",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Ketahanan penjepit kaca kayu baru.",
+    "Sandbox_Homespun_BoneBuckle": "Gesper Tulang",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Resep kulit dan sabuk juga menerima gesper tulang, dan bisa diukir.",
+    "Sandbox_Homespun_WoodenGambrel": "Pengait Kayu Penggantung Daging",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Kait jagal juga menerima pengait kayu, dan bisa diukir."
 }

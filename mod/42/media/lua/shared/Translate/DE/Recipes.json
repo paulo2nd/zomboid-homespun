@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Talgkerze herstellen",
     "HS_LightTallowCandle": "Talgkerze anzünden",
     "HS_ExtinguishTallowCandle": "Talgkerze löschen",
-    "HS_MakeLeatherCanteen": "Lederfeldflasche nähen"
+    "HS_MakeLeatherCanteen": "Lederfeldflasche nähen",
+    "HS_CarveWoodenGambrel": "Hölzernen Schlachthaken schnitzen",
+    "HS_CarveBoneBuckle": "Knochenschnalle schnitzen",
+    "HS_CarveWoodenJacks": "Hölzerne Glaszange schnitzen",
+    "HS_MakeStoneHoe": "Steinhacke herstellen",
+    "HS_CarveWoodenLever": "Holzhebel schnitzen",
+    "HS_MakeClayBakingTray": "Tonbackblech formen",
+    "HS_FireClayBakingTray": "Tonbackblech brennen",
+    "HS_MakeClayFryingPan": "Tonpfanne formen",
+    "HS_FireClayFryingPan": "Tonpfanne brennen",
+    "HS_MakeChocolateCookieDoughClay": "Schokokekse zubereiten (Ton)",
+    "HS_MakeChocolateChipCookieDoughClay": "Schoko-Chip-Kekse zubereiten (Ton)",
+    "HS_MakeOatmealCookieDoughClay": "Haferkekse zubereiten (Ton)",
+    "HS_MakeSugarCookieDoughClay": "Plätzchen zubereiten (Ton)",
+    "HS_MakeShortbreadCookieDoughClay": "Butterkekse zubereiten (Ton)",
+    "HS_Get6CookiesClay": "6 Kekse nehmen (Ton)"
 }

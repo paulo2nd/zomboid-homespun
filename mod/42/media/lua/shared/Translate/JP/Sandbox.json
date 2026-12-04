@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "処理したひもと漁網",
     "Sandbox_Homespun_TreatedTwine_tooltip": "獣脂処理したひもと、それで作る漁網を有効にする。",
     "Sandbox_Homespun_RecipesNeedLearning": "瓶詰めと漁網は習得が必要",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "木のふたの瓶詰めと処理したひもの漁網は、元のレシピと同じく習得が必要（雑誌またはスキル）。オフ：最初から使える。"
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "木のふたの瓶詰めと処理したひもの漁網は、元のレシピと同じく習得が必要（雑誌またはスキル）。オフ：最初から使える。",
+    "Sandbox_Homespun_WoodenLever": "木のてこ棒",
+    "Sandbox_Homespun_WoodenLever_tooltip": "木のてこ棒を有効にする（バリケードを外す）。",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "木のてこ棒: 彫刻レベル",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "木のてこ棒を彫るのに必要な彫刻レベル。",
+    "Sandbox_Homespun_StoneHoeDurability": "石のくわ: 耐久度",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "新しい石のくわの耐久度（金属：10）。",
+    "Sandbox_Homespun_WoodenJacksDurability": "木製のガラス用ばさみ: 耐久度",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "新しい木製のガラス用ばさみの耐久度。",
+    "Sandbox_Homespun_BoneBuckle": "骨のバックル",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "革やベルトのレシピで骨のバックルも使え、彫って作れる。",
+    "Sandbox_Homespun_WoodenGambrel": "木製の吊るし具",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "解体用フックで木製の吊るし具も使え、彫って作れる。"
 }

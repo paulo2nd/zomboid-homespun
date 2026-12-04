@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Faggyúgyertya készítése",
     "HS_LightTallowCandle": "Faggyúgyertya meggyújtása",
     "HS_ExtinguishTallowCandle": "Faggyúgyertya eloltása",
-    "HS_MakeLeatherCanteen": "Bőr kulacs varrása"
+    "HS_MakeLeatherCanteen": "Bőr kulacs varrása",
+    "HS_CarveWoodenGambrel": "Fa vágóhídi feszítő faragása",
+    "HS_CarveBoneBuckle": "Csontcsat faragása",
+    "HS_CarveWoodenJacks": "Fa üvegfogó faragása",
+    "HS_MakeStoneHoe": "Kőkapa készítése",
+    "HS_CarveWoodenLever": "Fa emelőrúd faragása",
+    "HS_MakeClayBakingTray": "Agyag sütőlap formázása",
+    "HS_FireClayBakingTray": "Agyag sütőlap kiégetése",
+    "HS_MakeClayFryingPan": "Agyag serpenyő formázása",
+    "HS_FireClayFryingPan": "Agyag serpenyő kiégetése",
+    "HS_MakeChocolateCookieDoughClay": " (agyag)",
+    "HS_MakeChocolateChipCookieDoughClay": " (agyag)",
+    "HS_MakeOatmealCookieDoughClay": " (agyag)",
+    "HS_MakeSugarCookieDoughClay": " (agyag)",
+    "HS_MakeShortbreadCookieDoughClay": " (agyag)",
+    "HS_Get6CookiesClay": " (agyag)"
 }

@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Зробити лойову свічку",
     "HS_LightTallowCandle": "Запалити лойову свічку",
     "HS_ExtinguishTallowCandle": "Загасити лойову свічку",
-    "HS_MakeLeatherCanteen": "Зшити шкіряну флягу"
+    "HS_MakeLeatherCanteen": "Зшити шкіряну флягу",
+    "HS_CarveWoodenGambrel": "Вирізати дерев'яну розпірку",
+    "HS_CarveBoneBuckle": "Вирізати кістяну пряжку",
+    "HS_CarveWoodenJacks": "Вирізати дерев'яні щипці для скла",
+    "HS_MakeStoneHoe": "Зробити кам'яну мотику",
+    "HS_CarveWoodenLever": "Вирізати дерев'яний важіль",
+    "HS_MakeClayBakingTray": "Виліпити глиняне деко",
+    "HS_FireClayBakingTray": "Випалити глиняне деко",
+    "HS_MakeClayFryingPan": "Виліпити глиняну сковорідку",
+    "HS_FireClayFryingPan": "Випалити глиняну сковорідку",
+    "HS_MakeChocolateCookieDoughClay": "Prepare Chocolate Cookies (глина)",
+    "HS_MakeChocolateChipCookieDoughClay": "Prepare Chocolate Chip Cookies (глина)",
+    "HS_MakeOatmealCookieDoughClay": "Prepare Oatmeal Cookies (глина)",
+    "HS_MakeSugarCookieDoughClay": "Prepare Sugar Cookies (глина)",
+    "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (глина)",
+    "HS_Get6CookiesClay": "Get 6 Cookies (глина)"
 }

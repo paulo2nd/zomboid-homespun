@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Cordill tractat i xarxa de pesca",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Activa el cordill tractat amb sèu i la xarxa de pesca feta amb ell.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conserva i xarxa s'han d'aprendre",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "La conserva amb tapa de fusta i la xarxa de cordill tractat s'aprenen com les receptes originals (revista o habilitat). Desactivat: conegudes des de l'inici."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "La conserva amb tapa de fusta i la xarxa de cordill tractat s'aprenen com les receptes originals (revista o habilitat). Desactivat: conegudes des de l'inici.",
+    "Sandbox_Homespun_WoodenLever": "Palanca de fusta",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Activa la palanca de fusta (treu barricades).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Palanca de fusta: nivell de talla",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Nivell de talla necessari per a la palanca de fusta.",
+    "Sandbox_Homespun_StoneHoeDurability": "Aixada de pedra: durabilitat",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Durabilitat de les noves aixades de pedra (la de metall: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Pinces de fusta per al vidre: durabilitat",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Durabilitat de les noves pinces de fusta per al vidre.",
+    "Sandbox_Homespun_BoneBuckle": "Sivella d'os",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Les receptes de cuir i cinturons també accepten la sivella d'os, que es pot tallar.",
+    "Sandbox_Homespun_WoodenGambrel": "Ganxo de fusta per a canals",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "El ganxo de carnisser també accepta el ganxo de fusta, que es pot tallar."
 }

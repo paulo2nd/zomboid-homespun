@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Buat Lilin Gajih",
     "HS_LightTallowCandle": "Nyalakan Lilin Gajih",
     "HS_ExtinguishTallowCandle": "Padamkan Lilin Gajih",
-    "HS_MakeLeatherCanteen": "Jahit Kantong Air Kulit"
+    "HS_MakeLeatherCanteen": "Jahit Kantong Air Kulit",
+    "HS_CarveWoodenGambrel": "Ukir Pengait Kayu",
+    "HS_CarveBoneBuckle": "Ukir Gesper Tulang",
+    "HS_CarveWoodenJacks": "Ukir Penjepit Kaca Kayu",
+    "HS_MakeStoneHoe": "Buat Cangkul Batu",
+    "HS_CarveWoodenLever": "Ukir Tuas Kayu",
+    "HS_MakeClayBakingTray": "Bentuk Loyang Tanah Liat",
+    "HS_FireClayBakingTray": "Bakar Loyang Tanah Liat",
+    "HS_MakeClayFryingPan": "Bentuk Wajan Tanah Liat",
+    "HS_FireClayFryingPan": "Bakar Wajan Tanah Liat",
+    "HS_MakeChocolateCookieDoughClay": "Siapkan Kukis Cokelat (tanah liat)",
+    "HS_MakeChocolateChipCookieDoughClay": "Siapkan Kukis Cokelat Chip (tanah liat)",
+    "HS_MakeOatmealCookieDoughClay": "Siapkan Kukis Oatmeal (tanah liat)",
+    "HS_MakeSugarCookieDoughClay": "Siapkan Kukis Gula (tanah liat)",
+    "HS_MakeShortbreadCookieDoughClay": "Siapkan Kukis Shortbread (tanah liat)",
+    "HS_Get6CookiesClay": "Ambil 6 Kukis (tanah liat)"
 }

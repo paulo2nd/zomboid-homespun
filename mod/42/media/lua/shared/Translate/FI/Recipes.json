@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Tee talikynttilä",
     "HS_LightTallowCandle": "Sytytä talikynttilä",
     "HS_ExtinguishTallowCandle": "Sammuta talikynttilä",
-    "HS_MakeLeatherCanteen": "Ompele nahkainen kenttäpullo"
+    "HS_MakeLeatherCanteen": "Ompele nahkainen kenttäpullo",
+    "HS_CarveWoodenGambrel": "Veistä puinen ruhohaarukka",
+    "HS_CarveBoneBuckle": "Veistä luusolki",
+    "HS_CarveWoodenJacks": "Veistä puiset lasipihdit",
+    "HS_MakeStoneHoe": "Tee kivikuokka",
+    "HS_CarveWoodenLever": "Veistä puinen vipu",
+    "HS_MakeClayBakingTray": "Muotoile savipelti",
+    "HS_FireClayBakingTray": "Polta savipelti",
+    "HS_MakeClayFryingPan": "Muotoile savipannu",
+    "HS_FireClayFryingPan": "Polta savipannu",
+    "HS_MakeChocolateCookieDoughClay": "Valmista suklaakeksejä (savi)",
+    "HS_MakeChocolateChipCookieDoughClay": "Valmista suklaahippukeksejä (savi)",
+    "HS_MakeOatmealCookieDoughClay": "Valmista kaurakeksejä (savi)",
+    "HS_MakeSugarCookieDoughClay": "Valmista sokerikeksejä (savi)",
+    "HS_MakeShortbreadCookieDoughClay": "Valmista murokeksejä (savi)",
+    "HS_Get6CookiesClay": "Ota kuusia keksiä (savi)"
 }

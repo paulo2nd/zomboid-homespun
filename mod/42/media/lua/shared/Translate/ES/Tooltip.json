@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Sujeción de madera tallada. Sustituye a los clavos en construcciones de madera sencillas (carpintería nivel 1). Los clavos siguen sirviendo.",
-    "Tooltip_HS_TallowTorch": "Quema sebo. Solo funciona encendida y en la mano: se apaga al guardarla. Puede encender hornos. No se recarga; haz otra.",
+    "Tooltip_HS_TallowTorch": "Quema sebo. Solo funciona encendida y en la mano: se apaga al guardarla. Enciende fuego como un mechero (hoguera, forja, hornos). No se recarga; haz otra.",
     "Tooltip_HS_DoorParts": "Sustituye la pieza de metal en la puerta de madera nivel 1 y en la puerta de valla de madera. Una puerta hecha con tirador de madera no tiene llave.",
-    "Tooltip_HS_BoneShears": "Corta tela y cuero como unas tijeras, pero se desgasta rápido. Se repara con cola.",
+    "Tooltip_HS_BoneShears": "Corta tela y cuero como unas tijeras y esquila ovejas, pero se desgasta rápido. Se repara con cola.",
     "Tooltip_HS_Tallow": "Grasa animal derretida. Sirve para antorchas, velas, tapas selladas, cordel tratado y cantimploras de cuero.",
     "Tooltip_HS_AnimalFat": "Grasa cruda del despiece. Derrítela en sebo junto a un fuego abierto. Se estropea como la carne.",
     "Tooltip_HS_WoodenWedge": "Se golpea con un mazo para partir troncos. Se desgasta rápido.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Repara herramientas que admiten cola, pero gasta más que la cola comprada.",
     "Tooltip_HS_TreatedTwine": "Cordel trenzado y engrasado con sebo. Sustituye al alambre en la red de pesca.",
     "Tooltip_HS_TallowCandle": "Ilumina menos y dura menos que una vela comprada.",
-    "Tooltip_HS_LeatherCanteen": "Contiene 0,4 L de agua. No se puede calentar."
+    "Tooltip_HS_LeatherCanteen": "Contiene 0,4 L de agua. No se puede calentar.",
+    "Tooltip_HS_WoodenGambrel": "Rama en horquilla tallada. Sustituye al gancho grande en el gancho de carnicero.",
+    "Tooltip_HS_BoneBuckle": "Tallada en hueso. Sirve de hebilla en recetas de cuero y cinturones.",
+    "Tooltip_HS_WoodenJacks": "Pinzas de madera verde para soplar vidrio. Cuentan como alicates, pero se queman rápido.",
+    "Tooltip_HS_StoneHoe": "Cava, ara y arranca tocones como una azada, pero se rompe rápido y golpea flojo.",
+    "Tooltip_HS_WoodenLever": "Quita las tablas de las barricadas. No fuerza puertas y es un arma mala.",
+    "Tooltip_HS_ClayBakingTray": "Para hornear galletas. Cuécela en el horno antes de usarla.",
+    "Tooltip_HS_ClayFryingPan": "Para salteados de hasta 3 ingredientes. No es un arma."
 }

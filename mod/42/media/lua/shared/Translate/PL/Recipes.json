@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Zrób łojową świecę",
     "HS_LightTallowCandle": "Zapal łojową świecę",
     "HS_ExtinguishTallowCandle": "Zgaś łojową świecę",
-    "HS_MakeLeatherCanteen": "Uszyj skórzaną manierkę"
+    "HS_MakeLeatherCanteen": "Uszyj skórzaną manierkę",
+    "HS_CarveWoodenGambrel": "Wyrzeźbij drewniany rozpieracz",
+    "HS_CarveBoneBuckle": "Wyrzeźbij kościaną sprzączkę",
+    "HS_CarveWoodenJacks": "Wyrzeźbij drewniane szczypce do szkła",
+    "HS_MakeStoneHoe": "Zrób kamienną motykę",
+    "HS_CarveWoodenLever": "Wyrzeźbij drewnianą dźwignię",
+    "HS_MakeClayBakingTray": "Ulep glinianą blachę",
+    "HS_FireClayBakingTray": "Wypal glinianą blachę",
+    "HS_MakeClayFryingPan": "Ulep glinianą patelnię",
+    "HS_FireClayFryingPan": "Wypal glinianą patelnię",
+    "HS_MakeChocolateCookieDoughClay": "Przygotuj ciasteczka z czekoladą (glina)",
+    "HS_MakeChocolateChipCookieDoughClay": "Przygotuj ciasteczka z kawałkami czekolady (glina)",
+    "HS_MakeOatmealCookieDoughClay": "Przygotuj ciasteczka owsiane (glina)",
+    "HS_MakeSugarCookieDoughClay": "Przygotuj ciasteczka z cukrem (glina)",
+    "HS_MakeShortbreadCookieDoughClay": "Przygotuj ciasterczka kruche (glina)",
+    "HS_Get6CookiesClay": "Weź 6 ciasteczek (glina)"
 }

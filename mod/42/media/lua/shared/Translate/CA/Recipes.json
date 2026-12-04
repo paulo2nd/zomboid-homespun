@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Fer una espelma de sèu",
     "HS_LightTallowCandle": "Encendre l'espelma de sèu",
     "HS_ExtinguishTallowCandle": "Apagar l'espelma de sèu",
-    "HS_MakeLeatherCanteen": "Cosir una cantimplora de cuir"
+    "HS_MakeLeatherCanteen": "Cosir una cantimplora de cuir",
+    "HS_CarveWoodenGambrel": "Tallar un ganxo de fusta",
+    "HS_CarveBoneBuckle": "Tallar una sivella d'os",
+    "HS_CarveWoodenJacks": "Tallar unes pinces de fusta per al vidre",
+    "HS_MakeStoneHoe": "Fer una aixada de pedra",
+    "HS_CarveWoodenLever": "Tallar una palanca de fusta",
+    "HS_MakeClayBakingTray": "Modelar una safata de forn de fang",
+    "HS_FireClayBakingTray": "Coure una safata de forn de fang",
+    "HS_MakeClayFryingPan": "Modelar una paella de fang",
+    "HS_FireClayFryingPan": "Coure una paella de fang",
+    "HS_MakeChocolateCookieDoughClay": "Preparar galletes de xocolate (fang)",
+    "HS_MakeChocolateChipCookieDoughClay": "Preparar massa de galletes amb trossets de xocolate (fang)",
+    "HS_MakeOatmealCookieDoughClay": "Preparar galletes d'avena (fang)",
+    "HS_MakeSugarCookieDoughClay": "Preparar galletes de sucre (fang)",
+    "HS_MakeShortbreadCookieDoughClay": "Preparar galletes (fang)",
+    "HS_Get6CookiesClay": "Traure 6 galletes (fang)"
 }

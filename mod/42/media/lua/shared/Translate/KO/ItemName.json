@@ -18,5 +18,20 @@
     "Homespun.HS_TreatedTwine": "수지 처리한 노끈",
     "Homespun.HS_TallowCandle": "수지 양초",
     "Homespun.HS_TallowCandleLit": "불붙은 수지 양초",
-    "Homespun.HS_LeatherCanteen": "가죽 수통"
+    "Homespun.HS_LeatherCanteen": "가죽 수통",
+    "Homespun.HS_WoodenGambrel": "나무 도축 갈고리대",
+    "Homespun.HS_BoneBuckle": "뼈 버클",
+    "Homespun.HS_WoodenJacks": "나무 유리 집게",
+    "Homespun.HS_StoneHoe": "돌 괭이",
+    "Homespun.HS_WoodenLever": "나무 지렛대",
+    "Homespun.HS_ClayBakingTrayUnfired": "굽지 않은 점토 베이킹 트레이",
+    "Homespun.HS_ClayBakingTray": "점토 베이킹 트레이",
+    "Homespun.HS_ClayFryingPanUnfired": "굽지 않은 점토 프라이팬",
+    "Homespun.HS_ClayFryingPan": "점토 프라이팬",
+    "Homespun.HS_ClayCookiesChocolateDough": "제빵 쟁반 [초콜릿 쿠키] (점토)",
+    "Homespun.HS_ClayCookieChocolateChipDough": "제빵 쟁반 [초콜릿 칩 쿠키] (점토)",
+    "Homespun.HS_ClayCookiesOatmealDough": "제빵 쟁반 [오트밀 쿠키] (점토)",
+    "Homespun.HS_ClayCookiesSugarDough": "제빵 쟁반 [설탕 쿠키] (점토)",
+    "Homespun.HS_ClayCookiesShortbreadDough": "제빵 쟁반 [쇼트브레드 쿠키] (점토)",
+    "Homespun.HS_ClayPanFriedVegetables": "볶음 요리 (점토)"
 }

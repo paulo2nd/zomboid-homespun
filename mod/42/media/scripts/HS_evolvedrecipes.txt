@@ -22,4 +22,15 @@ module Homespun
         Template = Stew,
         MinimumWater = 0.6,
     }
+
+    /* Refogado na frigideira de barro (copia de "Stir fry"): ate 3 ingredientes contra 4 da frigideira de metal. */
+    evolvedrecipe HS_StirFryClayPan
+    {
+        BaseItem = Homespun.HS_ClayFryingPan,
+        MaxItems = 3,
+        ResultItem = Homespun.HS_ClayPanFriedVegetables,
+        Cookable = true,
+        Name = Prepare Stir-fry,
+        Template = Stir fry,
+    }
 }

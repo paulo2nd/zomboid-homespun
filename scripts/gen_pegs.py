@@ -8,7 +8,7 @@ Saida (nao editar a mao):
 Por que tudo em Lua: redeclarar craftRecipe em script SOMA os inputs e quebra o load; redeclarar entity
 da "Tile duplicate" para cada sprite, que o modo debug tolera mas o jogo normal recusa (teste de 2026-12-02).
 
-So mexe em linhas cujo UNICO item e Base.Nails, Base.Hinge ou Base.Doorknob (caixas, anzol, reciclagem ficam de fora).
+So mexe em linhas cujo UNICO item e Base.Nails, Base.Hinge, Base.Doorknob, Base.LargeHook ou Base.Buckle (caixas, anzol, reciclagem ficam de fora).
 Resultado do teste que justifica a divisao: docs/teste-fase1-prego.md.
 """
 import os
@@ -25,7 +25,11 @@ SUBS = {
     'Base.Nails': ('[Homespun.HS_WoodenPeg;Base.Nails]', 'Homespun.HS_WoodenPeg'),
     'Base.Hinge': ('[Homespun.HS_LeatherHinge;Base.Hinge]', 'Homespun.HS_LeatherHinge'),
     'Base.Doorknob': ('[Base.Doorknob;Homespun.HS_WoodenHandle]', 'Homespun.HS_WoodenHandle'),
+    # Lote 5 (gaps/07-forja-rodada-2.md): forquilha de madeira no gancho de acougue; fivela de osso em todo lugar.
+    'Base.LargeHook': ('[Homespun.HS_WoodenGambrel;Base.LargeHook]', 'Homespun.HS_WoodenGambrel'),
+    'Base.Buckle': ('[Homespun.HS_BoneBuckle;Base.Buckle]', 'Homespun.HS_BoneBuckle'),
 }
+ONLY = {'Base.LargeHook': {'ButcherHook'}}
 # Dobradica/puxador so em portas e portoes de MADEIRA (nunca metal). door1 = nivel 1 (padrao ligado),
 # doorX = niveis 2, 3 e porta dupla (sandbox, padrao desligado).
 DOORS = {'WoodenDoorLvl1': 'door1', 'WoodFenceGate': 'door1',
@@ -56,6 +60,10 @@ def sub(name, line):
         if name in NO_PEG:
             return None
         kind = 'peg'
+    elif m.group(3) in ('Base.LargeHook', 'Base.Buckle'):
+        if m.group(3) in ONLY and name not in ONLY[m.group(3)]:
+            return None
+        kind = 'gambrel' if m.group(3) == 'Base.LargeHook' else 'buckle'
     else:
         kind = DOORS.get(name)
         if not kind:

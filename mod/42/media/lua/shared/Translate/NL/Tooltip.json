@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Gesneden houten verbinding. Vervangt spijkers bij eenvoudige houten bouwwerken (timmeren niveau 1). Spijkers werken nog steeds.",
-    "Tooltip_HS_TallowTorch": "Brandt op talg. Werkt alleen brandend in de hand: dooft als je hem wegdoet. Kan ovens aansteken. Niet bij te vullen; maak een nieuwe.",
+    "Tooltip_HS_TallowTorch": "Brandt op talg. Werkt alleen brandend in de hand: dooft als je hem wegdoet. Steekt vuur aan zoals een aansteker (kampvuur, smidse, ovens). Niet bij te vullen; maak een nieuwe.",
     "Tooltip_HS_DoorParts": "Vervangt het metalen onderdeel in de houten deur niveau 1 en het houten hekwerkpoortje. Een deur met houten greep heeft geen sleutel.",
-    "Tooltip_HS_BoneShears": "Knipt stof en leer als een schaar, maar slijt snel. Repareren met lijm.",
+    "Tooltip_HS_BoneShears": "Knipt stof en leer als een schaar en scheert schapen, maar slijt snel. Repareren met lijm.",
     "Tooltip_HS_Tallow": "Uitgesmolten dierlijk vet. Voor fakkels, kaarsen, verzegelde deksels, behandeld touw en leren veldflessen.",
     "Tooltip_HS_AnimalFat": "Rauw vet van het slachten. Smelt het uit tot talg bij een open vuur. Bederft als vlees.",
     "Tooltip_HS_WoodenWedge": "Wordt met een moker ingeslagen om stammen te splijten. Slijt snel.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Repareert gereedschap dat lijm aanneemt, maar verbruikt meer dan gekochte lijm.",
     "Tooltip_HS_TreatedTwine": "Gevlochten touw, ingevet met talg. Vervangt ijzerdraad in het visnet.",
     "Tooltip_HS_TallowCandle": "Geeft minder licht en brandt korter dan een gekochte kaars.",
-    "Tooltip_HS_LeatherCanteen": "Bevat 0,4 L water. Kan niet verwarmd worden."
+    "Tooltip_HS_LeatherCanteen": "Bevat 0,4 L water. Kan niet verwarmd worden.",
+    "Tooltip_HS_WoodenGambrel": "Gesneden gevorkte tak. Vervangt de grote haak in de slagershaak.",
+    "Tooltip_HS_BoneBuckle": "Gesneden uit bot. Dient als gesp in recepten van leer en riemen.",
+    "Tooltip_HS_WoodenJacks": "Tang van groen hout om glas te blazen. Telt als tang, maar verbrandt snel.",
+    "Tooltip_HS_StoneHoe": "Graaft, ploegt en verwijdert stronken zoals een schoffel, maar breekt snel en slaat zwak.",
+    "Tooltip_HS_WoodenLever": "Haalt planken van barricades. Forceert geen deuren en is een slecht wapen.",
+    "Tooltip_HS_ClayBakingTray": "Om koekjes te bakken. Bak hem eerst in de oven.",
+    "Tooltip_HS_ClayFryingPan": "Voor roerbakken met maximaal 3 ingrediënten. Geen wapen."
 }

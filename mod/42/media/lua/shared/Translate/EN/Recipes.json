@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Make Tallow Candle",
     "HS_LightTallowCandle": "Light Tallow Candle",
     "HS_ExtinguishTallowCandle": "Put Out Tallow Candle",
-    "HS_MakeLeatherCanteen": "Sew Leather Canteen"
+    "HS_MakeLeatherCanteen": "Sew Leather Canteen",
+    "HS_CarveWoodenGambrel": "Carve Wooden Gambrel",
+    "HS_CarveBoneBuckle": "Carve Bone Buckle",
+    "HS_CarveWoodenJacks": "Carve Wooden Glass Jacks",
+    "HS_MakeStoneHoe": "Make Stone Hoe",
+    "HS_CarveWoodenLever": "Carve Wooden Lever",
+    "HS_MakeClayBakingTray": "Make Clay Baking Tray",
+    "HS_FireClayBakingTray": "Fire Clay Baking Tray",
+    "HS_MakeClayFryingPan": "Make Clay Frying Pan",
+    "HS_FireClayFryingPan": "Fire Clay Frying Pan",
+    "HS_MakeChocolateCookieDoughClay": "Prepare Chocolate Cookies (clay)",
+    "HS_MakeChocolateChipCookieDoughClay": "Prepare Chocolate Chip Cookies (clay)",
+    "HS_MakeOatmealCookieDoughClay": "Prepare Oatmeal Cookies (clay)",
+    "HS_MakeSugarCookieDoughClay": "Prepare Sugar Cookies (clay)",
+    "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (clay)",
+    "HS_Get6CookiesClay": "Get 6 Cookies (clay)"
 }

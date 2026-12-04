@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Cordel tratado y red de pesca",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Activa el cordel tratado con sebo y la red de pesca hecha con él.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conserva y red requieren aprendizaje",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "La conserva con tapa de madera y la red de cordel tratado se aprenden como las recetas originales (revista o habilidad). Desactivado: se conocen desde el inicio."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "La conserva con tapa de madera y la red de cordel tratado se aprenden como las recetas originales (revista o habilidad). Desactivado: se conocen desde el inicio.",
+    "Sandbox_Homespun_WoodenLever": "Palanca de madera",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Activa la palanca de madera (quita barricadas).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Palanca de madera: nivel de tallado",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Nivel de tallado necesario para tallar la palanca de madera.",
+    "Sandbox_Homespun_StoneHoeDurability": "Azada de piedra: durabilidad",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Durabilidad de las nuevas azadas de piedra (la de metal: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Pinzas de madera para vidrio: durabilidad",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Durabilidad de las nuevas pinzas de madera para vidrio.",
+    "Sandbox_Homespun_BoneBuckle": "Hebilla de hueso",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Las recetas de cuero y cinturones también aceptan la hebilla de hueso, que se puede tallar.",
+    "Sandbox_Homespun_WoodenGambrel": "Gancho de madera",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "El gancho de carnicero también acepta el gancho de madera, que se puede tallar."
 }

@@ -16,6 +16,11 @@ function HS_TreatedTwineEnabled()
     return opt("TreatedTwine", true)
 end
 
+-- lote 5: alavanca, fivela de osso e forquilha (a troca nas receitas vanilla fica em HS_NailRecipes.lua)
+function HS_WoodenLeverEnabled() return opt("WoodenLever", true) end
+function HS_BoneBuckleEnabled() return opt("BoneBuckle", true) end
+function HS_WoodenGambrelEnabled() return opt("WoodenGambrel", true) end
+
 local function recipe(id)
     local r = getScriptManager():getCraftRecipe(id)
     if not r then print("[Homespun] sandbox: receita nao encontrada " .. id) end
@@ -94,6 +99,24 @@ local function applyAll(when)
     for _, id in ipairs({ "Homespun.HS_TallowTorch", "Homespun.HS_TallowTorchLit" }) do
         local item = getScriptManager():getItem(id)
         if item then item:setUseDelta(delta) end
+    end
+
+    -- lote 5: Entalhe exigido para a alavanca
+    r = recipe("HS_CarveWoodenLever")
+    if r then
+        local ok, err = pcall(function()
+            r:clearRequiredSkills()
+            r:addRequiredSkill(Perks.Carving, opt("WoodenLeverCarvingLevel", 7))
+        end)
+        if not ok then print("[Homespun] sandbox: ERRO no nivel da alavanca: " .. tostring(err)) end
+    end
+
+    -- lote 5: durabilidade da enxada de pedra e da pinca de vidro. Muda o script do item no servidor e nos
+    -- clientes ao carregar o mundo (antes de qualquer craft), entao os dois lados criam o item igual.
+    -- Itens ja feitos guardam a condicao com que nasceram.
+    for _, it in ipairs({ { "Homespun.HS_StoneHoe", "StoneHoeDurability", 4 }, { "Homespun.HS_WoodenJacks", "WoodenJacksDurability", 3 } }) do
+        local item = getScriptManager():getItem(it[1])
+        if item then item:setConditionMax(opt(it[2], it[3])) end
     end
 
     print("[Homespun] sandbox aplicado (" .. when .. ")")

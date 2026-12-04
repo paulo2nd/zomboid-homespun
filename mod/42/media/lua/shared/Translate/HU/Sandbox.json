@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Kezelt zsineg és halászháló",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Bekapcsolja a faggyúval kezelt zsineget és a belőle készült halászhálót.",
     "Sandbox_Homespun_RecipesNeedLearning": "Befőzést és hálót tanulni kell",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "A fafedeles befőttet és a kezelt zsineges hálót az eredeti receptekhez hasonlóan meg kell tanulni (magazin vagy képesség). Ki: kezdettől ismert."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "A fafedeles befőttet és a kezelt zsineges hálót az eredeti receptekhez hasonlóan meg kell tanulni (magazin vagy képesség). Ki: kezdettől ismert.",
+    "Sandbox_Homespun_WoodenLever": "Fa emelőrúd",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Bekapcsolja a fa emelőrudat (barikádbontás).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Fa emelőrúd: faragási szint",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "A fa emelőrúdhoz szükséges faragási szint.",
+    "Sandbox_Homespun_StoneHoeDurability": "Kőkapa: tartósság",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Az új kőkapák tartóssága (fém: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Fa üvegfogó: tartósság",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Az új fa üvegfogók tartóssága.",
+    "Sandbox_Homespun_BoneBuckle": "Csontcsat",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "A bőr- és övreceptek a csontcsatot is elfogadják, és faragható.",
+    "Sandbox_Homespun_WoodenGambrel": "Fa vágóhídi feszítő",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "A mészároskampó a fa feszítőt is elfogadja, és faragható."
 }

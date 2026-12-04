@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Fixador de madeira entalhado. Aceito no lugar do prego em construções simples de madeira (carpintaria nível 1). O prego continua valendo.",
-    "Tooltip_HS_TallowTorch": "Queima sebo. Só funciona acesa e na mão: apaga ao ser desequipada. Acende fornos. Não recarrega: faça outra.",
+    "Tooltip_HS_TallowTorch": "Queima sebo. Só funciona acesa e na mão: apaga ao ser desequipada. Acende fogo como o isqueiro (fogueira, forja, fornos). Não recarrega: faça outra.",
     "Tooltip_HS_DoorParts": "Substitui a peça de metal na porta de madeira nível 1 e no portão de cerca de madeira. A porta feita com puxador não tem chave.",
-    "Tooltip_HS_BoneShears": "Corta tecido e couro como a tesoura, mas gasta rápido. Conserta com cola.",
+    "Tooltip_HS_BoneShears": "Corta tecido e couro como a tesoura e tosquia ovelhas, mas gasta rápido. Conserta com cola.",
     "Tooltip_HS_Tallow": "Gordura animal derretida. Usada em tochas, velas, tampas seladas, barbante tratado e cantis de couro.",
     "Tooltip_HS_AnimalFat": "Gordura crua do abate. Derreta em sebo perto de fogo aberto. Estraga como carne.",
     "Tooltip_HS_WoodenWedge": "Batida com marreta para rachar toras. Gasta rápido.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Conserta ferramentas que aceitam cola, mas gasta mais que a cola comprada.",
     "Tooltip_HS_TreatedTwine": "Barbante trançado e engordurado com sebo. Substitui o arame na rede de pesca.",
     "Tooltip_HS_TallowCandle": "Ilumina menos e dura menos que a vela comprada.",
-    "Tooltip_HS_LeatherCanteen": "Leva 0,4 L de água. Não vai ao fogo."
+    "Tooltip_HS_LeatherCanteen": "Leva 0,4 L de água. Não vai ao fogo.",
+    "Tooltip_HS_WoodenGambrel": "Galho bifurcado entalhado. Substitui o gancho grande no gancho de açougue.",
+    "Tooltip_HS_BoneBuckle": "Entalhada em osso. Serve como fivela nas receitas de couro e cinto.",
+    "Tooltip_HS_WoodenJacks": "Pinça de madeira verde para soprar vidro. Conta como alicate, mas queima rápido.",
+    "Tooltip_HS_StoneHoe": "Cava, ara e arranca tocos como a enxada, mas quebra rápido e bate fraco.",
+    "Tooltip_HS_WoodenLever": "Tira as tábuas das barricadas. Não força portas e é uma arma ruim.",
+    "Tooltip_HS_ClayBakingTray": "Assa biscoitos. Queime no forno antes de usar.",
+    "Tooltip_HS_ClayFryingPan": "Faz refogado com até 3 ingredientes. Não é arma."
 }

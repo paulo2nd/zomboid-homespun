@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Lag talglys",
     "HS_LightTallowCandle": "Tenn talglys",
     "HS_ExtinguishTallowCandle": "Slukk talglys",
-    "HS_MakeLeatherCanteen": "Sy lærfeltflaske"
+    "HS_MakeLeatherCanteen": "Sy lærfeltflaske",
+    "HS_CarveWoodenGambrel": "Spikk slaktesperre av tre",
+    "HS_CarveBoneBuckle": "Spikk beinspenne",
+    "HS_CarveWoodenJacks": "Spikk glasstang av tre",
+    "HS_MakeStoneHoe": "Lag steinhakke",
+    "HS_CarveWoodenLever": "Spikk trespett",
+    "HS_MakeClayBakingTray": "Form leirstekebrett",
+    "HS_FireClayBakingTray": "Brenn leirstekebrett",
+    "HS_MakeClayFryingPan": "Form leirpanne",
+    "HS_FireClayFryingPan": "Brenn leirpanne",
+    "HS_MakeChocolateCookieDoughClay": "Forbered sjokoladekjeks (leire)",
+    "HS_MakeChocolateChipCookieDoughClay": "Forbered sjokoladebit kjeks (leire)",
+    "HS_MakeOatmealCookieDoughClay": " (leire)",
+    "HS_MakeSugarCookieDoughClay": "Tilbred sukkerkjeks (leire)",
+    "HS_MakeShortbreadCookieDoughClay": " (leire)",
+    "HS_Get6CookiesClay": "Få 6 småkaker (leire)"
 }

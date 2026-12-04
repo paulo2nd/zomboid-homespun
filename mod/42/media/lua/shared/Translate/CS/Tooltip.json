@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Vyřezaný dřevěný spoj. Nahrazuje hřebíky v jednoduchých dřevěných stavbách (tesařství úroveň 1). Hřebíky stále fungují.",
-    "Tooltip_HS_TallowTorch": "Spaluje lůj. Funguje jen zapálená v ruce: po odložení zhasne. Zapálí pec. Nedá se doplnit; vyrobte novou.",
+    "Tooltip_HS_TallowTorch": "Spaluje lůj. Funguje jen zapálená v ruce: po odložení zhasne. Zapaluje oheň jako zapalovač (táborák, výheň, pece). Nedá se doplnit; vyrobte novou.",
     "Tooltip_HS_DoorParts": "Nahrazuje kovovou část u dřevěných dveří úrovně 1 a dřevěné branky. Dveře s dřevěnou klikou nemají klíč.",
-    "Tooltip_HS_BoneShears": "Stříhají látku a kůži jako nůžky, ale rychle se opotřebí. Opravují se lepidlem.",
+    "Tooltip_HS_BoneShears": "Stříhají látku a kůži jako nůžky a stříhají ovce, ale rychle se opotřebí. Opravují se lepidlem.",
     "Tooltip_HS_Tallow": "Vyškvařený zvířecí tuk. Na pochodně, svíčky, zalitá víčka, napuštěný provázek a kožené láhve.",
     "Tooltip_HS_AnimalFat": "Syrový tuk z porážky. Vyškvařte na lůj u otevřeného ohně. Kazí se jako maso.",
     "Tooltip_HS_WoodenWedge": "Zatlouká se palicí k rozštípání klády. Rychle se opotřebí.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Opravuje nástroje, které berou lepidlo, ale spotřebuje ho víc než kupované lepidlo.",
     "Tooltip_HS_TreatedTwine": "Spletený provázek namazaný lojem. Nahrazuje drát v rybářské síti.",
     "Tooltip_HS_TallowCandle": "Svítí slaběji a hoří kratší dobu než kupovaná svíčka.",
-    "Tooltip_HS_LeatherCanteen": "Pojme 0,4 l vody. Nelze ohřívat."
+    "Tooltip_HS_LeatherCanteen": "Pojme 0,4 l vody. Nelze ohřívat.",
+    "Tooltip_HS_WoodenGambrel": "Vyřezaná vidlice z větve. Nahrazuje velký hák v řeznickém háku.",
+    "Tooltip_HS_BoneBuckle": "Vyřezaná z kosti. Slouží jako přezka v receptech z kůže a opasků.",
+    "Tooltip_HS_WoodenJacks": "Kleště ze syrového dřeva na foukání skla. Počítají se jako kleště, ale rychle shoří.",
+    "Tooltip_HS_StoneHoe": "Kope, orá a odstraňuje pařezy jako motyka, ale rychle se láme a slabě udeří.",
+    "Tooltip_HS_WoodenLever": "Sundává prkna z barikád. Neotvírá dveře násilím a je to slabá zbraň.",
+    "Tooltip_HS_ClayBakingTray": "Na pečení sušenek. Před použitím vypálit v peci.",
+    "Tooltip_HS_ClayFryingPan": "Na restování až 3 přísad. Není to zbraň."
 }

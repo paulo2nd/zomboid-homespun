@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Pengikat kayu ukiran. Menggantikan paku pada bangunan kayu sederhana (pertukangan level 1). Paku tetap bisa dipakai.",
-    "Tooltip_HS_TallowTorch": "Membakar gajih. Hanya berfungsi saat menyala dan dipegang: padam bila disimpan. Bisa menyalakan tungku. Tidak bisa diisi ulang; buat yang baru.",
+    "Tooltip_HS_TallowTorch": "Membakar gajih. Hanya berfungsi saat menyala dan dipegang: padam bila disimpan. Menyalakan api seperti korek (api unggun, tempa, tungku). Tidak bisa diisi ulang; buat yang baru.",
     "Tooltip_HS_DoorParts": "Menggantikan bagian logam pada pintu kayu level 1 dan gerbang pagar kayu. Pintu dengan gagang kayu tidak punya kunci.",
-    "Tooltip_HS_BoneShears": "Memotong kain dan kulit seperti gunting, tapi cepat aus. Diperbaiki dengan lem.",
+    "Tooltip_HS_BoneShears": "Memotong kain dan kulit seperti gunting dan mencukur domba, tapi cepat aus. Diperbaiki dengan lem.",
     "Tooltip_HS_Tallow": "Lemak hewan yang dilelehkan. Untuk obor, lilin, tutup bersegel, tali berlapis, dan kantong air kulit.",
     "Tooltip_HS_AnimalFat": "Lemak mentah dari penyembelihan. Lelehkan menjadi gajih di dekat api terbuka. Membusuk seperti daging.",
     "Tooltip_HS_WoodenWedge": "Dipukul dengan palu godam untuk membelah kayu gelondongan. Cepat aus.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Memperbaiki alat yang bisa dilem, tapi lebih boros daripada lem toko.",
     "Tooltip_HS_TreatedTwine": "Tali anyaman yang dilapisi gajih. Menggantikan kawat pada jaring ikan.",
     "Tooltip_HS_TallowCandle": "Lebih redup dan lebih cepat habis daripada lilin toko.",
-    "Tooltip_HS_LeatherCanteen": "Muat 0,4 L air. Tidak bisa dipanaskan."
+    "Tooltip_HS_LeatherCanteen": "Muat 0,4 L air. Tidak bisa dipanaskan.",
+    "Tooltip_HS_WoodenGambrel": "Dahan bercabang yang diukir. Menggantikan kait besar pada kait jagal.",
+    "Tooltip_HS_BoneBuckle": "Diukir dari tulang. Berfungsi sebagai gesper dalam resep kulit dan sabuk.",
+    "Tooltip_HS_WoodenJacks": "Penjepit dari kayu basah untuk meniup kaca. Dihitung sebagai tang, tapi cepat terbakar.",
+    "Tooltip_HS_StoneHoe": "Menggali, membajak, dan mencabut tunggul seperti cangkul, tapi cepat patah dan pukulannya lemah.",
+    "Tooltip_HS_WoodenLever": "Melepas papan dari barikade. Tidak bisa membongkar pintu dan senjata yang buruk.",
+    "Tooltip_HS_ClayBakingTray": "Untuk memanggang kue kering. Bakar di tungku sebelum dipakai.",
+    "Tooltip_HS_ClayFryingPan": "Untuk tumisan hingga 3 bahan. Bukan senjata."
 }

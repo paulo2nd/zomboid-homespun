@@ -1,6 +1,7 @@
 /*
   Revistas vanilla redeclaradas inteiras (copia de vanilla-ref/items/literature.txt), so com a nossa receita
   acrescentada em LearnedRecipes: a revista que ensina a receita original ensina tambem a versao Homespun.
+  Fumo: a vela de sebo acesa entra na lista fixa RequireInHandOrInventory, como a vela vanilla (a tocha nao: Paulo, 2026-12-04).
 */
 module Base
 {
@@ -30,6 +31,186 @@ module Base
         LearnedRecipes = MakeFishingNet;GetWireBack;HS_MakeFishingNetTwine,
         StaticModel = Magazine,
         WorldStaticModel = MagazineFish2Ground,
+        Tags = base:magazine,
+        OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
+    }
+
+    item CigarettePack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.05,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = IckySticks,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.consumeNicotine,
+        StressChange = -5,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery/Homespun.HS_TallowCandleLit,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 14,
+        InverseCoughProbability = 10,
+        InverseCoughProbabilitySmoker = 2,
+    }
+
+    item Cigar
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = Cigar,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.consumeNicotine,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery/Homespun.HS_TallowCandleLit,
+        HungerChange = 0.0,
+        StressChange = -10,
+        UnhappyChange = -40,
+        BoredomChange = -20,
+        StaticModel = Cigar_Lit,
+        WorldStaticModel = Cigar,
+        CustomEatSound = ,
+        Tags = base:ignorezombiedensity;base:useall;base:smokable,
+        Eattime = 920,
+        FoodSicknessChange = 28,
+        InverseCoughProbability = 4,
+        InverseCoughProbabilitySmoker = 2,
+    }
+
+    item CigaretteSingle
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = Cigarette,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.consumeNicotine,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery/Homespun.HS_TallowCandleLit,
+        StressChange = -5,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 14,
+        InverseCoughProbability = 10,
+        InverseCoughProbabilitySmoker = 2,
+    }
+
+    item CigaretteRolled
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigaretteRolled,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.consumeNicotine,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery/Homespun.HS_TallowCandleLit,
+        HungerChange = 0.0,
+        StressChange = -4,
+        StaticModel = CigaretteRolled_Lit,
+        WorldStaticModel = CigaretteRolled,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 14,
+        InverseCoughProbability = 10,
+        InverseCoughProbabilitySmoker = 2,
+    }
+
+    item Cigarillo
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.02,
+        Icon = Cigarillo,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.consumeNicotine,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery/Homespun.HS_TallowCandleLit,
+        HungerChange = 0.0,
+        StressChange = -8,
+        StaticModel = Cigarillo_Lit,
+        WorldStaticModel = Cigarillo,
+        CustomEatSound = ,
+        Tags = base:ignorezombiedensity;base:useall;base:smokable,
+        Eattime = 920,
+        FoodSicknessChange = 21,
+        InverseCoughProbability = 5,
+        InverseCoughProbabilitySmoker = 2,
+    }
+
+    item SmokingPipe_Tobacco
+    {
+        DisplayCategory = Junk,
+        Weight = 0.3,
+        ItemType = base:food,
+        Icon = Ceramic_SmokingPipe_Unfired,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Pipe,
+        CustomEatSound = ,
+        OnEat = RecipeCodeOnEat.consumeNicotine,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery/Homespun.HS_TallowCandleLit,
+        HungerChange = 0.0,
+        StressChange = -15,
+        StaticModel = SmokingPipeFired,
+        WorldStaticModel = SmokingPipeFired,
+        ReplaceOnUse = Base.SmokingPipe,
+        Eattime = 920,
+        FoodSicknessChange = 21,
+        InverseCoughProbability = 5,
+        InverseCoughProbabilitySmoker = 2,
+    }
+
+    item CanPipe_Tobacco
+    {
+        DisplayCategory = Junk,
+        Weight = 0.3,
+        ItemType = base:food,
+        Icon = Pipe_BeerCan,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Pipe,
+        CustomEatSound = ,
+        OnEat = RecipeCodeOnEat.consumeNicotine,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery/Homespun.HS_TallowCandleLit,
+        HungerChange = 0.0,
+        StressChange = -15,
+        StaticModel = CanPipe,
+        WorldStaticModel = CanPipe,
+        ReplaceOnUse = Base.CanPipe,
+        Eattime = 920,
+        FoodSicknessChange = 21,
+        InverseCoughProbability = 5,
+        InverseCoughProbabilitySmoker = 2,
+    }
+
+    /* revista de biscoitos: ensina tambem as massas na assadeira de barro */
+    item CookingMag4
+    {
+        DisplayCategory = RecipeResource,
+        ItemType = base:literature,
+        Weight = 0.5,
+        Icon = MagazineFood4,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = MakeChocolateCookieDough;MakeChocolateChipCookieDough;MakeOatmealCookieDough;MakeSugarCookieDough;MakeShortbreadCookieDough;HS_MakeChocolateCookieDoughClay;HS_MakeChocolateChipCookieDoughClay;HS_MakeOatmealCookieDoughClay;HS_MakeSugarCookieDoughClay;HS_MakeShortbreadCookieDoughClay,
+        StaticModel = Magazine,
+        WorldStaticModel = MagazineCook4Ground,
         Tags = base:magazine,
         OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
     }

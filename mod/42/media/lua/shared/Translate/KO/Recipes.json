@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "수지 양초 만들기",
     "HS_LightTallowCandle": "수지 양초 불붙이기",
     "HS_ExtinguishTallowCandle": "수지 양초 끄기",
-    "HS_MakeLeatherCanteen": "가죽 수통 꿰매기"
+    "HS_MakeLeatherCanteen": "가죽 수통 꿰매기",
+    "HS_CarveWoodenGambrel": "나무 도축 갈고리대 깎기",
+    "HS_CarveBoneBuckle": "뼈 버클 깎기",
+    "HS_CarveWoodenJacks": "나무 유리 집게 깎기",
+    "HS_MakeStoneHoe": "돌 괭이 만들기",
+    "HS_CarveWoodenLever": "나무 지렛대 깎기",
+    "HS_MakeClayBakingTray": "점토 베이킹 트레이 빚기",
+    "HS_FireClayBakingTray": "점토 베이킹 트레이 굽기",
+    "HS_MakeClayFryingPan": "점토 프라이팬 빚기",
+    "HS_FireClayFryingPan": "점토 프라이팬 굽기",
+    "HS_MakeChocolateCookieDoughClay": "초콜릿 쿠키 준비하기 (점토)",
+    "HS_MakeChocolateChipCookieDoughClay": "초콜릿 칩 쿠키 준비하기 (점토)",
+    "HS_MakeOatmealCookieDoughClay": "오트밀 쿠키 준비하기 (점토)",
+    "HS_MakeSugarCookieDoughClay": "설탕 쿠키 만들기 (점토)",
+    "HS_MakeShortbreadCookieDoughClay": "쇼트브레드 쿠키 준비하기 (점토)",
+    "HS_Get6CookiesClay": "쿠키 6개 꺼내기 (점토)"
 }

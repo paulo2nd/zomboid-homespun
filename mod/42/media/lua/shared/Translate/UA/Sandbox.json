@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Просочена мотузка й рибальська сітка",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Вмикає мотузку, просочену лоєм, і рибальську сітку з неї.",
     "Sandbox_Homespun_RecipesNeedLearning": "Консерви й сітку треба вивчити",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Банку з дерев'яною кришкою та сітку з просоченої мотузки треба вивчити, як оригінальні рецепти (журнал або навичка). Вимк.: відомі від початку."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Банку з дерев'яною кришкою та сітку з просоченої мотузки треба вивчити, як оригінальні рецепти (журнал або навичка). Вимк.: відомі від початку.",
+    "Sandbox_Homespun_WoodenLever": "Дерев'яний важіль",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Вмикає дерев'яний важіль (знімає барикади).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Дерев'яний важіль: рівень різьблення",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Рівень різьблення для вирізання дерев'яного важеля.",
+    "Sandbox_Homespun_StoneHoeDurability": "Кам'яна мотика: міцність",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Міцність нових кам'яних мотик (металева: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Дерев'яні щипці для скла: міцність",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Міцність нових дерев'яних щипців для скла.",
+    "Sandbox_Homespun_BoneBuckle": "Кістяна пряжка",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Рецепти зі шкіри та пасків приймають і кістяну пряжку, її можна вирізати.",
+    "Sandbox_Homespun_WoodenGambrel": "Дерев'яна розпірка для туш",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Різницький гак приймає і дерев'яну розпірку, її можна вирізати."
 }

@@ -166,7 +166,7 @@ module Homespun
         ConditionLowerChanceOneIn = 1,
         StaticModel = Homespun.HS_BoneShears,
         WorldStaticModel = Homespun.HS_BoneShears,
-        Tags = base:scissors;base:repairwithglue,
+        Tags = base:scissors;base:shear;base:repairwithglue,
     }
 
     item HS_ClayCookingPotUnfired
@@ -360,5 +360,343 @@ module Homespun
             ContainerName = Canteen,
             Capacity = 0.4,
         }
+    }
+
+    /* ---- Lote 5: substitutos de forja (gaps/07-forja-rodada-2.md, Paulo 2026-12-04) ---- */
+
+    /* Forquilha de madeira (gambrel): no lugar do gancho de acougue (Base.LargeHook) na construcao ButcherHook. */
+    item HS_WoodenGambrel
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.5,
+        Icon = HS_WoodenGambrel,
+        Tooltip = Tooltip_HS_WoodenGambrel,
+        StaticModel = Homespun.HS_WoodenGambrel,
+        WorldStaticModel = Homespun.HS_WoodenGambrel,
+        Tags = base:isfirefuel,
+    }
+
+    /* Fivela de osso: aceita junto com Base.Buckle nas receitas de couro. */
+    item HS_BoneBuckle
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = HS_BoneBuckle,
+        Tooltip = Tooltip_HS_BoneBuckle,
+        StaticModel = Homespun.HS_BoneBuckle,
+        WorldStaticModel = Homespun.HS_BoneBuckle,
+    }
+
+    /* Pinca de madeira verde (jacks de vidreiro): base:pliers. Mais fraca: queima no uso (condicao 3, gasta sempre). */
+    item HS_WoodenJacks
+    {
+        DisplayCategory = Tool,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = HS_WoodenJacks,
+        Tooltip = Tooltip_HS_WoodenJacks,
+        ConditionMax = 3,
+        ConditionLowerChanceOneIn = 1,
+        StaticModel = Homespun.HS_WoodenJacks,
+        WorldStaticModel = Homespun.HS_WoodenJacks,
+        Tags = base:pliers;base:isfirefuel,
+    }
+
+    /* Enxada de pedra: copia da GardenHoe (cava e arranca toco). Mais fraca: condicao 4 (metal 10) e metade do dano. */
+    item HS_StoneHoe
+    {
+        Tooltip = Tooltip_HS_StoneHoe,
+        WorldStaticModel = Homespun.HS_StoneHoe,
+        WeaponSprite = Homespun.HS_StoneHoe_Hand,
+        Icon = HS_StoneHoe,
+        DisplayCategory = GardeningWeapon,
+        ItemType = base:weapon,
+        Weight = 2.2,
+        AttachmentType = BigBlade,
+        BaseSpeed = 0.85,
+        BreakSound = GardenHoeBreak,
+        Categories = base:blunt,
+        ConditionLowerChanceOneIn = 10,
+        ConditionMax = 4,
+        CritDmgMultiplier = 2.0,
+        CriticalChance = 35.0,
+        DamageCategory = Slash,
+        DamageMakeHole = true,
+        DoorDamage = 10,
+        DoorHitSound = GardenHoeHit,
+        DropSound = GardenHoeDrop,
+        EquipSound = GardenHoeEquip,
+        HitAngleMod = -30.0,
+        HitFloorSound = GardenHoeHit,
+        HitSound = GardenHoeHit,
+        IdleAnim = Idle_Weapon2,
+        KnockBackOnNoDeath = true,
+        KnockdownMod = 2.0,
+        MaxDamage = 0.85,
+        MaxHitcount = 3,
+        MaxRange = 1.6,
+        MinAngle = 0.85,
+        MinDamage = 0.3,
+        MinRange = 0.61,
+        MinimumSwingtime = 2.1,
+        PushBackMod = 0.5,
+        RunAnim = Run_Weapon2,
+        SubCategory = Swinging,
+        SwingAmountBeforeImpact = 0.02,
+        SwingAnim = Bat,
+        SwingSound = GardenHoeSwing,
+        Swingtime = 2.1,
+        TreeDamage = 1,
+        TwoHandWeapon = true,
+        UnequipSound = GardenHoeUnEquip,
+        WeaponLength = 0.65,
+        Tags = base:digplow;base:removestump;base:repairwithglue,
+        DigType = Hoe,
+    }
+
+    /* Alavanca de madeira dura: so tira barricada (sem base:crowbar/prybar, nao forca porta). Arma ruim: metade do taco. */
+    item HS_WoodenLever
+    {
+        Tooltip = Tooltip_HS_WoodenLever,
+        WorldStaticModel = Homespun.HS_WoodenLever,
+        WeaponSprite = Homespun.HS_WoodenLever_Hand,
+        DisplayCategory = Tool,
+        ItemType = base:weapon,
+        Weight = 2.0,
+        Icon = HS_WoodenLever,
+        AttachmentType = Shovel,
+        BaseSpeed = 1.0,
+        BreakSound = BaseballBatBreak,
+        Categories = base:blunt,
+        ConditionLowerChanceOneIn = 10,
+        ConditionMax = 4,
+        CriticalChance = 40.0,
+        CritDmgMultiplier = 2.0,
+        DoorDamage = 5,
+        DoorHitSound = BaseballBatHit,
+        DropSound = BaseballBatDrop,
+        EquipSound = BaseballBatEquip,
+        HitAngleMod = -30.0,
+        HitFloorSound = BaseballBatHit,
+        HitSound = BaseballBatHit,
+        IdleAnim = Idle_Weapon2,
+        KnockBackOnNoDeath = true,
+        KnockdownMod = 2.0,
+        MaxDamage = 0.55,
+        MaxHitcount = 2,
+        MaxRange = 1.25,
+        MinAngle = 0.75,
+        MinDamage = 0.4,
+        MinRange = 0.61,
+        MinimumSwingtime = 3.0,
+        PushBackMod = 0.5,
+        RunAnim = Run_Weapon2,
+        SplatBloodOnNoDeath = false,
+        SplatNumber = 1,
+        SubCategory = Swinging,
+        SwingAmountBeforeImpact = 0.02,
+        SwingAnim = Bat,
+        SwingSound = BaseballBatSwing,
+        Swingtime = 3.0,
+        TreeDamage = 1,
+        TwoHandWeapon = true,
+        UnequipSound = BaseballBatUnEquip,
+        WeaponLength = 0.5,
+        Tags = base:removebarricade;base:isfirefuel;base:repairwithglue,
+    }
+
+    item HS_ClayBakingTrayUnfired
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.8,
+        Icon = HS_ClayBakingTrayUnfired,
+        StaticModel = Homespun.HS_ClayBakingTrayUnfired,
+        WorldStaticModel = Homespun.HS_ClayBakingTrayUnfired,
+    }
+
+    /* Assadeira de barro: so para biscoitos (receitas HS_ copiadas das vanilla). */
+    item HS_ClayBakingTray
+    {
+        DisplayCategory = Cooking,
+        ItemType = base:normal,
+        Weight = 0.9,
+        Icon = HS_ClayBakingTray,
+        Tooltip = Tooltip_HS_ClayBakingTray,
+        StaticModel = Homespun.HS_ClayBakingTray,
+        WorldStaticModel = Homespun.HS_ClayBakingTray,
+        Tags = base:cookable,
+    }
+
+    item HS_ClayFryingPanUnfired
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.8,
+        Icon = HS_ClayFryingPanUnfired,
+        StaticModel = Homespun.HS_ClayFryingPanUnfired,
+        WorldStaticModel = Homespun.HS_ClayFryingPanUnfired,
+    }
+
+    /* Frigideira de barro: so refogado (stir fry), ate 3 ingredientes (metal: 4). Nao e arma. */
+    item HS_ClayFryingPan
+    {
+        DisplayCategory = Cooking,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = HS_ClayFryingPan,
+        Tooltip = Tooltip_HS_ClayFryingPan,
+        StaticModel = Homespun.HS_ClayFryingPan,
+        WorldStaticModel = Homespun.HS_ClayFryingPan,
+        Tags = base:cookable,
+    }
+
+    /* Refogado na frigideira de barro: copia de PanFriedVegetables, devolve a frigideira de barro. */
+    item HS_ClayPanFriedVegetables
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.5,
+        EatType = Plate,
+        Icon = PanFull,
+        CookingSound = FryingFood,
+        ConditionMax = 10,
+        ReplaceOnUse = Homespun.HS_ClayFryingPan,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        Calories = 516.0,
+        Carbohydrates = 36.0,
+        Lipids = 41.5,
+        Proteins = 4.8,
+        StaticModel = Base.PanFriedVegetables_Ground,
+        WorldStaticModel = Base.PanFriedVegetables_Ground,
+        HungerChange = -10.0,
+        SoundMap = DumpContents EmptyPan,
+    }
+
+    item HS_ClayCookiesChocolateDough
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = BakingTray_CookiesBaked,
+        IsCookable = true,
+        EatType = 2handforced,
+        ReplaceOnUse = Homespun.HS_ClayBakingTray,
+        MinutesToCook = 30,
+        MinutesToBurn = 60,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+        HungerChange = -23.0,
+        UnhappyChange = -30,
+        Calories = 1020.0,
+        Carbohydrates = 150.0,
+        Lipids = 54.0,
+        Proteins = 12.0,
+        StaticModel = Base.BakingTray_Cookies,
+        WorldStaticModel = Base.BakingTray_Cookies,
+        BadInMicrowave = true,
+        CookingSound = FryingFood,
+    }
+
+    item HS_ClayCookieChocolateChipDough
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = BakingTray_CookiesBaked,
+        IsCookable = true,
+        EatType = 2handforced,
+        ReplaceOnUse = Homespun.HS_ClayBakingTray,
+        MinutesToCook = 30,
+        MinutesToBurn = 60,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+        HungerChange = -23.0,
+        UnhappyChange = -30,
+        Calories = 960.0,
+        Carbohydrates = 132.0,
+        Lipids = 48.0,
+        Proteins = 1.0,
+        StaticModel = Base.BakingTray_Cookies,
+        WorldStaticModel = Base.BakingTray_Cookies,
+        BadInMicrowave = true,
+        CookingSound = FryingFood,
+    }
+
+    item HS_ClayCookiesOatmealDough
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = BakingTray_CookiesBaked,
+        IsCookable = true,
+        EatType = 2handforced,
+        ReplaceOnUse = Homespun.HS_ClayBakingTray,
+        HungerChange = -23.0,
+        MinutesToCook = 30,
+        MinutesToBurn = 60,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+        Calories = 660.0,
+        Carbohydrates = 120.0,
+        Lipids = 36.0,
+        Proteins = 6.0,
+        StaticModel = Base.BakingTray_Cookies,
+        WorldStaticModel = Base.BakingTray_Cookies,
+        BadInMicrowave = true,
+        CookingSound = FryingFood,
+    }
+
+    item HS_ClayCookiesSugarDough
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = BakingTray_CookiesBaked,
+        IsCookable = true,
+        EatType = 2handforced,
+        ReplaceOnUse = Homespun.HS_ClayBakingTray,
+        MinutesToCook = 30,
+        MinutesToBurn = 60,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+        HungerChange = -23.0,
+        UnhappyChange = -30,
+        Calories = 720.0,
+        Carbohydrates = 132.0,
+        Lipids = 48.0,
+        Proteins = 12.0,
+        StaticModel = Base.BakingTray_Cookies,
+        WorldStaticModel = Base.BakingTray_Cookies,
+        BadInMicrowave = true,
+        CookingSound = FryingFood,
+    }
+
+    item HS_ClayCookiesShortbreadDough
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = BakingTray_CookiesBaked,
+        IsCookable = true,
+        EatType = 2handforced,
+        ReplaceOnUse = Homespun.HS_ClayBakingTray,
+        MinutesToCook = 30,
+        MinutesToBurn = 60,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+        HungerChange = -23.0,
+        UnhappyChange = -30,
+        Calories = 720.0,
+        Carbohydrates = 132.0,
+        Lipids = 48.0,
+        Proteins = 12.0,
+        StaticModel = Base.BakingTray_Cookies,
+        WorldStaticModel = Base.BakingTray_Cookies,
+        BadInMicrowave = true,
+        CookingSound = FryingFood,
     }
 }

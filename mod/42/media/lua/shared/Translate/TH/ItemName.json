@@ -18,5 +18,20 @@
     "Homespun.HS_TreatedTwine": "เชือกเคลือบไขสัตว์",
     "Homespun.HS_TallowCandle": "เทียนไขสัตว์",
     "Homespun.HS_TallowCandleLit": "เทียนไขสัตว์ที่จุดอยู่",
-    "Homespun.HS_LeatherCanteen": "กระติกน้ำหนัง"
+    "Homespun.HS_LeatherCanteen": "กระติกน้ำหนัง",
+    "Homespun.HS_WoodenGambrel": "ไม้ง่ามแขวนซาก",
+    "Homespun.HS_BoneBuckle": "หัวเข็มขัดกระดูก",
+    "Homespun.HS_WoodenJacks": "คีมไม้สำหรับแก้ว",
+    "Homespun.HS_StoneHoe": "จอบหิน",
+    "Homespun.HS_WoodenLever": "ชะแลงไม้",
+    "Homespun.HS_ClayBakingTrayUnfired": "ถาดอบดินที่ยังไม่เผา",
+    "Homespun.HS_ClayBakingTray": "ถาดอบดิน",
+    "Homespun.HS_ClayFryingPanUnfired": "กระทะดินที่ยังไม่เผา",
+    "Homespun.HS_ClayFryingPan": "กระทะดิน",
+    "Homespun.HS_ClayCookiesChocolateDough": "ถาดอบคุกกี้ช็อกโกแลต (ดิน)",
+    "Homespun.HS_ClayCookieChocolateChipDough": "ถาดอบคุกกี้ช็อกโกแลตชิป (ดิน)",
+    "Homespun.HS_ClayCookiesOatmealDough": "ถาดอบคุกกี้ข้าวโอ๊ต (ดิน)",
+    "Homespun.HS_ClayCookiesSugarDough": "ถาดอบคุกกี้เคลือบน้ำตาล (ดิน)",
+    "Homespun.HS_ClayCookiesShortbreadDough": "ถาดอบคุกกี้ชอร์ตเบรด (ดิน)",
+    "Homespun.HS_ClayPanFriedVegetables": "ผัดผัก (ดิน)"
 }

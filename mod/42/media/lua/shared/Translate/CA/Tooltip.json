@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Subjecció de fusta tallada. Substitueix els claus en construccions senzilles de fusta (fusteria nivell 1). Els claus continuen servint.",
-    "Tooltip_HS_TallowTorch": "Crema sèu. Només funciona encesa i a la mà: s'apaga en desar-la. Pot encendre forns. No es pot recarregar; fes-ne una altra.",
+    "Tooltip_HS_TallowTorch": "Crema sèu. Només funciona encesa i a la mà: s'apaga en desar-la. Encén foc com un encenedor (foguera, farga, forns). No es pot recarregar; fes-ne una altra.",
     "Tooltip_HS_DoorParts": "Substitueix la peça de metall a la porta de fusta nivell 1 i a la porta de tanca de fusta. Una porta feta amb tirador de fusta no té clau.",
-    "Tooltip_HS_BoneShears": "Talla roba i cuir com unes tisores, però es desgasta ràpid. Es repara amb cola.",
+    "Tooltip_HS_BoneShears": "Talla roba i cuir com unes tisores i esquila ovelles, però es desgasta ràpid. Es repara amb cola.",
     "Tooltip_HS_Tallow": "Greix animal fos. Serveix per a torxes, espelmes, tapes segellades, cordill tractat i cantimplores de cuir.",
     "Tooltip_HS_AnimalFat": "Greix cru de l'escorxament. Fon-lo en sèu al costat d'un foc obert. Es fa malbé com la carn.",
     "Tooltip_HS_WoodenWedge": "Es colpeja amb una maça per partir troncs. Es desgasta ràpid.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Repara eines que admeten cola, però en gasta més que la cola comprada.",
     "Tooltip_HS_TreatedTwine": "Cordill trenat i greixat amb sèu. Substitueix el filferro a la xarxa de pesca.",
     "Tooltip_HS_TallowCandle": "Il·lumina menys i dura menys que una espelma comprada.",
-    "Tooltip_HS_LeatherCanteen": "Hi caben 0,4 L d'aigua. No es pot escalfar."
+    "Tooltip_HS_LeatherCanteen": "Hi caben 0,4 L d'aigua. No es pot escalfar.",
+    "Tooltip_HS_WoodenGambrel": "Branca en forquilla tallada. Substitueix el ganxo gran del ganxo de carnisser.",
+    "Tooltip_HS_BoneBuckle": "Tallada en os. Fa de sivella a les receptes de cuir i cinturons.",
+    "Tooltip_HS_WoodenJacks": "Pinces de fusta verda per bufar vidre. Compten com a alicates, però es cremen ràpid.",
+    "Tooltip_HS_StoneHoe": "Cava, llaura i arrenca socs com una aixada, però es trenca ràpid i colpeja fluix.",
+    "Tooltip_HS_WoodenLever": "Treu les taules de les barricades. No força portes i és una mala arma.",
+    "Tooltip_HS_ClayBakingTray": "Per coure galetes. Cou-la al forn abans de fer-la servir.",
+    "Tooltip_HS_ClayFryingPan": "Per a saltejats de fins a 3 ingredients. No és una arma."
 }

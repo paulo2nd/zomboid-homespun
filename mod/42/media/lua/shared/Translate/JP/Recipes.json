@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "獣脂ろうそくを作る",
     "HS_LightTallowCandle": "獣脂ろうそくに火をつける",
     "HS_ExtinguishTallowCandle": "獣脂ろうそくを消す",
-    "HS_MakeLeatherCanteen": "革の水筒を縫う"
+    "HS_MakeLeatherCanteen": "革の水筒を縫う",
+    "HS_CarveWoodenGambrel": "木製の吊るし具を彫る",
+    "HS_CarveBoneBuckle": "骨のバックルを彫る",
+    "HS_CarveWoodenJacks": "木製のガラス用ばさみを彫る",
+    "HS_MakeStoneHoe": "石のくわを作る",
+    "HS_CarveWoodenLever": "木のてこ棒を彫る",
+    "HS_MakeClayBakingTray": "粘土の天板を成形する",
+    "HS_FireClayBakingTray": "粘土の天板を焼成する",
+    "HS_MakeClayFryingPan": "粘土のフライパンを成形する",
+    "HS_FireClayFryingPan": "粘土のフライパンを焼成する",
+    "HS_MakeChocolateCookieDoughClay": "チョコレートクッキーの生地を作る (粘土)",
+    "HS_MakeChocolateChipCookieDoughClay": "チョコレートチップクッキーの生地を作る (粘土)",
+    "HS_MakeOatmealCookieDoughClay": "オートミールクッキーの生地を作る (粘土)",
+    "HS_MakeSugarCookieDoughClay": "シュガークッキーの生地を作る (粘土)",
+    "HS_MakeShortbreadCookieDoughClay": "ショートブレッドクッキーの生地を作る (粘土)",
+    "HS_Get6CookiesClay": "クッキーを6個焼く (粘土)"
 }

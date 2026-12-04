@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "浸漬麻繩和漁網",
     "Sandbox_Homespun_TreatedTwine_tooltip": "啟用牛脂浸漬麻繩以及用它製作的漁網。",
     "Sandbox_Homespun_RecipesNeedLearning": "罐頭和漁網需要學習",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "木蓋罐頭和浸漬麻繩漁網需像原版配方一樣學習（雜誌或技能）。關閉：一開始就已掌握。"
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "木蓋罐頭和浸漬麻繩漁網需像原版配方一樣學習（雜誌或技能）。關閉：一開始就已掌握。",
+    "Sandbox_Homespun_WoodenLever": "木撬棍",
+    "Sandbox_Homespun_WoodenLever_tooltip": "啟用木撬棍（拆除路障）。",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "木撬棍: 雕刻等級",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "雕刻木撬棍所需的雕刻等級。",
+    "Sandbox_Homespun_StoneHoeDurability": "石鋤: 耐久度",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "新製石鋤的耐久度（金屬：10）。",
+    "Sandbox_Homespun_WoodenJacksDurability": "木製玻璃鉗: 耐久度",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "新製木製玻璃鉗的耐久度。",
+    "Sandbox_Homespun_BoneBuckle": "骨製帶扣",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "皮革和腰帶配方也接受骨製帶扣，並且可以雕刻。",
+    "Sandbox_Homespun_WoodenGambrel": "木製屠宰撐架",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "屠宰鉤也接受木製屠宰撐架，並且可以雕刻。"
 }

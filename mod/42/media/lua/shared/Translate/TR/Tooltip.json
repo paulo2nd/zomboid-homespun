@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Oyulmuş ahşap bağlantı. Basit ahşap yapılarda (marangozluk 1. seviye) çivi yerine kullanılır. Çiviler de çalışır.",
-    "Tooltip_HS_TallowTorch": "İç yağı yakar. Yalnızca yanarken ve elde tutulurken çalışır: kaldırınca söner. Fırınları yakabilir. Doldurulamaz; yenisini yapın.",
+    "Tooltip_HS_TallowTorch": "İç yağı yakar. Yalnızca yanarken ve elde tutulurken çalışır: kaldırınca söner. Çakmak gibi ateş yakar (kamp ateşi, demirci ocağı, fırınlar). Doldurulamaz; yenisini yapın.",
     "Tooltip_HS_DoorParts": "1. seviye ahşap kapıda ve ahşap çit kapısında metal parçanın yerini alır. Ahşap kulpla yapılan kapının anahtarı olmaz.",
-    "Tooltip_HS_BoneShears": "Kumaş ve deriyi makas gibi keser ama çabuk aşınır. Tutkalla onarılır.",
+    "Tooltip_HS_BoneShears": "Kumaş ve deriyi makas gibi keser ve koyun kırkar, ama çabuk aşınır. Tutkalla onarılır.",
     "Tooltip_HS_Tallow": "Eritilmiş hayvansal yağ. Meşale, mum, mühürlü kapak, işlenmiş sicim ve deri matara için kullanılır.",
     "Tooltip_HS_AnimalFat": "Kesimden çıkan çiğ yağ. Açık ateşin yanında iç yağına eritin. Et gibi bozulur.",
     "Tooltip_HS_WoodenWedge": "Kütük yarmak için balyozla çakılır. Çabuk aşınır.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Tutkal kabul eden aletleri onarır ama hazır tutkaldan fazla harcar.",
     "Tooltip_HS_TreatedTwine": "İç yağıyla yağlanmış örgü sicim. Balık ağında telin yerini alır.",
     "Tooltip_HS_TallowCandle": "Hazır mumdan daha az ışık verir ve daha kısa yanar.",
-    "Tooltip_HS_LeatherCanteen": "0,4 L su alır. Isıtılamaz."
+    "Tooltip_HS_LeatherCanteen": "0,4 L su alır. Isıtılamaz.",
+    "Tooltip_HS_WoodenGambrel": "Oyulmuş çatal dal. Kasap kancasındaki büyük kancanın yerini alır.",
+    "Tooltip_HS_BoneBuckle": "Kemikten oyulmuş. Deri ve kemer tariflerinde toka olarak kullanılır.",
+    "Tooltip_HS_WoodenJacks": "Cam üflemek için yaş ağaçtan maşa. Pense sayılır ama çabuk yanar.",
+    "Tooltip_HS_StoneHoe": "Çapa gibi kazar, toprağı sürer ve kütük söker, ama çabuk kırılır ve zayıf vurur.",
+    "Tooltip_HS_WoodenLever": "Barikatlardan tahtaları söker. Kapıları zorlayamaz ve kötü bir silahtır.",
+    "Tooltip_HS_ClayBakingTray": "Kurabiye pişirmek için. Kullanmadan önce fırında pişirin.",
+    "Tooltip_HS_ClayFryingPan": "En fazla 3 malzemeli sote için. Silah değildir."
 }

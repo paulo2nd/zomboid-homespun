@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Faragott fa kötőelem. Egyszerű faépítményeknél (ácsmesterség 1. szint) helyettesíti a szöget. A szög továbbra is használható.",
-    "Tooltip_HS_TallowTorch": "Faggyút éget. Csak égve és kézben tartva működik: elalszik, ha elteszed. Kemencét is begyújt. Nem tölthető újra; készíts újat.",
+    "Tooltip_HS_TallowTorch": "Faggyút éget. Csak égve és kézben tartva működik: elalszik, ha elteszed. Úgy gyújt tüzet, mint egy öngyújtó (tábortűz, kovácsműhely, kemencék). Nem tölthető újra; készíts újat.",
     "Tooltip_HS_DoorParts": "Helyettesíti a fém alkatrészt az 1. szintű faajtóban és a fa kerítéskapuban. A fa fogantyúval épített ajtónak nincs kulcsa.",
-    "Tooltip_HS_BoneShears": "Ollóként vágja a szövetet és a bőrt, de gyorsan elkopik. Ragasztóval javítható.",
+    "Tooltip_HS_BoneShears": "Ollóként vágja a szövetet és a bőrt, és birkát nyír, de gyorsan elkopik. Ragasztóval javítható.",
     "Tooltip_HS_Tallow": "Kiolvasztott állati zsír. Fáklyához, gyertyához, lezárt fedélhez, kezelt zsineghez és bőr kulacshoz kell.",
     "Tooltip_HS_AnimalFat": "Nyers zsír a feldolgozásból. Nyílt tűz mellett olvaszd faggyúvá. Úgy romlik, mint a hús.",
     "Tooltip_HS_WoodenWedge": "Kalapáccsal beütve hasítja a rönköt. Gyorsan elkopik.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Javítja a ragasztóval javítható eszközöket, de többet fogyaszt, mint a bolti ragasztó.",
     "Tooltip_HS_TreatedTwine": "Faggyúval zsírozott fonott zsineg. A halászhálóban a drótot helyettesíti.",
     "Tooltip_HS_TallowCandle": "Gyengébben világít és rövidebb ideig ég, mint a bolti gyertya.",
-    "Tooltip_HS_LeatherCanteen": "0,4 L víz fér bele. Nem melegíthető."
+    "Tooltip_HS_LeatherCanteen": "0,4 L víz fér bele. Nem melegíthető.",
+    "Tooltip_HS_WoodenGambrel": "Faragott villás ág. A mészároskampó nagy kampóját helyettesíti.",
+    "Tooltip_HS_BoneBuckle": "Csontból faragva. Csatként szolgál a bőr- és övreceptekben.",
+    "Tooltip_HS_WoodenJacks": "Zöld fából készült fogó üvegfúváshoz. Fogónak számít, de gyorsan elég.",
+    "Tooltip_HS_StoneHoe": "Ás, szánt és tuskót irt, mint a kapa, de gyorsan eltörik és gyengén üt.",
+    "Tooltip_HS_WoodenLever": "Leszedi a deszkákat a barikádokról. Ajtót nem feszít fel, és gyenge fegyver.",
+    "Tooltip_HS_ClayBakingTray": "Sütemény sütéséhez. Használat előtt égesd ki a kemencében.",
+    "Tooltip_HS_ClayFryingPan": "Legfeljebb 3 hozzávalós pirításhoz. Nem fegyver."
 }

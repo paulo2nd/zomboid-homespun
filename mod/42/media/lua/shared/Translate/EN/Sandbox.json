@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Treated twine and fishing net",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Enables tallow-treated twine and the fishing net made with it.",
     "Sandbox_Homespun_RecipesNeedLearning": "Preserves and net need learning",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "The jar with wooden lid and the treated-twine net must be learned like the vanilla recipes (magazine or skill). Off: known from the start."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "The jar with wooden lid and the treated-twine net must be learned like the vanilla recipes (magazine or skill). Off: known from the start.",
+    "Sandbox_Homespun_WoodenLever": "Wooden Lever",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Enables the wooden lever (removes barricades).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Wooden Lever: Carving level",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Carving level required to carve the wooden lever.",
+    "Sandbox_Homespun_StoneHoeDurability": "Stone Hoe: durability",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Durability of new stone hoes (metal hoe: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Wooden Glass Jacks: durability",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Durability of new wooden glass jacks.",
+    "Sandbox_Homespun_BoneBuckle": "Bone Buckle",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Leather and belt recipes also accept the bone buckle, and it can be carved.",
+    "Sandbox_Homespun_WoodenGambrel": "Wooden Gambrel",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "The butcher hook also accepts the wooden gambrel, and it can be carved."
 }

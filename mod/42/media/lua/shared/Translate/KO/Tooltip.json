@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "깎아 만든 나무 고정구. 간단한 목조 건축물(목공 1레벨)에서 못 대신 쓸 수 있다. 못도 계속 사용 가능.",
-    "Tooltip_HS_TallowTorch": "수지를 태운다. 불이 붙은 채 손에 들고 있을 때만 작동하며, 넣으면 꺼진다. 가마에 불을 붙일 수 있다. 연료를 다시 채울 수 없으니 새로 만들 것.",
+    "Tooltip_HS_TallowTorch": "수지를 태운다. 불이 붙은 채 손에 들고 있을 때만 작동하며, 넣으면 꺼진다. 라이터처럼 불을 붙일 수 있다(모닥불, 대장간 화로, 가마). 연료를 다시 채울 수 없으니 새로 만들 것.",
     "Tooltip_HS_DoorParts": "1레벨 나무 문과 나무 울타리 문의 금속 부품을 대신한다. 나무 손잡이로 만든 문에는 열쇠가 없다.",
-    "Tooltip_HS_BoneShears": "가위처럼 천과 가죽을 자르지만 빨리 닳는다. 접착제로 수리한다.",
+    "Tooltip_HS_BoneShears": "가위처럼 천과 가죽을 자르고 양털도 깎지만 빨리 닳는다. 접착제로 수리한다.",
     "Tooltip_HS_Tallow": "녹인 동물성 지방. 횃불, 양초, 밀봉 뚜껑, 처리한 노끈, 가죽 수통에 쓴다.",
     "Tooltip_HS_AnimalFat": "도축에서 얻은 생지방. 모닥불 옆에서 수지로 녹인다. 고기처럼 상한다.",
     "Tooltip_HS_WoodenWedge": "큰 망치로 박아 통나무를 쪼갠다. 빨리 닳는다.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "접착제로 고칠 수 있는 도구를 수리하지만 시중 접착제보다 많이 쓴다.",
     "Tooltip_HS_TreatedTwine": "수지를 먹인 땋은 노끈. 어망에서 철사를 대신한다.",
     "Tooltip_HS_TallowCandle": "시중 양초보다 어둡고 빨리 탄다.",
-    "Tooltip_HS_LeatherCanteen": "물 0.4L가 들어간다. 데울 수 없다."
+    "Tooltip_HS_LeatherCanteen": "물 0.4L가 들어간다. 데울 수 없다.",
+    "Tooltip_HS_WoodenGambrel": "깎아 만든 갈래 가지. 도축 갈고리의 큰 갈고리를 대신한다.",
+    "Tooltip_HS_BoneBuckle": "뼈를 깎아 만들었다. 가죽과 벨트 레시피에서 버클로 쓰인다.",
+    "Tooltip_HS_WoodenJacks": "유리 불기에 쓰는 생나무 집게. 펜치로 취급되지만 금방 탄다.",
+    "Tooltip_HS_StoneHoe": "괭이처럼 땅을 파고 갈고 그루터기를 뽑지만 금방 부러지고 약하게 친다.",
+    "Tooltip_HS_WoodenLever": "바리케이드의 판자를 떼어낸다. 문을 억지로 열지 못하며 무기로는 형편없다.",
+    "Tooltip_HS_ClayBakingTray": "쿠키를 굽는 용도. 사용 전에 가마에서 구울 것.",
+    "Tooltip_HS_ClayFryingPan": "재료 3개까지의 볶음용. 무기가 아니다."
 }

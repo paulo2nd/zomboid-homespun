@@ -7,6 +7,8 @@ local function sandbox()
         pegMaxWoodwork = v("PegMaxWoodwork", 3),
         door1 = v("DoorPartsLvl1", true),
         doorX = v("DoorPartsAllLevels", false),
+        buckle = v("BoneBuckle", true),
+        gambrel = v("WoodenGambrel", true),
     }
 end
 
@@ -14,6 +16,8 @@ local function enabled(kind, ww, opt)
     if kind == "peg" then return ww <= opt.pegMaxWoodwork end
     if kind == "door1" then return opt.door1 end
     if kind == "doorX" then return opt.doorX end
+    if kind == "buckle" then return opt.buckle end
+    if kind == "gambrel" then return opt.gambrel end
     return false
 end
 

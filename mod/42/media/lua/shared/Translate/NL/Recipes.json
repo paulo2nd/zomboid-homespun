@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Talgkaars maken",
     "HS_LightTallowCandle": "Talgkaars aansteken",
     "HS_ExtinguishTallowCandle": "Talgkaars doven",
-    "HS_MakeLeatherCanteen": "Leren veldfles naaien"
+    "HS_MakeLeatherCanteen": "Leren veldfles naaien",
+    "HS_CarveWoodenGambrel": "Houten slachtspreider snijden",
+    "HS_CarveBoneBuckle": "Benen gesp snijden",
+    "HS_CarveWoodenJacks": "Houten glastang snijden",
+    "HS_MakeStoneHoe": "Stenen schoffel maken",
+    "HS_CarveWoodenLever": "Houten hefboom snijden",
+    "HS_MakeClayBakingTray": "Kleien bakplaat vormen",
+    "HS_FireClayBakingTray": "Kleien bakplaat bakken",
+    "HS_MakeClayFryingPan": "Kleien koekenpan vormen",
+    "HS_FireClayFryingPan": "Kleien koekenpan bakken",
+    "HS_MakeChocolateCookieDoughClay": "Maak Chocoladekoekjes (klei)",
+    "HS_MakeChocolateChipCookieDoughClay": "Prepare Chocolate Chip Cookies (klei)",
+    "HS_MakeOatmealCookieDoughClay": "Maak Havermoutkoekjes (klei)",
+    "HS_MakeSugarCookieDoughClay": "Prepare Sugar Cookies (klei)",
+    "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (klei)",
+    "HS_Get6CookiesClay": "Get 6 Cookies (klei)"
 }

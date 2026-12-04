@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "İç Yağı Mumu Yap",
     "HS_LightTallowCandle": "İç Yağı Mumunu Yak",
     "HS_ExtinguishTallowCandle": "İç Yağı Mumunu Söndür",
-    "HS_MakeLeatherCanteen": "Deri Matara Dik"
+    "HS_MakeLeatherCanteen": "Deri Matara Dik",
+    "HS_CarveWoodenGambrel": "Ahşap Kasap Çatalı Oy",
+    "HS_CarveBoneBuckle": "Kemik Toka Oy",
+    "HS_CarveWoodenJacks": "Ahşap Cam Maşası Oy",
+    "HS_MakeStoneHoe": "Taş Çapa Yap",
+    "HS_CarveWoodenLever": "Ahşap Levye Oy",
+    "HS_MakeClayBakingTray": "Kil Fırın Tepsisi Şekillendir",
+    "HS_FireClayBakingTray": "Kil Fırın Tepsisini Fırınla",
+    "HS_MakeClayFryingPan": "Kil Tava Şekillendir",
+    "HS_FireClayFryingPan": "Kil Tavayı Fırınla",
+    "HS_MakeChocolateCookieDoughClay": "Çikolatalı Kurabiye Hazırla (kil)",
+    "HS_MakeChocolateChipCookieDoughClay": "Çikolata Parçacıklı Kurabiye Hazırla (kil)",
+    "HS_MakeOatmealCookieDoughClay": "Yulaflı Kurabiye Hazırla (kil)",
+    "HS_MakeSugarCookieDoughClay": "Şekerli Kurabiye Hazırla (kil)",
+    "HS_MakeShortbreadCookieDoughClay": "Kurabiye Hazırla (Shortbread) (kil)",
+    "HS_Get6CookiesClay": "6 Kurabiye Çıkar (kil)"
 }

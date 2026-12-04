@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Hacer vela de sebo",
     "HS_LightTallowCandle": "Encender vela de sebo",
     "HS_ExtinguishTallowCandle": "Apagar vela de sebo",
-    "HS_MakeLeatherCanteen": "Coser cantimplora de cuero"
+    "HS_MakeLeatherCanteen": "Coser cantimplora de cuero",
+    "HS_CarveWoodenGambrel": "Tallar gancho de madera",
+    "HS_CarveBoneBuckle": "Tallar hebilla de hueso",
+    "HS_CarveWoodenJacks": "Tallar pinzas de madera para vidrio",
+    "HS_MakeStoneHoe": "Hacer azada de piedra",
+    "HS_CarveWoodenLever": "Tallar palanca de madera",
+    "HS_MakeClayBakingTray": "Moldear bandeja de horno de barro",
+    "HS_FireClayBakingTray": "Cocer bandeja de horno de barro",
+    "HS_MakeClayFryingPan": "Moldear sartén de barro",
+    "HS_FireClayFryingPan": "Cocer sartén de barro",
+    "HS_MakeChocolateCookieDoughClay": "Preparar galletitas de chocolate (barro)",
+    "HS_MakeChocolateChipCookieDoughClay": "Preparar galletitas de chips de chocolate (barro)",
+    "HS_MakeOatmealCookieDoughClay": "Prepare Oatmeal Cookies (barro)",
+    "HS_MakeSugarCookieDoughClay": "Prepare Sugar Cookies (barro)",
+    "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (barro)",
+    "HS_Get6CookiesClay": "Sacar 6 masitas (barro)"
 }

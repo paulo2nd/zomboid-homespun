@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "制作牛脂蜡烛",
     "HS_LightTallowCandle": "点燃牛脂蜡烛",
     "HS_ExtinguishTallowCandle": "熄灭牛脂蜡烛",
-    "HS_MakeLeatherCanteen": "缝制皮革水壶"
+    "HS_MakeLeatherCanteen": "缝制皮革水壶",
+    "HS_CarveWoodenGambrel": "雕刻木制屠宰撑架",
+    "HS_CarveBoneBuckle": "雕刻骨制带扣",
+    "HS_CarveWoodenJacks": "雕刻木制玻璃钳",
+    "HS_MakeStoneHoe": "制作石锄",
+    "HS_CarveWoodenLever": "雕刻木撬棍",
+    "HS_MakeClayBakingTray": "塑形陶烤盘",
+    "HS_FireClayBakingTray": "烧制陶烤盘",
+    "HS_MakeClayFryingPan": "塑形陶煎锅",
+    "HS_FireClayFryingPan": "烧制陶煎锅",
+    "HS_MakeChocolateCookieDoughClay": "制作巧克力曲奇 (陶)",
+    "HS_MakeChocolateChipCookieDoughClay": "制作巧克力豆饼干 (陶)",
+    "HS_MakeOatmealCookieDoughClay": "制作燕麦曲奇 (陶)",
+    "HS_MakeSugarCookieDoughClay": "制作糖饼干 (陶)",
+    "HS_MakeShortbreadCookieDoughClay": "制作脆饼曲奇 (陶)",
+    "HS_Get6CookiesClay": "获得6个饼干 (陶)"
 }

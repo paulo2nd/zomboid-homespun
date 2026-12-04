@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Fare una candela di sego",
     "HS_LightTallowCandle": "Accendere la candela di sego",
     "HS_ExtinguishTallowCandle": "Spegnere la candela di sego",
-    "HS_MakeLeatherCanteen": "Cucire una borraccia di cuoio"
+    "HS_MakeLeatherCanteen": "Cucire una borraccia di cuoio",
+    "HS_CarveWoodenGambrel": "Intagliare un gancio di legno",
+    "HS_CarveBoneBuckle": "Intagliare una fibbia d'osso",
+    "HS_CarveWoodenJacks": "Intagliare una pinza da vetro in legno",
+    "HS_MakeStoneHoe": "Fare una zappa di pietra",
+    "HS_CarveWoodenLever": "Intagliare una leva di legno",
+    "HS_MakeClayBakingTray": "Modellare una teglia d'argilla",
+    "HS_FireClayBakingTray": "Cuocere una teglia d'argilla",
+    "HS_MakeClayFryingPan": "Modellare una padella d'argilla",
+    "HS_FireClayFryingPan": "Cuocere una padella d'argilla",
+    "HS_MakeChocolateCookieDoughClay": "Prepara biscotti al cioccolato (argilla)",
+    "HS_MakeChocolateChipCookieDoughClay": "Prepara biscotti con gocce di cioccolato (argilla)",
+    "HS_MakeOatmealCookieDoughClay": "Prepara biscotti con farina d'avena (argilla)",
+    "HS_MakeSugarCookieDoughClay": "Prepara biscotti dolci (argilla)",
+    "HS_MakeShortbreadCookieDoughClay": "Prepara biscotti di pasta frolla (argilla)",
+    "HS_Get6CookiesClay": "Prendi 6 biscotti (argilla)"
 }

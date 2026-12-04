@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Carved wooden fastener. Accepted instead of nails in simple wooden builds (level 1 carpentry). Nails still work.",
-    "Tooltip_HS_TallowTorch": "Burns tallow. Only works lit and held in hand: it goes out when unequipped. Can light kilns. Cannot be refuelled; make a new one.",
+    "Tooltip_HS_TallowTorch": "Burns tallow. Only works lit and held in hand: it goes out when unequipped. Lights fires like a lighter (campfires, forges, kilns). Cannot be refuelled; make a new one.",
     "Tooltip_HS_DoorParts": "Replaces the metal part in the level 1 wooden door and the wooden fence gate. A door built with the wooden pull has no key.",
-    "Tooltip_HS_BoneShears": "Cuts cloth and leather like scissors, but wears out fast. Repair with glue.",
+    "Tooltip_HS_BoneShears": "Cuts cloth and leather like scissors and shears sheep, but wears out fast. Repair with glue.",
     "Tooltip_HS_Tallow": "Rendered animal fat. Used for torches, candles, sealed lids, treated twine and leather canteens.",
     "Tooltip_HS_AnimalFat": "Raw fat from butchering. Render it into tallow next to an open fire. Spoils like meat.",
     "Tooltip_HS_WoodenWedge": "Hammered with a maul to split logs. Wears out quickly.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Repairs tools that accept glue, but uses more than store-bought glue.",
     "Tooltip_HS_TreatedTwine": "Twine braided and greased with tallow. Replaces wire in the fishing net.",
     "Tooltip_HS_TallowCandle": "Dimmer and shorter-lived than a store candle.",
-    "Tooltip_HS_LeatherCanteen": "Holds 0.4 L of water. Cannot be heated."
+    "Tooltip_HS_LeatherCanteen": "Holds 0.4 L of water. Cannot be heated.",
+    "Tooltip_HS_WoodenGambrel": "Carved forked branch. Replaces the large hook in the butcher hook.",
+    "Tooltip_HS_BoneBuckle": "Carved from bone. Works like a buckle in leather and belt recipes.",
+    "Tooltip_HS_WoodenJacks": "Green-wood tongs for glassblowing. Count as pliers, but burn up fast.",
+    "Tooltip_HS_StoneHoe": "Digs, plows and pulls stumps like a garden hoe, but breaks quickly and hits weakly.",
+    "Tooltip_HS_WoodenLever": "Pulls planks off barricades. Can't force doors and is a poor weapon.",
+    "Tooltip_HS_ClayBakingTray": "Bakes cookies. Fire it in a kiln before use.",
+    "Tooltip_HS_ClayFryingPan": "Holds a stir-fry of up to 3 ingredients. Not a weapon."
 }

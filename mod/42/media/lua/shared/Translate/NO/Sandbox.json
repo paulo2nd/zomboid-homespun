@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Behandlet hyssing og fiskegarn",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Slår på den talgbehandlede hyssingen og fiskegarnet laget av den.",
     "Sandbox_Homespun_RecipesNeedLearning": "Hermetisering og garn må læres",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Syltetøyglasset med trelokk og garnet av behandlet hyssing må læres som de originale oppskriftene (blad eller ferdighet). Av: kjent fra start."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Syltetøyglasset med trelokk og garnet av behandlet hyssing må læres som de originale oppskriftene (blad eller ferdighet). Av: kjent fra start.",
+    "Sandbox_Homespun_WoodenLever": "Trespett",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Slår på trespetten (fjerner barrikader).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Trespett: spikkenivå",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Spikkenivå som kreves for trespetten.",
+    "Sandbox_Homespun_StoneHoeDurability": "Steinhakke: holdbarhet",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Holdbarhet for nye steinhakker (metall: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Glasstang av tre: holdbarhet",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Holdbarhet for nye glasstenger av tre.",
+    "Sandbox_Homespun_BoneBuckle": "Beinspenne",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Oppskrifter med lær og belter godtar også beinspennet, som kan spikkes.",
+    "Sandbox_Homespun_WoodenGambrel": "Slaktesperre av tre",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Slakterkroken godtar også slaktesperren av tre, som kan spikkes."
 }

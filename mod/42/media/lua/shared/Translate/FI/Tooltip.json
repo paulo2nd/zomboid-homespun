@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Veistetty puukiinnike. Korvaa naulat yksinkertaisissa puurakennelmissa (puusepäntyö taso 1). Naulat toimivat edelleen.",
-    "Tooltip_HS_TallowTorch": "Polttaa talia. Toimii vain palavana ja kädessä: sammuu, kun sen laittaa pois. Voi sytyttää polttouunin. Ei voi täyttää; tee uusi.",
+    "Tooltip_HS_TallowTorch": "Polttaa talia. Toimii vain palavana ja kädessä: sammuu, kun sen laittaa pois. Sytyttää tulen kuten sytytin (nuotio, ahjo, uunit). Ei voi täyttää; tee uusi.",
     "Tooltip_HS_DoorParts": "Korvaa metalliosan tason 1 puuovessa ja puisessa aidan portissa. Puukahvalla tehdyssä ovessa ei ole avainta.",
-    "Tooltip_HS_BoneShears": "Leikkaa kangasta ja nahkaa kuin sakset, mutta kuluu nopeasti. Korjataan liimalla.",
+    "Tooltip_HS_BoneShears": "Leikkaa kangasta ja nahkaa kuin sakset ja keritsee lampaita, mutta kuluu nopeasti. Korjataan liimalla.",
     "Tooltip_HS_Tallow": "Sulatettua eläinrasvaa. Soihtuihin, kynttilöihin, sinetöityihin kansiin, käsiteltyyn naruun ja nahkaisiin kenttäpulloihin.",
     "Tooltip_HS_AnimalFat": "Raakaa rasvaa teurastuksesta. Sulata taliksi avotulen ääressä. Pilaantuu kuin liha.",
     "Tooltip_HS_WoodenWedge": "Lyödään moukarilla tukin halkaisemiseksi. Kuluu nopeasti.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Korjaa liimalla korjattavia työkaluja, mutta kuluttaa enemmän kuin kaupan liima.",
     "Tooltip_HS_TreatedTwine": "Talilla rasvattu punottu naru. Korvaa rautalangan kalaverkossa.",
     "Tooltip_HS_TallowCandle": "Valaisee heikommin ja palaa lyhyemmän aikaa kuin kaupan kynttilä.",
-    "Tooltip_HS_LeatherCanteen": "Vetää 0,4 l vettä. Ei voi lämmittää."
+    "Tooltip_HS_LeatherCanteen": "Vetää 0,4 l vettä. Ei voi lämmittää.",
+    "Tooltip_HS_WoodenGambrel": "Veistetty haarukkaoksa. Korvaa ison koukun teurastuskoukussa.",
+    "Tooltip_HS_BoneBuckle": "Veistetty luusta. Toimii solkena nahka- ja vyöresepteissä.",
+    "Tooltip_HS_WoodenJacks": "Tuoreesta puusta tehdyt pihdit lasinpuhallukseen. Lasketaan pihdeiksi, mutta palavat nopeasti.",
+    "Tooltip_HS_StoneHoe": "Kaivaa, kyntää ja poistaa kantoja kuin kuokka, mutta hajoaa nopeasti ja lyö heikosti.",
+    "Tooltip_HS_WoodenLever": "Irrottaa laudat barrikadeista. Ei murra ovia ja on huono ase.",
+    "Tooltip_HS_ClayBakingTray": "Pikkuleipien paistamiseen. Polta uunissa ennen käyttöä.",
+    "Tooltip_HS_ClayFryingPan": "Wokkiin enintään 3 ainesosaa. Ei ase."
 }

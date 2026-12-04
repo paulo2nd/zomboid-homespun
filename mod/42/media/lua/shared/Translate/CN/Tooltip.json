@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "雕刻的木制连接件。可在简单木制建筑（木工1级）中代替钉子。钉子仍然可用。",
-    "Tooltip_HS_TallowTorch": "燃烧牛脂。只有点燃并拿在手中时才有效：收起时会熄灭。可点燃窑炉。无法补充燃料，用完需重新制作。",
+    "Tooltip_HS_TallowTorch": "燃烧牛脂。只有点燃并拿在手中时才有效：收起时会熄灭。可像打火机一样点火（篝火、锻炉、窑炉）。无法补充燃料，用完需重新制作。",
     "Tooltip_HS_DoorParts": "可代替1级木门和木栅栏门中的金属部件。用木把手建造的门没有钥匙。",
-    "Tooltip_HS_BoneShears": "像剪刀一样裁剪布料和皮革，但磨损很快。可用胶水修理。",
+    "Tooltip_HS_BoneShears": "能像剪刀一样裁剪布料和皮革，还能剪羊毛，但磨损很快。可用胶水修理。",
     "Tooltip_HS_Tallow": "熬制过的动物脂肪。用于火把、蜡烛、密封盖、浸渍麻绳和皮革水壶。",
     "Tooltip_HS_AnimalFat": "屠宰得到的生脂肪。在明火旁熬成牛脂。会像肉一样腐坏。",
     "Tooltip_HS_WoodenWedge": "用大锤敲入以劈开原木。磨损很快。",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "可修理能用胶水修理的工具，但用量比商店胶水多。",
     "Tooltip_HS_TreatedTwine": "用牛脂浸渍的编织麻绳。可在渔网中代替铁丝。",
     "Tooltip_HS_TallowCandle": "比商店蜡烛更暗，燃烧时间更短。",
-    "Tooltip_HS_LeatherCanteen": "可装0.4升水。不能加热。"
+    "Tooltip_HS_LeatherCanteen": "可装0.4升水。不能加热。",
+    "Tooltip_HS_WoodenGambrel": "雕刻的分叉树枝。代替屠宰钩中的大钩子。",
+    "Tooltip_HS_BoneBuckle": "用骨头雕成。可在皮革和腰带配方中当作带扣使用。",
+    "Tooltip_HS_WoodenJacks": "用生木做的吹玻璃钳。算作钳子，但很快烧坏。",
+    "Tooltip_HS_StoneHoe": "能像锄头一样挖掘、翻地和清除树桩，但很快损坏且攻击很弱。",
+    "Tooltip_HS_WoodenLever": "拆除路障上的木板。不能撬门，作为武器很差。",
+    "Tooltip_HS_ClayBakingTray": "用来烤饼干。使用前先在窑里烧制。",
+    "Tooltip_HS_ClayFryingPan": "可炒最多3种食材。不是武器。"
 }

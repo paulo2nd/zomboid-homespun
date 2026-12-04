@@ -25,5 +25,17 @@
     "Sandbox_Homespun_TreatedTwine": "Пропитанная бечёвка и рыболовная сеть",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Включает бечёвку, пропитанную салом, и рыболовную сеть из неё.",
     "Sandbox_Homespun_RecipesNeedLearning": "Консервы и сеть нужно изучить",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Банку с деревянной крышкой и сеть из пропитанной бечёвки нужно изучить, как исходные рецепты (журнал или навык). Выкл.: известны с начала."
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Банку с деревянной крышкой и сеть из пропитанной бечёвки нужно изучить, как исходные рецепты (журнал или навык). Выкл.: известны с начала.",
+    "Sandbox_Homespun_WoodenLever": "Деревянный рычаг",
+    "Sandbox_Homespun_WoodenLever_tooltip": "Включает деревянный рычаг (снимает баррикады).",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel": "Деревянный рычаг: уровень резьбы",
+    "Sandbox_Homespun_WoodenLeverCarvingLevel_tooltip": "Уровень резьбы для вырезания деревянного рычага.",
+    "Sandbox_Homespun_StoneHoeDurability": "Каменная мотыга: прочность",
+    "Sandbox_Homespun_StoneHoeDurability_tooltip": "Прочность новых каменных мотыг (металлическая: 10).",
+    "Sandbox_Homespun_WoodenJacksDurability": "Деревянные щипцы для стекла: прочность",
+    "Sandbox_Homespun_WoodenJacksDurability_tooltip": "Прочность новых деревянных щипцов для стекла.",
+    "Sandbox_Homespun_BoneBuckle": "Костяная пряжка",
+    "Sandbox_Homespun_BoneBuckle_tooltip": "Рецепты из кожи и ремней принимают и костяную пряжку, её можно вырезать.",
+    "Sandbox_Homespun_WoodenGambrel": "Деревянная распорка для туш",
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Мясницкий крюк принимает и деревянную распорку, её можно вырезать."
 }

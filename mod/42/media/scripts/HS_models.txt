@@ -134,6 +134,69 @@ module Homespun
         scale = 1.0,
     }
 
+    model HS_WoodenGambrel
+    {
+        mesh = WorldItems/HS_WoodenGambrel,
+        texture = WorldItems/HS_WoodenGambrel,
+        scale = 0.6,
+    }
+
+    model HS_BoneBuckle
+    {
+        mesh = WorldItems/HS_BoneBuckle,
+        texture = WorldItems/HS_BoneBuckle,
+        scale = 1.0,
+    }
+
+    model HS_WoodenJacks
+    {
+        mesh = WorldItems/HS_WoodenJacks,
+        texture = WorldItems/HS_WoodenJacks,
+        scale = 0.8,
+    }
+
+    model HS_StoneHoe
+    {
+        mesh = WorldItems/HS_StoneHoe,
+        texture = WorldItems/HS_StoneHoe,
+        scale = 0.5,
+    }
+
+    model HS_ClayBakingTrayUnfired
+    {
+        mesh = WorldItems/HS_ClayBakingTray,
+        texture = WorldItems/HS_ClayBakingTrayUnfired,
+        scale = 0.85,
+    }
+
+    model HS_ClayBakingTray
+    {
+        mesh = WorldItems/HS_ClayBakingTray,
+        texture = WorldItems/HS_ClayBakingTray,
+        scale = 0.85,
+    }
+
+    model HS_ClayFryingPanUnfired
+    {
+        mesh = WorldItems/HS_ClayFryingPan,
+        texture = WorldItems/HS_ClayFryingPanUnfired,
+        scale = 0.85,
+    }
+
+    model HS_ClayFryingPan
+    {
+        mesh = WorldItems/HS_ClayFryingPan,
+        texture = WorldItems/HS_ClayFryingPan,
+        scale = 0.85,
+    }
+
+    model HS_WoodenLever
+    {
+        mesh = WorldItems/HS_WoodenLever,
+        texture = WorldItems/HS_WoodenLever,
+        scale = 0.7,
+    }
+
     model HS_HideGlue
     {
         mesh = WorldItems/HS_HideGlue,
@@ -164,6 +227,30 @@ module Homespun
     {
         mesh = WorldItems/HS_TallowTorchLit_Hand,
         texture = WorldItems/HS_TallowTorchLit,
+        scale = 0.7,
+        attachment Bip01_Prop2
+        {
+            offset = -0.0131 -0.0221 0.0007,
+            rotate = 0.0 -86.9102 0.0,
+        }
+    }
+
+    model HS_StoneHoe_Hand
+    {
+        mesh = WorldItems/HS_StoneHoe_Hand,
+        texture = WorldItems/HS_StoneHoe,
+        scale = 0.6,
+        attachment Bip01_Prop2
+        {
+            offset = -0.0131 -0.0221 0.0007,
+            rotate = 0.0 -86.9102 0.0,
+        }
+    }
+
+    model HS_WoodenLever_Hand
+    {
+        mesh = WorldItems/HS_WoodenLever_Hand,
+        texture = WorldItems/HS_WoodenLever,
         scale = 0.7,
         attachment Bip01_Prop2
         {

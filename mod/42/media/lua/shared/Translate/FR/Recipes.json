@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "Fabriquer une bougie de suif",
     "HS_LightTallowCandle": "Allumer la bougie de suif",
     "HS_ExtinguishTallowCandle": "Éteindre la bougie de suif",
-    "HS_MakeLeatherCanteen": "Coudre une gourde en cuir"
+    "HS_MakeLeatherCanteen": "Coudre une gourde en cuir",
+    "HS_CarveWoodenGambrel": "Tailler un tinet en bois",
+    "HS_CarveBoneBuckle": "Tailler une boucle en os",
+    "HS_CarveWoodenJacks": "Tailler une pince à verre en bois",
+    "HS_MakeStoneHoe": "Fabriquer une houe en pierre",
+    "HS_CarveWoodenLever": "Tailler un levier en bois",
+    "HS_MakeClayBakingTray": "Façonner une plaque de cuisson en argile",
+    "HS_FireClayBakingTray": "Cuire une plaque de cuisson en argile",
+    "HS_MakeClayFryingPan": "Façonner une poêle en argile",
+    "HS_FireClayFryingPan": "Cuire une poêle en argile",
+    "HS_MakeChocolateCookieDoughClay": "Préparer des cookies au chocolat (argile)",
+    "HS_MakeChocolateChipCookieDoughClay": "Préparer des cookies aux pépites de chocolat (argile)",
+    "HS_MakeOatmealCookieDoughClay": "Préparer des cookies aux flocons d'avoine (argile)",
+    "HS_MakeSugarCookieDoughClay": "Préparer des petits sablés (argile)",
+    "HS_MakeShortbreadCookieDoughClay": "Préparer des biscuits sablés (argile)",
+    "HS_Get6CookiesClay": "Récupérer les biscuits (argile)"
 }

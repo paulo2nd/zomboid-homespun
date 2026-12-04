@@ -563,4 +563,354 @@ module Homespun
             item 1 Homespun.HS_LeatherCanteen,
         }
     }
+
+    /* ---- Lote 5: substitutos de forja ---- */
+
+    craftRecipe HS_CarveWoodenGambrel
+    {
+        time = 250,
+        SkillRequired = Carving:3,
+        OnAddToMenu = HS_WoodenGambrelEnabled,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:15,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.LargeBranch] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_WoodenGambrel,
+        }
+    }
+
+    /* fivela: mais cara que a de loot no tempo */
+    craftRecipe HS_CarveBoneBuckle
+    {
+        time = 200,
+        SkillRequired = Carving:2,
+        OnAddToMenu = HS_BoneBuckleEnabled,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeBone,
+        xpAward = Carving:5,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.SmallAnimalBone;Base.AnimalBone] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_BoneBuckle,
+        }
+    }
+
+    craftRecipe HS_CarveWoodenJacks
+    {
+        time = 150,
+        SkillRequired = Carving:3,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:10,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 2 [Base.TreeBranch2;Base.WoodenStick2] flags[Prop2],
+            item 1 [Base.Twine],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_WoodenJacks,
+        }
+    }
+
+    craftRecipe HS_MakeStoneHoe
+    {
+        time = 250,
+        SkillRequired = FlintKnapping:3,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        timedAction = HammerStoneStanding,
+        xpAward = FlintKnapping:20,
+        category = Knapping,
+        inputs
+        {
+            item 1 [Base.FlatStone] flags[Prop2],
+            item 1 tags[base:hammerstone;base:mallet;base:knappingtool] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.LongStick;Base.LongHandle],
+            item 1 [Base.Twine;Base.Rope;Base.LeatherStrips;Base.RippedSheets],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_StoneHoe,
+        }
+    }
+
+    craftRecipe HS_CarveWoodenLever
+    {
+        time = 300,
+        SkillRequired = Carving:7,
+        OnAddToMenu = HS_WoodenLeverEnabled,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:30,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.LargeBranch] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_WoodenLever,
+        }
+    }
+
+    craftRecipe HS_MakeClayBakingTray
+    {
+        timedAction = Craft_PotteryWheel,
+        time = 100,
+        Tags = PotteryWheel,
+        xpAward = Pottery:15,
+        category = Pottery,
+        inputs
+        {
+            item 3 [Base.Clay],
+            item 1 [*] mode:keep flags[ItemIsFluid;HandcraftOnly],
+            -fluid 0.25 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayBakingTrayUnfired,
+        }
+    }
+
+    craftRecipe HS_FireClayBakingTray
+    {
+        time = 20,
+        timedAction = Making_With_Kiln,
+        Tags = KilnSmall;KilnLarge,
+        category = Pottery,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayBakingTrayUnfired],
+            item 1 tags[base:startfire],
+            item 1 tags[base:log;base:charcoal],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayBakingTray,
+        }
+    }
+
+    craftRecipe HS_MakeClayFryingPan
+    {
+        timedAction = Craft_PotteryWheel,
+        time = 100,
+        Tags = PotteryWheel,
+        xpAward = Pottery:15,
+        category = Pottery,
+        inputs
+        {
+            item 3 [Base.Clay],
+            item 1 [*] mode:keep flags[ItemIsFluid;HandcraftOnly],
+            -fluid 0.25 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayFryingPanUnfired,
+        }
+    }
+
+    craftRecipe HS_FireClayFryingPan
+    {
+        time = 20,
+        timedAction = Making_With_Kiln,
+        Tags = KilnSmall;KilnLarge,
+        category = Pottery,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayFryingPanUnfired],
+            item 1 tags[base:startfire],
+            item 1 tags[base:log;base:charcoal],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayFryingPan,
+        }
+    }
+
+    craftRecipe HS_MakeChocolateCookieDoughClay
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        NeedToBeLearn = true,
+        category = Cooking,
+        Tags = AnySurfaceCraft;Cooking,
+        xpAward = Cooking:3,
+        AutoLearnAny = Cooking:7,
+        inputs
+        {
+            item 1 tags[base:rollingpin] mode:keep flags[MayDegrade],
+            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep,
+            item 1 [Homespun.HS_ClayBakingTray] mode:destroy flags[IsEmpty],
+            item 2 tags[base:bakingfat],
+            item 5 tags[base:sugar],
+            item 2 tags[base:egg] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+            item 1 [Base.BakingSoda],
+            item 10 [Base.CocoaPowder],
+            item 3 tags[base:flour],
+            item 1 [*],
+            -fluid 1.0 [Water],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayCookiesChocolateDough,
+        }
+    }
+
+    craftRecipe HS_MakeChocolateChipCookieDoughClay
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        NeedToBeLearn = true,
+        category = Cooking,
+        Tags = AnySurfaceCraft;Cooking,
+        xpAward = Cooking:3,
+        AutoLearnAny = Cooking:7,
+        inputs
+        {
+            item 1 tags[base:rollingpin] mode:keep flags[MayDegrade],
+            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep,
+            item 1 [Homespun.HS_ClayBakingTray] mode:destroy flags[IsEmpty],
+            item 2 tags[base:bakingfat],
+            item 5 tags[base:sugar],
+            item 2 tags[base:egg] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+            item 1 [Base.BakingSoda],
+            item 6 [Base.ChocolateChips],
+            item 3 tags[base:flour],
+            item 1 [*],
+            -fluid 1.0 [Water],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayCookieChocolateChipDough,
+        }
+    }
+
+    craftRecipe HS_MakeOatmealCookieDoughClay
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        NeedToBeLearn = true,
+        category = Cooking,
+        Tags = AnySurfaceCraft;Cooking,
+        xpAward = Cooking:3,
+        AutoLearnAny = Cooking:7,
+        inputs
+        {
+            item 1 tags[base:rollingpin] mode:keep flags[MayDegrade],
+            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep,
+            item 1 [Homespun.HS_ClayBakingTray] mode:destroy flags[IsEmpty],
+            item 2 tags[base:bakingfat],
+            item 5 tags[base:sugar],
+            item 2 tags[base:egg] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+            item 1 [Base.BakingSoda],
+            item 10 [Base.OatsRaw],
+            item 3 tags[base:flour],
+            item 1 [*],
+            -fluid 1.0 [Water],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayCookiesOatmealDough,
+        }
+    }
+
+    craftRecipe HS_MakeSugarCookieDoughClay
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        NeedToBeLearn = true,
+        category = Cooking,
+        Tags = AnySurfaceCraft;Cooking,
+        xpAward = Cooking:3,
+        AutoLearnAny = Cooking:7,
+        inputs
+        {
+            item 1 tags[base:rollingpin] mode:keep flags[MayDegrade],
+            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep,
+            item 1 [Homespun.HS_ClayBakingTray] mode:destroy flags[IsEmpty],
+            item 2 tags[base:bakingfat],
+            item 10 tags[base:sugar],
+            item 2 tags[base:egg] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+            item 1 [Base.BakingSoda],
+            item 3 tags[base:flour],
+            item 1 [*],
+            -fluid 1.0 [Water],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayCookiesSugarDough,
+        }
+    }
+
+    craftRecipe HS_MakeShortbreadCookieDoughClay
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        NeedToBeLearn = true,
+        category = Cooking,
+        Tags = AnySurfaceCraft;Cooking,
+        xpAward = Cooking:3,
+        AutoLearnAny = Cooking:7,
+        inputs
+        {
+            item 1 tags[base:rollingpin] mode:keep flags[MayDegrade],
+            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep,
+            item 1 [Homespun.HS_ClayBakingTray] mode:destroy flags[IsEmpty],
+            item 4 [Base.Butter],
+            item 10 tags[base:sugar],
+            item 3 tags[base:flour],
+            item 1 [*],
+            -fluid 1.0 [Water],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayCookiesShortbreadDough,
+        }
+    }
+
+    craftRecipe HS_Get6CookiesClay
+    {
+        timedAction = Making,
+        time = 60,
+        Tooltip = Tooltip_Recipe_MustCookedGet,
+        category = Cooking,
+        Tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayCookiesChocolateDough;Homespun.HS_ClayCookieChocolateChipDough;Homespun.HS_ClayCookiesOatmealDough;Homespun.HS_ClayCookiesSugarDough;Homespun.HS_ClayCookiesShortbreadDough] mappers[cookieTypes] flags[IsCookedFoodItem;InheritFoodAge;InheritCooked;ItemCount],
+        }
+        outputs
+        {
+            item 6 mapper:cookieTypes,
+            item 1 Homespun.HS_ClayBakingTray,
+        }
+        itemMapper cookieTypes
+        {
+            Base.CookiesChocolate = Homespun.HS_ClayCookiesChocolateDough,
+            Base.CookieChocolateChip = Homespun.HS_ClayCookieChocolateChipDough,
+            Base.CookiesOatmeal = Homespun.HS_ClayCookiesOatmealDough,
+            Base.CookiesSugar = Homespun.HS_ClayCookiesSugarDough,
+            Base.CookiesShortbread = Homespun.HS_ClayCookiesShortbreadDough,
+        }
+    }
 }

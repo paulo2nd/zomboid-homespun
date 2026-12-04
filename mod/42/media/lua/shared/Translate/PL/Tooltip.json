@@ -1,8 +1,8 @@
 {
     "Tooltip_HS_WoodenPeg": "Wyrzeźbiony drewniany łącznik. Zastępuje gwoździe w prostych drewnianych konstrukcjach (stolarstwo poziom 1). Gwoździe nadal działają.",
-    "Tooltip_HS_TallowTorch": "Spala łój. Działa tylko zapalona i trzymana w ręce: gaśnie po odłożeniu. Może rozpalić piec. Nie da się jej uzupełnić; zrób nową.",
+    "Tooltip_HS_TallowTorch": "Spala łój. Działa tylko zapalona i trzymana w ręce: gaśnie po odłożeniu. Rozpala ogień jak zapalniczka (ognisko, kuźnia, piece). Nie da się jej uzupełnić; zrób nową.",
     "Tooltip_HS_DoorParts": "Zastępuje metalową część w drewnianych drzwiach poziomu 1 i drewnianej furtce. Drzwi z drewnianym uchwytem nie mają klucza.",
-    "Tooltip_HS_BoneShears": "Tną tkaninę i skórę jak nożyczki, ale szybko się zużywają. Naprawa klejem.",
+    "Tooltip_HS_BoneShears": "Tną tkaninę i skórę jak nożyczki i strzygą owce, ale szybko się zużywają. Naprawa klejem.",
     "Tooltip_HS_Tallow": "Wytopiony tłuszcz zwierzęcy. Do pochodni, świec, uszczelnionych pokrywek, nasączonego sznurka i skórzanych manierek.",
     "Tooltip_HS_AnimalFat": "Surowy tłuszcz z uboju. Wytop z niego łój przy otwartym ogniu. Psuje się jak mięso.",
     "Tooltip_HS_WoodenWedge": "Wbijany młotem, by rozłupać kłodę. Szybko się zużywa.",
@@ -12,5 +12,12 @@
     "Tooltip_HS_HideGlue": "Naprawia narzędzia, które przyjmują klej, ale zużywa go więcej niż kupny klej.",
     "Tooltip_HS_TreatedTwine": "Pleciony sznurek natłuszczony łojem. Zastępuje drut w sieci rybackiej.",
     "Tooltip_HS_TallowCandle": "Świeci słabiej i krócej niż kupna świeca.",
-    "Tooltip_HS_LeatherCanteen": "Mieści 0,4 l wody. Nie można jej podgrzewać."
+    "Tooltip_HS_LeatherCanteen": "Mieści 0,4 l wody. Nie można jej podgrzewać.",
+    "Tooltip_HS_WoodenGambrel": "Wyrzeźbione rozwidlenie z gałęzi. Zastępuje duży hak w haku rzeźniczym.",
+    "Tooltip_HS_BoneBuckle": "Wyrzeźbiona z kości. Służy jako sprzączka w przepisach ze skóry i pasków.",
+    "Tooltip_HS_WoodenJacks": "Szczypce z zielonego drewna do dmuchania szkła. Liczą się jako kombinerki, ale szybko się spalają.",
+    "Tooltip_HS_StoneHoe": "Kopie, orze i usuwa pniaki jak motyka, ale szybko się psuje i słabo uderza.",
+    "Tooltip_HS_WoodenLever": "Zdejmuje deski z barykad. Nie wyważa drzwi i jest słabą bronią.",
+    "Tooltip_HS_ClayBakingTray": "Do pieczenia ciastek. Przed użyciem wypal w piecu.",
+    "Tooltip_HS_ClayFryingPan": "Do smażenia do 3 składników. To nie broń."
 }

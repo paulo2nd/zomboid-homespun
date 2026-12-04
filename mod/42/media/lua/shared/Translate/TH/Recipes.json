@@ -26,5 +26,20 @@
     "HS_MakeTallowCandle": "ทำเทียนไขสัตว์",
     "HS_LightTallowCandle": "จุดเทียนไขสัตว์",
     "HS_ExtinguishTallowCandle": "ดับเทียนไขสัตว์",
-    "HS_MakeLeatherCanteen": "เย็บกระติกน้ำหนัง"
+    "HS_MakeLeatherCanteen": "เย็บกระติกน้ำหนัง",
+    "HS_CarveWoodenGambrel": "แกะไม้ง่ามแขวนซาก",
+    "HS_CarveBoneBuckle": "แกะหัวเข็มขัดกระดูก",
+    "HS_CarveWoodenJacks": "แกะคีมไม้สำหรับแก้ว",
+    "HS_MakeStoneHoe": "ทำจอบหิน",
+    "HS_CarveWoodenLever": "แกะชะแลงไม้",
+    "HS_MakeClayBakingTray": "ปั้นถาดอบดิน",
+    "HS_FireClayBakingTray": "เผาถาดอบดิน",
+    "HS_MakeClayFryingPan": "ปั้นกระทะดิน",
+    "HS_FireClayFryingPan": "เผากระทะดิน",
+    "HS_MakeChocolateCookieDoughClay": "เตรียมคุกกี้ช็อกโกแลต (ดิน)",
+    "HS_MakeChocolateChipCookieDoughClay": "เตรียมคุกกี้ช็อกโกแลตชิพ (ดิน)",
+    "HS_MakeOatmealCookieDoughClay": "เตรียมคุกกี้ข้าวโอ๊ต (ดิน)",
+    "HS_MakeSugarCookieDoughClay": "เตรียมคุกกี้น้ำตาล (ดิน)",
+    "HS_MakeShortbreadCookieDoughClay": "เตรียมคุกกี้ชอร์ตเบรด (ดิน)",
+    "HS_Get6CookiesClay": "แบ่งคุกกี้ 6 ชิ้น (ดิน)"
 }

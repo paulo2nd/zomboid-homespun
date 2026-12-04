@@ -79,3 +79,38 @@ option Homespun.RecipesNeedLearning
     type = boolean, default = true,
     page = Homespun, translation = Homespun_RecipesNeedLearning,
 }
+option Homespun.WoodenLever
+{
+    type = boolean, default = true,
+    page = Homespun, translation = Homespun_WoodenLever,
+}
+
+option Homespun.WoodenLeverCarvingLevel
+{
+    type = integer, min = 5, max = 9, default = 7,
+    page = Homespun, translation = Homespun_WoodenLeverCarvingLevel,
+}
+
+option Homespun.StoneHoeDurability
+{
+    type = integer, min = 2, max = 9, default = 4,
+    page = Homespun, translation = Homespun_StoneHoeDurability,
+}
+
+option Homespun.WoodenJacksDurability
+{
+    type = integer, min = 1, max = 5, default = 3,
+    page = Homespun, translation = Homespun_WoodenJacksDurability,
+}
+
+option Homespun.BoneBuckle
+{
+    type = boolean, default = true,
+    page = Homespun, translation = Homespun_BoneBuckle,
+}
+
+option Homespun.WoodenGambrel
+{
+    type = boolean, default = true,
+    page = Homespun, translation = Homespun_WoodenGambrel,
+}

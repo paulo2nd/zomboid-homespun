@@ -2,24 +2,37 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
-## Unreleased
+## v0.2.0
 
 ### Sandbox options (new "Homespun" page)
 - Pegs: max Carpentry level where pegs replace nails (1-10, default 3), pegs per branch (1-5, default 3), carving time (0.5x-3x).
 - Leather hinge and wooden pull: level 1 door and fence gate (on by default), higher wooden door levels and double door (off by default). Metal doors never.
-- Animal fat multiplier (0.25x-3x), fat per tallow (1-4, default 2), improvised torch duration (0.5x-1.9x), rough planks per log (1-2), Carving level for wedges (2-7, default 5), hide glue per repair (3-5), treated twine and fishing net on/off, jar and net need learning on/off.
+- Animal fat multiplier (0.25x-3x), fat per tallow (1-4, default 2), improvised torch duration (0.5x-1.9x), rough planks per log (1-2), Carving level for wedges (2-7, default 5), hide glue per repair (3-5), treated twine and fishing net on/off, jar and net need learning on/off; wooden lever on/off and its Carving level, stone hoe and glass jacks durability, bone buckle and wooden gambrel on/off.
+
+### New: handmade substitutes for forge items
+- Wooden gambrel: replaces the large hook in the butcher hook.
+- Bone buckle: accepted wherever a buckle is (32 leather and belt recipes).
+- Wooden glass jacks: count as pliers for glassblowing, burn up fast.
+- Bone shears now also shear sheep.
+- Stone hoe: digs, plows and pulls stumps; durability 4 and half the damage of the garden hoe.
+- Clay baking tray (cookies) and clay frying pan (stir-fry, up to 3 ingredients).
+- Wooden lever (Carving 7): only pulls planks off barricades, can't force doors, poor weapon.
 
 ### Balance
 - Animal fat now scales with the fat of each animal's meat: rabbits always give some, cows give the most; chickens now give a little. Raw fat stays fresh twice as long as meat (4/8 days) and cannot be rendered once rotten.
 - Bone shears durability 4 -> 5 (metal: 10).
 - Treated twine now takes 1 twine instead of 3.
 
+### Fixes
+- The lit tallow candle and improvised torch go out when put in a container or dropped, like the vanilla candle (they kept burning in the bag before).
+- The lit tallow candle can light cigarettes, like the vanilla candle. The torch can't.
+
 ## v0.1.0 - Initial release
 
 ### Fire and light
 - Animal fat drops when butchering deer, pigs, cows, sheep, raccoons, rabbits and turkeys.
 - Tallow: render 2 fat in a can or pot next to an open fire.
-- Improvised torch (stick + rag + tallow or lard). Light it with a lighter or matches, at a campfire, or by friction. Burns only while held and goes out when unequipped. Lights pottery kilns. Cannot be refuelled.
+- Improvised torch (stick + rag + tallow or lard). Light it with a lighter or matches, at a campfire, or by friction. Burns only while held and goes out when unequipped. Works as a fire source like a lighter (campfires, fireplaces, forges, furnaces, pottery kilns), but not for smoking. Cannot be refuelled.
 - Tallow candle: dimmer and shorter-lived than a store candle.
 
 ### Wood and building
