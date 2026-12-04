@@ -163,21 +163,28 @@ def jitter(verts, amt, seed, axes=(0, 1, 2)):
             v.co[k] += rnd.uniform(-amt, amt)
 
 
-def tube(bm, lay, pts, rad, n, reg, cap_regs=(None, None)):
-    """Tubo liso de n lados seguindo os pontos; rad = raio unico ou lista; tampas retas opcionais."""
+def tube(bm, lay, pts, rad, n, reg, cap_regs=(None, None), closed=False, up=None):
+    """Tubo liso de n lados seguindo os pontos; rad = raio unico ou lista; tampas retas opcionais.
+    closed: fecha o laco (sem tampas). up: eixo fixo de referencia (evita torcer em lacos planos)."""
     pts = [Vector(p) for p in pts]
+    N = len(pts)
     rings = []
     for i, p in enumerate(pts):
-        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        ref = Vector((0, 1, 0)) if abs(t.y) < 0.9 else Vector((1, 0, 0))
+        if closed:
+            t = (pts[(i + 1) % N] - pts[i - 1]).normalized()
+        else:
+            t = (pts[min(i + 1, N - 1)] - pts[max(i - 1, 0)]).normalized()
+        ref = Vector(up) if up else (Vector((0, 1, 0)) if abs(t.y) < 0.9 else Vector((1, 0, 0)))
         u = t.cross(ref).normalized()
         w = t.cross(u)
         r = rad[i] if isinstance(rad, (list, tuple)) else rad
         rings.append([bm.verts.new(p + (u * math.cos(2 * math.pi * k / n) + w * math.sin(2 * math.pi * k / n)) * r)
                       for k in range(n)])
-    for a, b in zip(rings, rings[1:]):
+    for a, b in zip(rings, rings[1:] + (rings[:1] if closed else [])):
         for f in bridge(bm, lay, a, b, reg):
             f.smooth = True
+    if closed:
+        return rings
     if cap_regs[0] is not None:
         face(bm, lay, list(reversed(rings[0])), cap_regs[0])
     if cap_regs[1] is not None:
@@ -469,6 +476,133 @@ def torch_hand(lit=False):
     return bm
 
 
+def to_hand(bm, grip):
+    """Malha deitada em X (chao) -> malha de mao no padrao das armas vanilla: origem na pegada, ao longo de +Y do jogo."""
+    bmesh.ops.translate(bm, verts=bm.verts[:], vec=(-grip, 0, 0))
+    bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-90), 3, "Y"))
+    return bm
+
+
+# ===== Lote 5 (2026-12-04): substitutos dos metais da rodada 2 de forja (gaps/07-forja-rodada-2.md) =====
+
+# --- forquilha de abate (gambrel): galho em Y descascado, pontas entalhadas, amarracao no garfo ---
+def wooden_gambrel():
+    bm, lay = new_bm()
+    R = 0.022
+    tube(bm, lay, [(0.0, 0, R), (0.16, 0.004, R), (0.3, 0, R)], [0.02, 0.022, 0.024], 8, 0, (2, None))
+    for sy in (-1, 1):
+        rings = tube(bm, lay, [(0.28, 0, R), (0.4, 0.06 * sy, R), (0.52, 0.12 * sy, R), (0.6, 0.15 * sy, R)],
+                     [0.021, 0.018, 0.015, 0.013], 8, 1, (None, 2))
+        for f in {f for v in rings[-1] for f in v.link_faces if len(f.verts) == 4}:
+            f[lay] = 2  # ponta entalhada (madeira clara de corte)
+    tube(bm, lay, [(0.25, 0, R), (0.28, 0, R), (0.31, 0, R)], [0.026, 0.029, 0.026], 8, 3, (3, 3))
+    return finish(bm)
+
+
+# --- fivela de osso: aro arredondado de osso com pino (lingueta) ---
+def bone_buckle():
+    bm, lay = new_bm()
+    W, Hh, c, z = 0.026, 0.019, 0.006, 0.0035
+    loop = []
+    for cx, cy, a0 in ((W, Hh, 0), (-W, Hh, 90), (-W, -Hh, 180), (W, -Hh, 270)):
+        for k in range(3):
+            a = math.radians(a0 + 45 * k)
+            loop.append((cx - math.copysign(c, cx) + c * math.cos(a), cy - math.copysign(c, cy) + c * math.sin(a), z))
+    tube(bm, lay, loop, 0.0035, 6, 1, closed=True, up=(0, 0, 1))
+    tube(bm, lay, [(-W + 0.001, 0, z + 0.001), (0.0, 0, z + 0.003), (W + 0.004, 0, z + 0.002)],
+         [0.0026, 0.0022, 0.0016], 6, 2, (None, 2))
+    return finish(bm)
+
+
+# --- pinca de vidreiro (jacks): duas hastes de madeira verde unidas numa mola, pontas chamuscadas ---
+def wooden_jacks():
+    bm, lay = new_bm()
+    for sy in (-1, 1):
+        rings = tube(bm, lay, [(0.0, 0.012 * sy, 0.008), (0.12, 0.016 * sy, 0.008), (0.26, 0.009 * sy, 0.007),
+                               (0.34, 0.004 * sy, 0.006)], [0.008, 0.0075, 0.006, 0.004], 6, 1, (None, 2))
+        for f in {f for v in rings[-1] for f in v.link_faces if len(f.verts) == 4}:
+            f[lay] = 2  # ponta chamuscada no vidro quente
+    slab(bm, lay, [(-0.02, -0.02), (0.02, -0.02), (0.025, 0.0), (0.02, 0.02), (-0.02, 0.02), (-0.026, 0.0)],
+         0.0, 0.016, 0, 0, smooth=True)  # bloco da mola, com casca
+    tube(bm, lay, [(0.03, 0, 0.008), (0.045, 0, 0.008), (0.06, 0, 0.008)], [0.022, 0.024, 0.022], 8, 3, (3, 3))
+    return finish(bm)
+
+
+# --- enxada de pedra: cabo de galho, lamina de pedra lascada amarrada com couro cru ---
+def stone_hoe():
+    bm, lay = new_bm()
+    R = 0.017
+    tube(bm, lay, [(0.0, 0, R), (0.012, 0, R), (0.5, 0.006, R), (1.0, 0, R)], [0.013, 0.016, 0.017, 0.018], 8, 0,
+         (2, 2))
+    blade = slab(bm, lay, [(0.92, 0.014), (1.01, 0.014), (1.06, -0.19), (1.02, -0.225), (0.9, -0.225),
+                           (0.865, -0.19)], R - 0.01, R + 0.01, 2, 1)
+    for v in blade:  # gume afinado e faces lascadas
+        if v.co.y < -0.2:
+            v.co.z = R + (v.co.z - R) * 0.25
+    jitter(blade, 0.003, 21)
+    tube(bm, lay, [(0.9, 0, R), (0.95, 0, R), (1.0, 0, R)], [0.024, 0.027, 0.024], 8, 3, (3, 3))
+    return finish(bm)
+
+
+def stone_hoe_hand():
+    return to_hand(stone_hoe(), 0.3)
+
+
+# --- assadeira de barro: travessa retangular rasa, cantos arredondados, parede grossa ---
+def rrect(bm, w, h, r, z):
+    pts = []
+    for cx, cy, a0 in ((w, h, 0), (-w, h, 90), (-w, -h, 180), (w, -h, 270)):
+        for k in range(3):
+            a = math.radians(a0 + 45 * k)
+            pts.append(bm.verts.new((cx - math.copysign(r, cx) + r * math.cos(a),
+                                     cy - math.copysign(r, cy) + r * math.sin(a), z)))
+    return pts
+
+
+def clay_baking_tray():
+    bm, lay = new_bm()
+    W, Hh = 0.15, 0.11
+    rings = [rrect(bm, W - 0.008, Hh - 0.008, 0.02, 0.0), rrect(bm, W, Hh, 0.028, 0.035),
+             rrect(bm, W - 0.003, Hh - 0.003, 0.026, 0.042), rrect(bm, W - 0.012, Hh - 0.012, 0.02, 0.04),
+             rrect(bm, W - 0.018, Hh - 0.018, 0.016, 0.01)]
+    jitter([v for r in rings[1:4] for v in r], 0.0012, 31, axes=(2,))
+    for a_, b_, reg in zip(rings, rings[1:], (1, 1, 2, 2)):
+        for f in bridge(bm, lay, a_, b_, reg):
+            f.smooth = True
+    face(bm, lay, list(reversed(rings[0])), 3)
+    face(bm, lay, rings[-1], 2)
+    return finish(bm)
+
+
+# --- frigideira de barro: prato fundo de borda baixa com cabo macico de barro ---
+def clay_frying_pan():
+    bm, lay = new_bm()
+    lathe(bm, lay, [(0, 0), (0.075, 0), (0.1, 0.022), (0.108, 0.036), (0.1, 0.039), (0.092, 0.014), (0, 0.011)],
+          [3, 1, 1, 2, 2, 2], n=12)
+    tube(bm, lay, [(0.095, 0, 0.026), (0.15, 0, 0.034), (0.21, 0, 0.04)], [0.013, 0.012, 0.011], 8, 1, (None, 1))
+    return finish(bm)
+
+
+# --- alavanca de madeira dura: barra octogonal levemente curva, ponta achatada em cunha ---
+def wooden_lever():
+    bm, lay = new_bm()
+    pts = [(0.0, 0, 0.02), (0.012, 0, 0.02), (0.3, 0.007, 0.02), (0.56, 0, 0.02), (0.64, 0, 0.019),
+           (0.7, 0, 0.016)]
+    rings = tube(bm, lay, pts, [0.015, 0.019, 0.02, 0.019, 0.016, 0.012], 8, 1, (0, 2))
+    for k, (sz, sy) in ((4, (0.7, 1.1)), (5, (0.22, 1.35))):  # achata a ponta em cunha
+        c = Vector(pts[k])
+        for v in rings[k]:
+            v.co.z = c.z + (v.co.z - c.z) * sz
+            v.co.y = c.y + (v.co.y - c.y) * sy
+    for f in {f for v in rings[4] + rings[5] for f in v.link_faces if len(f.verts) == 4}:
+        f[lay] = 2
+    return finish(bm)
+
+
+def wooden_lever_hand():
+    return to_hand(wooden_lever(), 0.12)
+
+
 # (mesh, funcao) e (item, mesh, paleta). Variantes do mesmo mesh so trocam textura.
 MESHES = {
     "HS_WoodenWedge": wedge, "HS_RoughPlank": rough_plank, "HS_TallowTorch": torch,
@@ -480,20 +614,29 @@ MESHES = {
     "HS_TallowTorchLit_Hand": lambda: torch_hand(True),
     "HS_TallowCandle": tallow_candle, "HS_TallowCandleLit": tallow_candle_lit,
     "HS_LeatherCanteen": leather_canteen,
+    "HS_WoodenGambrel": wooden_gambrel, "HS_BoneBuckle": bone_buckle, "HS_WoodenJacks": wooden_jacks,
+    "HS_StoneHoe": stone_hoe, "HS_StoneHoe_Hand": stone_hoe_hand,
+    "HS_ClayBakingTray": clay_baking_tray, "HS_ClayFryingPan": clay_frying_pan,
+    "HS_WoodenLever": wooden_lever, "HS_WoodenLever_Hand": wooden_lever_hand,
 }
-# Modelos de mao: (model, mesh, textura). Sem Prop1 (a malha ja esta no espaco do osso, como as armas);
+# Modelos de mao: (model, mesh, textura, scale). Sem Prop1 (a malha ja esta no espaco do osso, como as armas);
 # Prop2 copiado do model Plank em vanilla-ref/scripts/generated/models_weapons.txt.
 HAND_MODELS = [
-    ("HS_TallowTorch_Hand", "HS_TallowTorch_Hand", "HS_TallowTorch"),
-    ("HS_TallowTorchLit_Hand", "HS_TallowTorchLit_Hand", "HS_TallowTorchLit"),
+    ("HS_TallowTorch_Hand", "HS_TallowTorch_Hand", "HS_TallowTorch", 0.7),  # Paulo: tocha 30% menor
+    ("HS_TallowTorchLit_Hand", "HS_TallowTorchLit_Hand", "HS_TallowTorchLit", 0.7),
+    ("HS_StoneHoe_Hand", "HS_StoneHoe_Hand", "HS_StoneHoe", 0.6),  # 0,64 m na mao, como a Plank vanilla (0,56 m)
+    ("HS_WoodenLever_Hand", "HS_WoodenLever_Hand", "HS_WoodenLever", 0.7),
 ]
 # Export FBX_SCALE_ALL + bake_space_transform: no identidade, vertices em metros, Y para cima.
 # Testes de 2026-12-02 foram inconsistentes (provavel cache de malha sem reiniciar o jogo). Mao em metros, como as armas.
-HAND_SCALE = 0.7  # Paulo pediu a tocha 30% menor (2026-12-02)
 # Vanilla (vanilla-ref/models/*.x): frame identidade, metros, Y para cima, como o nosso export.
 # Mas o vanilla encolhe itens compridos: Plank.x tem 0,56 m (tabua real ~2,4 m), Candle.x 0,12 m.
 # Itens pequenos ficam em tamanho real; a prancha rachada (1,2 m) vai para a escala da Plank.
-SCALES = {"HS_RoughPlank": 0.5, "HS_TallowTorch": 0.7, "HS_TallowTorchLit": 0.7}
+SCALES = {"HS_RoughPlank": 0.5, "HS_TallowTorch": 0.7, "HS_TallowTorchLit": 0.7,
+          # lote 5 calibrado pelo vanilla (Plank.x 0,56 m, Log.x 0,31 m) e pela tocha (0,42 m efetivos)
+          "HS_WoodenGambrel": 0.6, "HS_StoneHoe": 0.5, "HS_WoodenLever": 0.7, "HS_WoodenJacks": 0.8,
+          "HS_ClayBakingTray": 0.85, "HS_ClayBakingTrayUnfired": 0.85,
+          "HS_ClayFryingPan": 0.85, "HS_ClayFryingPanUnfired": 0.85}
 HAND_PROP2 = ("-0.0131 -0.0221 0.0007", "0.0 -86.9102 0.0")
 GRASS = ("noise", (0.3, 0.4, 0.2))
 ITEMS = [
@@ -532,6 +675,24 @@ ITEMS = [
                                                   2: ("noise", (0.97, 0.9, 0.72)), 3: ("noise", (0.08, 0.06, 0.05))}),
     ("HS_LeatherCanteen", "HS_LeatherCanteen", {0: END, 1: ("lumps", (0.44, 0.27, 0.15)), 2: WOOD,
                                                 3: ("wrap", (0.7, 0.58, 0.36))}),
+    ("HS_WoodenGambrel", "HS_WoodenGambrel", {0: BARK, 1: ("grain", (0.72, 0.57, 0.38)),
+                                              2: ("rings", (0.8, 0.66, 0.46)), 3: ("wrap", (0.6, 0.48, 0.3))}),
+    ("HS_BoneBuckle", "HS_BoneBuckle", {0: TALLOW, 1: ("lumps", (0.9, 0.86, 0.74)), 2: ("noise", (0.78, 0.72, 0.6)),
+                                        3: TALLOW}),
+    ("HS_WoodenJacks", "HS_WoodenJacks", {0: ("bark", (0.3, 0.34, 0.2)), 1: ("grain", (0.8, 0.76, 0.56)),
+                                          2: ("noise", (0.13, 0.1, 0.08)), 3: ("wrap", (0.38, 0.24, 0.13))}),
+    ("HS_StoneHoe", "HS_StoneHoe", {0: BARK, 1: ("lumps", (0.5, 0.46, 0.4)), 2: ("noise", (0.62, 0.58, 0.5)),
+                                    3: ("wrap", (0.5, 0.36, 0.22))}),
+    ("HS_ClayBakingTrayUnfired", "HS_ClayBakingTray", {0: CLAY_RAW, 1: CLAY_RAW, 2: ("noise", (0.6, 0.53, 0.44)),
+                                                       3: ("noise", (0.6, 0.53, 0.44))}),
+    ("HS_ClayBakingTray", "HS_ClayBakingTray", {0: CLAY_FIRED, 1: CLAY_FIRED, 2: ("noise", (0.45, 0.24, 0.15)),
+                                                3: ("lumps", (0.3, 0.17, 0.11))}),
+    ("HS_ClayFryingPanUnfired", "HS_ClayFryingPan", {0: CLAY_RAW, 1: CLAY_RAW, 2: ("noise", (0.6, 0.53, 0.44)),
+                                                     3: ("noise", (0.6, 0.53, 0.44))}),
+    ("HS_ClayFryingPan", "HS_ClayFryingPan", {0: CLAY_FIRED, 1: CLAY_FIRED, 2: ("noise", (0.4, 0.21, 0.13)),
+                                              3: ("lumps", (0.3, 0.17, 0.11))}),
+    ("HS_WoodenLever", "HS_WoodenLever", {0: ("rings", (0.5, 0.36, 0.22)), 1: ("grain", (0.5, 0.35, 0.21)),
+                                          2: ("grain", (0.62, 0.47, 0.3)), 3: WOOD}),
     ("HS_HideGlue", "HS_HideGlue", {0: BARK, 1: WOOD, 2: END, 3: ("noise", (0.6, 0.38, 0.12))}),
 ]
 
@@ -652,7 +813,7 @@ if __name__ == "__main__":
         print(f"[HS] {name}: {t} triangulos, dim {tuple(round(d, 3) for d in ob.dimensions)}")
         assert t <= MAX_TRIS, f"{name} passou de {MAX_TRIS} triangulos"
         set_tex(ob, texs[name if name in texs else next((i for i, m, _ in ITEMS if m == name), None)
-                        or next(t for _, m, t in HAND_MODELS if m == name)])
+                        or next(t for _, m, t, _ in HAND_MODELS if m == name)])
         for o in bpy.context.scene.objects:
             o.select_set(o is ob)
         # Exporta numa pasta temporaria e depois move: mesmo com path_mode="STRIP", o exportador grava o campo
@@ -694,9 +855,9 @@ module Homespun
         for item, (mesh, _, _, scale, _) in VANILLA.items():
             fh.write(f"    model {item}\n    {{\n        mesh = WorldItems/{mesh},\n"
                      f"        texture = WorldItems/{item},\n        scale = {scale},\n    }}\n\n")
-        for model, mesh, tex in HAND_MODELS:
+        for model, mesh, tex, hscale in HAND_MODELS:
             fh.write(f"    model {model}\n    {{\n        mesh = WorldItems/{mesh},\n"
-                     f"        texture = WorldItems/{tex},\n        scale = {HAND_SCALE},\n"
+                     f"        texture = WorldItems/{tex},\n        scale = {hscale},\n"
                      f"        attachment Bip01_Prop2\n        {{\n            offset = {HAND_PROP2[0]},\n"
                      f"            rotate = {HAND_PROP2[1]},\n        }}\n    }}\n\n")
         fh.write("}\n")
