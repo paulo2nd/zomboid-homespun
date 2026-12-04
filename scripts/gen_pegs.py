@@ -8,7 +8,7 @@ Saida (nao editar a mao):
 Por que tudo em Lua: redeclarar craftRecipe em script SOMA os inputs e quebra o load; redeclarar entity
 da "Tile duplicate" para cada sprite, que o modo debug tolera mas o jogo normal recusa (teste de 2026-12-02).
 
-So mexe em linhas cujo UNICO item e Base.Nails (caixas, anzol, reciclagem ficam de fora).
+So mexe em linhas cujo UNICO item e Base.Nails, Base.Hinge ou Base.Doorknob (caixas, anzol, reciclagem ficam de fora).
 Resultado do teste que justifica a divisao: docs/teste-fase1-prego.md.
 """
 import os
@@ -19,46 +19,48 @@ SRC = os.path.join(ROOT, 'vanilla-ref', 'scripts', 'generated')
 OUT_LUA = os.path.join(ROOT, 'Homespun', '42', 'media', 'lua', 'shared', 'HS_NailRecipes.lua')
 
 LINE = re.compile(r'^(\s*item (\d+) )\[(Base\.\w+)\](.*)$')
-# item vanilla -> item Homespun, e em quais receitas/construcoes vale (None = todas).
-# O nosso vem primeiro na lista (o jogo consome na ordem: ISBuildIsoEntity parseObjectInfo), exceto a macaneta:
-# a de metal fica primeiro para a porta ainda ganhar chave quando o jogador tiver uma.
-# so o nivel 1 (Paulo, 2026-12-02): porta Lvl1 e portao de cerca pedem Woodwork 3; a porta dupla pede 4 e ficou de fora
-WOODEN_DOORS = {'WoodenDoorLvl1', 'WoodFenceGate'}
+# item vanilla -> (lista nova, item Homespun). O nosso vem primeiro (o jogo consome na ordem: ISBuildIsoEntity
+# parseObjectInfo), exceto a macaneta: a de metal fica primeiro para a porta ainda ganhar chave.
 SUBS = {
-    'Base.Nails': ('[Homespun.HS_WoodenPeg;Base.Nails]', 'Homespun.HS_WoodenPeg', None),
-    'Base.Hinge': ('[Homespun.HS_LeatherHinge;Base.Hinge]', 'Homespun.HS_LeatherHinge', WOODEN_DOORS),
-    'Base.Doorknob': ('[Base.Doorknob;Homespun.HS_WoodenHandle]', 'Homespun.HS_WoodenHandle', WOODEN_DOORS),
+    'Base.Nails': ('[Homespun.HS_WoodenPeg;Base.Nails]', 'Homespun.HS_WoodenPeg'),
+    'Base.Hinge': ('[Homespun.HS_LeatherHinge;Base.Hinge]', 'Homespun.HS_LeatherHinge'),
+    'Base.Doorknob': ('[Base.Doorknob;Homespun.HS_WoodenHandle]', 'Homespun.HS_WoodenHandle'),
 }
+# Dobradica/puxador so em portas e portoes de MADEIRA (nunca metal). door1 = nivel 1 (padrao ligado),
+# doorX = niveis 2, 3 e porta dupla (sandbox, padrao desligado).
+DOORS = {'WoodenDoorLvl1': 'door1', 'WoodFenceGate': 'door1',
+         'WoodenDoorLvl2': 'doorX', 'WoodenDoorLvl3': 'doorX', 'DoubleDoor': 'doorX'}
 
-
-# Cavilha so nas coisas simples (Paulo, 2026-12-02): Woodwork ate 3 e nenhum nivel 2/3 no nome.
-MAX_WOODWORK = 3
+# Cavilha: o filtro por nivel e feito em tempo de jogo pela opcao de sandbox PegMaxWoodwork (padrao 3).
+# Aqui so sai o que nunca leva cavilha (Paulo, 2026-12-02): prego como ponta de arma/armadura e o piano.
+NO_PEG = {'NailSpikeWeapon', 'NailSpikeSmallWeapon', 'SpikeArmorWelding', 'SpikePadding', 'SpikePaddingLarge', 'Piano'}
 LEVEL = re.compile(r'lvl\s*_?([23])', re.I)
 SKILL = re.compile(r'SkillRequired\s*=\s*([^,\n]+)')
 
 
-# Excecoes que passam no criterio de Woodwork mas nao fazem sentido com cavilha (Paulo, 2026-12-02):
-# prego como ponta de arma/armadura e o piano.
-NO_PEG = {'NailSpikeWeapon', 'NailSpikeSmallWeapon', 'SpikeArmorWelding', 'SpikePadding', 'SpikePaddingLarge', 'Piano'}
-
-
-def simple(name, block):
-    if LEVEL.search(name) or name in NO_PEG:
-        return False
+def woodwork(name, block):
+    """Nivel de Woodwork da receita. Nivel 2/3 no nome conta pelo menos 4, para o padrao 3 seguir deixando de fora."""
     m = SKILL.search('\n'.join(block))
     ww = re.search(r'Woodwork:(\d+)', m.group(1)) if m else None
-    return not ww or int(ww.group(1)) <= MAX_WOODWORK
+    ww = int(ww.group(1)) if ww else 0
+    return max(ww, 4) if LEVEL.search(name) else ww
 
 
 def sub(name, line):
-    """(linha nova, (item vanilla, item nosso)) se a linha pede so um item que trocamos nesta receita, senao None."""
+    """(linha nova, item vanilla, item nosso, tipo) se a linha pede so um item que trocamos nesta receita."""
     m = LINE.match(line)
     if not m or m.group(3) not in SUBS:
         return None
-    new, ours, only = SUBS[m.group(3)]
-    if only is not None and name not in only:
-        return None
-    return m.group(1) + new + m.group(4), (m.group(3), ours)
+    new, ours = SUBS[m.group(3)]
+    if m.group(3) == 'Base.Nails':
+        if name in NO_PEG:
+            return None
+        kind = 'peg'
+    else:
+        kind = DOORS.get(name)
+        if not kind:
+            return None
+    return m.group(1) + new + m.group(4), m.group(3), ours, kind
 
 
 HEAD = re.compile(r'^\s*(entity|craftRecipe)\s+(\w+)\s*$')
@@ -95,7 +97,7 @@ def lua_str(s):
 
 
 def main():
-    entities, recipes, seen, skipped = [], [], set(), []
+    entities, recipes, seen = [], [], set()
     for dp, _, fns in sorted(os.walk(SRC)):
         for fn in sorted(fns):
             if not fn.endswith('.txt'):
@@ -104,35 +106,32 @@ def main():
             for kind, name, block in blocks(lines):
                 if not any(sub(name, l) for l in block):
                     continue
-                if not simple(name, block):
-                    skipped.append(name)
-                    continue
                 assert (kind, name) not in seen, f'duplicado: {kind} {name}'
                 seen.add((kind, name))
                 ins = input_lines(block)
                 subs = [(k, int(LINE.match(l).group(2)), sub(name, l)) for k, l in enumerate(ins) if sub(name, l)]
-                changed = [(k, n, s[1][0], s[1][1]) for k, n, s in subs]
-                new = [(sub(name, l) or (l,))[0] for l in ins]
-                (entities if kind == 'entity' else recipes).append((name, len(ins), changed, new))
+                (entities if kind == 'entity' else recipes).append((name, woodwork(name, block), ins, subs))
 
     with open(OUT_LUA, 'w', encoding='utf-8') as f:
         f.write('-- GERADO por scripts/gen_pegs.py a partir de vanilla-ref. Nao editar a mao.\n'
-                f'-- {len(recipes)} craftRecipes e {len(entities)} construcoes vanilla: a linha de prego passa a aceitar cavilha.\n'
+                f'-- {len(recipes)} craftRecipes e {len(entities)} construcoes vanilla com prego, dobradica ou macaneta trocaveis.\n'
+                '-- O que vale de fato e decidido em tempo de jogo pelas opcoes de sandbox (ver o fim do arquivo).\n'
                 '-- Por que Lua: redeclarar em script soma os inputs (craftRecipe) ou da "Tile duplicate" (entity).\n'
                 '-- Fica em shared/ porque no B42 o craft e validado no servidor.\n\n'
-                '-- id = { linhas de input esperadas, { {indice0, qtd, item vanilla, item Homespun}, ... }, novo bloco inputs }\n'
-                )
+                '-- id = { woodwork, { linhas de input vanilla }, { {indice0, qtd, item vanilla, item Homespun, tipo, linha nova}, ... } }\n')
         for var, items in (('RECIPES', recipes), ('ENTITIES', entities)):
             f.write(f'local {var} = {{\n')
-            for name, n, nails, new in items:
-                idx = ', '.join('{%d, %d, "%s", "%s"}' % x for x in nails)
-                f.write(f'    {name} = {{ {n}, {{ {idx} }}, {lua_str(chr(10).join(new))} }},\n')
+            for name, ww, ins, subs in items:
+                vl = ', '.join(lua_str(l) for l in ins)
+                sl = ', '.join('{%d, %d, "%s", "%s", "%s", %s}' % (k, n, v, o, kd, lua_str(nl)) for k, n, (nl, v, o, kd) in subs)
+                f.write(f'    {name} = {{ {ww}, {{ {vl} }}, {{ {sl} }} }},\n')
             f.write('}\n\n')
         f.write(open(os.path.join(os.path.dirname(__file__), 'gen_pegs_runtime.lua'), encoding='utf-8').read())
 
-    print(f'{len(entities)} entities, {len(recipes)} craftRecipes; fora (Woodwork > {MAX_WOODWORK} ou nivel 2/3): {len(skipped)}')
-    print('DENTRO:', ' '.join(sorted(n for n, *_ in entities + recipes)))
-    print('FORA:', ' '.join(sorted(skipped)))
+    allr = entities + recipes
+    print(f'{len(entities)} entities, {len(recipes)} craftRecipes')
+    for lim in (1, 3, 10):
+        print(f'cavilha com PegMaxWoodwork={lim}:', sum(1 for _, ww, _, subs in allr if ww <= lim and any(s[2][3] == 'peg' for s in subs)))
 
 
 if __name__ == '__main__':

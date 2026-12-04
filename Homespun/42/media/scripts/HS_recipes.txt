@@ -455,12 +455,13 @@ module Homespun
         OnTest = RecipeCodeOnTest.openFire,
         Tooltip = Tooltip_Recipe_OpenFire,
         SkillRequired = Tailoring:2,
+        OnAddToMenu = HS_TreatedTwineEnabled,
         Tags = AnySurfaceCraft,
         category = Tailoring,
         xpAward = Tailoring:5,
         inputs
         {
-            item 3 [Base.Twine],
+            item 1 [Base.Twine],
             item 1 [Homespun.HS_Tallow;Base.Lard] flags[ItemCount],
         }
         outputs
@@ -476,6 +477,7 @@ module Homespun
         time = 200,
         NeedToBeLearn = true,
         AutoLearnAny = Fishing:6,
+        OnAddToMenu = HS_TreatedTwineEnabled,
         Tags = InHandCraft;Fishing,
         category = Fishing,
         inputs

@@ -15,7 +15,7 @@ module Homespun
 
     /* ---- Lote 1: fogo (ficha 06) ---- */
 
-    /* Gordura crua do abate. Perece como carne. Sai do esquartejamento (lua/shared/HS_AnimalFat.lua). */
+    /* Gordura crua do abate. Dura o dobro da carne fresca (Paulo, 2026-12-04), mas estraga. Sai do esquartejamento (lua/shared/HS_AnimalFat.lua). */
     item HS_AnimalFat
     {
         DisplayCategory = Food,
@@ -24,8 +24,8 @@ module Homespun
         Icon = HS_AnimalFat,
         Tooltip = Tooltip_HS_AnimalFat,
         FoodType = NoExplicit,
-        DaysFresh = 2,
-        DaysTotallyRotten = 4,
+        DaysFresh = 4,
+        DaysTotallyRotten = 8,
         HungerChange = -10.0,
         UnhappyChange = 20,
         Calories = 900.0,
@@ -154,7 +154,7 @@ module Homespun
     /* ---- Lote 3: ferramentas e cozinha (fichas 01-05) ---- */
 
     /* Tesoura de osso: na tag base:scissors, vale nos 44 slots so-tesoura sem editar receita.
-       Mais fraca: 4 de condicao contra 10 da tesoura de metal; reparo so com cola. */
+       Mais fraca: 5 de condicao contra 10 da tesoura de metal; reparo so com cola. */
     item HS_BoneShears
     {
         DisplayCategory = Tool,
@@ -162,7 +162,7 @@ module Homespun
         Weight = 0.3,
         Icon = HS_BoneShears,
         Tooltip = Tooltip_HS_BoneShears,
-        ConditionMax = 4,
+        ConditionMax = 5,
         ConditionLowerChanceOneIn = 1,
         StaticModel = Homespun.HS_BoneShears,
         WorldStaticModel = Homespun.HS_BoneShears,

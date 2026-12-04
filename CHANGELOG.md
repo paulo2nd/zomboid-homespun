@@ -2,6 +2,18 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## Unreleased
+
+### Sandbox options (new "Homespun" page)
+- Pegs: max Carpentry level where pegs replace nails (1-10, default 3), pegs per branch (1-5, default 3), carving time (0.5x-3x).
+- Leather hinge and wooden pull: level 1 door and fence gate (on by default), higher wooden door levels and double door (off by default). Metal doors never.
+- Animal fat multiplier (0.25x-3x), fat per tallow (1-4, default 2), improvised torch duration (0.5x-1.9x), rough planks per log (1-2), Carving level for wedges (2-7, default 5), hide glue per repair (3-5), treated twine and fishing net on/off, jar and net need learning on/off.
+
+### Balance
+- Animal fat now scales with the fat of each animal's meat: rabbits always give some, cows give the most; chickens now give a little. Raw fat stays fresh twice as long as meat (4/8 days) and cannot be rendered once rotten.
+- Bone shears durability 4 -> 5 (metal: 10).
+- Treated twine now takes 1 twine instead of 3.
+
 ## v0.1.0 - Initial release
 
 ### Fire and light

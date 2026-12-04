@@ -1,0 +1,81 @@
+/* Opcoes de sandbox do Homespun (docs/sandbox-opcoes.md). Comentario so com barra-asterisco; id com exatamente um ponto. */
+
+VERSION = 1,
+
+option Homespun.PegMaxWoodwork
+{
+    type = integer, min = 1, max = 10, default = 3,
+    page = Homespun, translation = Homespun_PegMaxWoodwork,
+}
+
+option Homespun.PegsPerBranch
+{
+    type = integer, min = 1, max = 5, default = 3,
+    page = Homespun, translation = Homespun_PegsPerBranch,
+}
+
+option Homespun.PegCarveTime
+{
+    type = double, min = 0.5, max = 3, default = 1.0,
+    page = Homespun, translation = Homespun_PegCarveTime,
+}
+
+option Homespun.DoorPartsLvl1
+{
+    type = boolean, default = true,
+    page = Homespun, translation = Homespun_DoorPartsLvl1,
+}
+
+option Homespun.DoorPartsAllLevels
+{
+    type = boolean, default = false,
+    page = Homespun, translation = Homespun_DoorPartsAllLevels,
+}
+
+option Homespun.FatMultiplier
+{
+    type = double, min = 0.25, max = 3, default = 1.0,
+    page = Homespun, translation = Homespun_FatMultiplier,
+}
+
+option Homespun.FatPerTallow
+{
+    type = integer, min = 1, max = 4, default = 2,
+    page = Homespun, translation = Homespun_FatPerTallow,
+}
+
+option Homespun.TorchDuration
+{
+    type = double, min = 0.5, max = 1.9, default = 1.0,
+    page = Homespun, translation = Homespun_TorchDuration,
+}
+
+option Homespun.PlanksPerLog
+{
+    type = integer, min = 1, max = 2, default = 2,
+    page = Homespun, translation = Homespun_PlanksPerLog,
+}
+
+option Homespun.WedgeCarvingLevel
+{
+    type = integer, min = 2, max = 7, default = 5,
+    page = Homespun, translation = Homespun_WedgeCarvingLevel,
+}
+
+option Homespun.GluePerRepair
+{
+    type = integer, min = 3, max = 5, default = 3,
+    page = Homespun, translation = Homespun_GluePerRepair,
+}
+
+option Homespun.TreatedTwine
+{
+    type = boolean, default = true,
+    page = Homespun, translation = Homespun_TreatedTwine,
+}
+
+option Homespun.RecipesNeedLearning
+{
+    type = boolean, default = true,
+    page = Homespun, translation = Homespun_RecipesNeedLearning,
+}

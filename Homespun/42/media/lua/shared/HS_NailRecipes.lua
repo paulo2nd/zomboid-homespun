@@ -1,246 +1,138 @@
 -- GERADO por scripts/gen_pegs.py a partir de vanilla-ref. Nao editar a mao.
--- 15 craftRecipes e 46 construcoes vanilla: a linha de prego passa a aceitar cavilha.
+-- 20 craftRecipes e 84 construcoes vanilla com prego, dobradica ou macaneta trocaveis.
+-- O que vale de fato e decidido em tempo de jogo pelas opcoes de sandbox (ver o fim do arquivo).
 -- Por que Lua: redeclarar em script soma os inputs (craftRecipe) ou da "Tile duplicate" (entity).
 -- Fica em shared/ porque no B42 o craft e validado no servidor.
 
--- id = { linhas de input esperadas, { {indice0, qtd, item vanilla, item Homespun}, ... }, novo bloco inputs }
+-- id = { woodwork, { linhas de input vanilla }, { {indice0, qtd, item vanilla, item Homespun, tipo, linha nova}, ... } }
 local RECIPES = {
-    MakeOilPress = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenToolbox = { 6, { {5, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 tags[base:drillwood;base:drillmetal;base:drillwoodpoor] mode:keep flags[MayDegradeLight],
-            item 2 [Base.Plank] flags[Prop2],
-            item 1 [Base.WoodenStick2;Base.Handle],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenBlacksmithAnvilMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 4 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenIngotCastMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenBarCastMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenCrudeBenchVisePartsMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 2 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenShingleMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenTileMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenBucket = { 7, { {3, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 4 [Base.Plank] flags[Prop2],
-            item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-            item 1 [Base.Wire],
-            item 1 [Base.SmallHandle],
-            item 2 [Base.IronBandSmall],]==] },
-    MakeLargeBellows = { 6, { {3, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 2 [Base.Plank] flags[Prop2],
-            item 2 [Homespun.HS_WoodenPeg;Base.Nails],
-            item 2 [Base.Handle],
-            item 1 tags[base:leathercrudetannedmedium],]==] },
-    MakeBrickMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeShingleMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeTileMold = { 4, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 1 [Base.Plank] flags[Prop2],
-            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeWoodenBoxTrap = { 4, { {3, 5, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 3 [Base.Plank] flags[Prop2],
-            item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    MakeTrapBox = { 4, { {3, 7, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],
-            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-            item 4 [Base.Plank] flags[Prop2],
-            item 7 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
+    MakeOilPress = { 2, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenToolbox = { 1, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 tags[base:drillwood;base:drillmetal;base:drillwoodpoor] mode:keep flags[MayDegradeLight],]==], [==[            item 2 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.WoodenStick2;Base.Handle],]==], [==[            item 1 [Base.Nails],]==] }, { {5, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenBlacksmithAnvilMold = { 2, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 4 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenIngotCastMold = { 2, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenBarCastMold = { 2, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenCrudeBenchVisePartsMold = { 2, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 2 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenShingleMold = { 1, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenTileMold = { 1, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenBucket = { 2, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 4 [Base.Plank] flags[Prop2],]==], [==[            item 4 [Base.Nails],]==], [==[            item 1 [Base.Wire],]==], [==[            item 1 [Base.SmallHandle],]==], [==[            item 2 [Base.IronBandSmall],]==] }, { {3, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeLargeBellows = { 1, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 2 [Base.Plank] flags[Prop2],]==], [==[            item 2 [Base.Nails],]==], [==[            item 2 [Base.Handle],]==], [==[            item 1 tags[base:leathercrudetannedmedium],]==] }, { {3, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeStagHeadTrophy = { 4, { [==[            item 1 [Base.Deer_Buck_Head] flags[ItemCount] mode:destroy,]==], [==[            item 1 tags[base:sharpknife;base:scissors] mode:keep flags[IsNotDull;MayDegradeLight],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw;base:smallsaw] mode:keep flags[MayDegradeLight],]==], [==[            item 2 [Base.Plank],]==], [==[            item 2 [Base.Nails],]==], [==[            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],]==], [==[            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],]==], [==[            item 2 tags[base:heavythread],]==], [==[            item 10 [Base.RippedSheets;Base.CottonBalls],]==] }, { {5, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeAdvancedFramepackFrame = { 4, { [==[            item 1 [Base.Plank],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 2 [Base.Nails],]==], [==[            item 1 tags[base:saw;base:smallsaw] mode:keep flags[MayDegradeLight],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeAdvancedLargeFramepackFrame = { 6, { [==[            item 2 [Base.Plank],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 4 [Base.Nails],]==], [==[            item 1 tags[base:saw;base:smallsaw] mode:keep flags[MayDegradeLight],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeSawbladeCudgel = { 6, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw] mode:keep flags[MayDegradeLight],]==], [==[            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],]==], [==[            item 1 tags[base:drillmetal] mode:keep flags[MayDegrade],]==], [==[            item 5 [Base.Nails],]==], [==[            item 1 [Base.CircularSawblade] flags[IsHeadPart],]==], [==[            item 1 [Base.LeatherStrips] mode:destroy,]==], [==[            item 1 [Base.NutsBolts],]==], [==[            item 1 [Base.LargeBranch] flags[Prop2;InheritCondition],]==] }, { {4, 5, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeSawbladeTableLeg = { 5, { [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 tags[base:saw] mode:keep flags[MayDegradeLight],]==], [==[            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],]==], [==[            item 1 tags[base:drillmetal] mode:keep flags[MayDegrade],]==], [==[            item 5 [Base.Nails],]==], [==[            item 1 [Base.CircularSawblade] flags[IsHeadPart],]==], [==[            item 1 [Base.BarbedWire],]==], [==[            item 1 [Base.NutsBolts],]==], [==[            item 1 [Base.TableLeg] flags[Prop2;InheritCondition],]==] }, { {4, 5, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeBrickMold = { 0, { [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeShingleMold = { 0, { [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeTileMold = { 0, { [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 1 [Base.Plank] flags[Prop2],]==], [==[            item 1 [Base.Nails],]==] }, { {3, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeWoodenBoxTrap = { 0, { [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 3 [Base.Plank] flags[Prop2],]==], [==[            item 5 [Base.Nails],]==] }, { {3, 5, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    MakeTrapBox = { 1, { [==[            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight;Prop1],]==], [==[            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[            item 4 [Base.Plank] flags[Prop2],]==], [==[            item 7 [Base.Nails],]==] }, { {3, 7, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[            item 7 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
 }
 
 local ENTITIES = {
-    Drying_Rack = { 5, { {4, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 6 [Base.LongStick],
-                item 8 [Base.Twine],
-                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-                item 1 tags[base:crudesaw;base:saw] mode:keep flags[MayDegradeLight],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Herb_Drying_Rack = { 6, { {5, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 4 [Base.LongStick],
-                item 4 [Base.Twine],
-                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-                item 1 tags[base:crudesaw;base:saw] mode:keep flags[MayDegradeLight],
-                item 1 tags[base:drillwood;base:drillmetal;base:drillwoodpoor] mode:keep flags[MayDegradeLight],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    HeckleComb = { 4, { {3, 8, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 1 tags[base:saw;base:crudesaw] mode:keep flags[MayDegradeLight],
-                item 4 [Base.Plank],
-                item 8 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    RippleComb = { 4, { {3, 8, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 1 tags[base:saw;base:crudesaw] mode:keep flags[MayDegradeLight],
-                item 4 [Base.Plank],
-                item 8 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    ScutchingBoard = { 4, { {3, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 1 tags[base:saw;base:crudesaw] mode:keep flags[MayDegradeLight],
-                item 2 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    ButcherHook = { 4, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 1 [Base.LargeHook],]==] },
-    ChurnBucket = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    ChickenHutch = { 3, { {2, 5, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 5 [Base.Plank],
-                item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    ChickenHutch2 = { 3, { {2, 5, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 5 [Base.Plank],
-                item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    FeedingTroughDouble = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    FeedingTroughSimple = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    SofteningBeam = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    TanninBarrel = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    DryingRackLarge = { 5, { {4, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 6 [Base.LongStick],
-                item 8 [Base.Twine],
-                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-                item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    DryingRackMedium = { 5, { {4, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 6 [Base.LongStick],
-                item 8 [Base.Twine],
-                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-                item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    DryingRackSmall = { 5, { {4, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 4 [Base.LongStick],
-                item 4 [Base.Twine],
-                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
-                item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
-                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    BarricadePlanks = { 3, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight;DontRecordInput],
-                item 1 [Base.Plank],
-                item 1 [Homespun.HS_WoodenPeg;Base.Nails] flags[DontRecordInput],]==] },
-    Grindstone = { 4, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 1 [Base.StoneWheel],]==] },
-    Wood_BarElement_Lvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_BarElementCorner_Lvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_Bookcase_Lvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_BookcaseSmall_Lvl1 = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_Chair_Lvl1 = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_Crate_Lvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_Shelves_Lvl1 = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 1 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_ShelvesDouble_Lvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_TableLvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_TableDrawerLvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Wood_TableSmall_Lvl1 = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    ComposterShoddy = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    RainCollector = { 4, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 4 tags[base:garbagebag],]==] },
-    RainCollector_Tarp = { 4, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 1 [Base.Tarp],]==] },
-    WoodCross = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    WoodLampPillar = { 5, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 1 [Base.Log],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 1 [Base.Rope],
-                item 1 tags[base:flashlightpillar] mode:destroy,]==] },
-    WoodSign = { 3, { {2, 3, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 3 [Base.Plank],
-                item 3 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Hand_Press = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    Pottery_Wheel = { 5, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 1 [Base.StoneWheel],
-                item 1 [Base.StoneWheelSmall],]==] },
-    WoodDoorFrameLvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    WoodFenceGate = { 5, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"}, {3, 2, "Base.Hinge", "Homespun.HS_LeatherHinge"}, {4, 1, "Base.Doorknob", "Homespun.HS_WoodenHandle"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 2 [Homespun.HS_LeatherHinge;Base.Hinge],
-                item 1 [Base.Doorknob;Homespun.HS_WoodenHandle],]==] },
-    WoodFenceLvl1 = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    WoodFloorLvl1 = { 3, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 1 [Base.Plank],
-                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    WoodenWallLvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    WoodenWindowFrameLvl1 = { 3, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    WoodenDoorLvl1 = { 5, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg"}, {3, 2, "Base.Hinge", "Homespun.HS_LeatherHinge"}, {4, 1, "Base.Doorknob", "Homespun.HS_WoodenHandle"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 4 [Base.Plank],
-                item 4 [Homespun.HS_WoodenPeg;Base.Nails],
-                item 2 [Homespun.HS_LeatherHinge;Base.Hinge],
-                item 1 [Base.Doorknob;Homespun.HS_WoodenHandle],]==] },
-    WoodenPole = { 3, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 1 [Base.Plank],
-                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
-    WoodenWallFrame = { 3, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg"} }, [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
-                item 2 [Base.Plank],
-                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==] },
+    Drying_Rack = { 1, { [==[                item 6 [Base.LongStick],]==], [==[                item 8 [Base.Twine],]==], [==[                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[                item 1 tags[base:crudesaw;base:saw] mode:keep flags[MayDegradeLight],]==], [==[                item 2 [Base.Nails],]==] }, { {4, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Herb_Drying_Rack = { 1, { [==[                item 4 [Base.LongStick],]==], [==[                item 4 [Base.Twine],]==], [==[                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[                item 1 tags[base:crudesaw;base:saw] mode:keep flags[MayDegradeLight],]==], [==[                item 1 tags[base:drillwood;base:drillmetal;base:drillwoodpoor] mode:keep flags[MayDegradeLight],]==], [==[                item 2 [Base.Nails],]==] }, { {5, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    HeckleComb = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 tags[base:saw;base:crudesaw] mode:keep flags[MayDegradeLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 8 [Base.Nails],]==] }, { {3, 8, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 8 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    RippleComb = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 tags[base:saw;base:crudesaw] mode:keep flags[MayDegradeLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 8 [Base.Nails],]==] }, { {3, 8, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 8 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    ScutchingBoard = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 tags[base:saw;base:crudesaw] mode:keep flags[MayDegradeLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {3, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    ButcherHook = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==], [==[                item 1 [Base.LargeHook],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    ChurnBucket = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    ChickenHutch = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 5 [Base.Plank],]==], [==[                item 5 [Base.Nails],]==] }, { {2, 5, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    ChickenHutch2 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 5 [Base.Plank],]==], [==[                item 5 [Base.Nails],]==] }, { {2, 5, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    FeedingTroughDouble = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    FeedingTroughSimple = { 1, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    SofteningBeam = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    TanninBarrel = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    DryingRackLarge = { 0, { [==[                item 6 [Base.LongStick],]==], [==[                item 8 [Base.Twine],]==], [==[                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[                item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],]==], [==[                item 2 [Base.Nails],]==] }, { {4, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    DryingRackMedium = { 0, { [==[                item 6 [Base.LongStick],]==], [==[                item 8 [Base.Twine],]==], [==[                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[                item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],]==], [==[                item 2 [Base.Nails],]==] }, { {4, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    DryingRackSmall = { 1, { [==[                item 4 [Base.LongStick],]==], [==[                item 4 [Base.Twine],]==], [==[                item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],]==], [==[                item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],]==], [==[                item 1 [Base.Nails],]==] }, { {4, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Spinning_Wheel = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 3 [Base.LongStick],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    BarricadePlanks = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight;DontRecordInput],]==], [==[                item 1 [Base.Plank],]==], [==[                item 1 [Base.Nails] flags[DontRecordInput],]==] }, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 1 [Homespun.HS_WoodenPeg;Base.Nails] flags[DontRecordInput],]==]} } },
+    Grindstone = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 1 [Base.StoneWheel],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BarElement_Lvl1 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BarElement_Lvl2 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BarElement_Lvl3 = { 7, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BarElementCorner_Lvl1 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BarElementCorner_Lvl2 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BarElementCorner_Lvl3 = { 7, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Bed = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 6 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 1 [Base.Mattress],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Bookcase_Lvl1 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Bookcase_Lvl2 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BookcaseSmall_Lvl1 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_BookcaseSmall_Lvl2 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Chair_Lvl1 = { 1, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Chair_Lvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Chair_Lvl3 = { 6, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Coffin = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 tags[base:saw;base:crudesaw] mode:keep flags[MayDegradeLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {3, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Crate_Lvl1 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Crate_Lvl2 = { 7, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Shelves_Lvl1 = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Shelves_Lvl2 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_ShelvesDouble_Lvl1 = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableLvl1 = { 1, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableLvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableLvl3 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableDrawerLvl1 = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableDrawerLvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableDrawerLvl3 = { 6, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableSmall_Lvl1 = { 1, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableSmall_Lvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_TableSmall_Lvl3 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wooden_Windows = { 5, { [==[                item 4 [Base.GlassPanel],]==], [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {3, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Composter = { 6, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    ComposterShoddy = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    RainCollector = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 4 tags[base:garbagebag],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    RainCollectorRound = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 6 [Base.Plank],]==], [==[                item 5 [Base.Nails],]==], [==[                item 4 tags[base:garbagebag],]==] }, { {2, 5, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    RainCollector_Tarp = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 1 [Base.Tarp],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    RainCollectorRound_Tarp = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 6 [Base.Plank],]==], [==[                item 5 [Base.Nails],]==], [==[                item 1 [Base.Tarp],]==] }, { {2, 5, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 5 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodCross = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodLampPillar = { 1, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 [Base.Log],]==], [==[                item 4 [Base.Nails],]==], [==[                item 1 [Base.Rope],]==], [==[                item 1 tags[base:flashlightpillar] mode:destroy,]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodSign = { 1, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 3 [Base.Plank],]==], [==[                item 3 [Base.Nails],]==] }, { {2, 3, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 3 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Hand_Press = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Pottery_Bench = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 1 [Base.Sheet],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Pottery_Wheel = { 0, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 1 [Base.StoneWheel],]==], [==[                item 1 [Base.StoneWheelSmall],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    Wood_Stairs = { 6, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 13 [Base.Plank],]==], [==[                item 8 [Base.Nails],]==] }, { {2, 8, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 8 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodDoorFrameLvl1 = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodDoorFrameLvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodDoorFrameLvl3 = { 6, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    DoubleDoor = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 8 [Base.Plank],]==], [==[                item 8 [Base.Nails],]==], [==[                item 4 [Base.Hinge],]==], [==[                item 2 [Base.Doorknob],]==] }, { {2, 8, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 8 [Homespun.HS_WoodenPeg;Base.Nails],]==]}, {3, 4, "Base.Hinge", "Homespun.HS_LeatherHinge", "doorX", [==[                item 4 [Homespun.HS_LeatherHinge;Base.Hinge],]==]}, {4, 2, "Base.Doorknob", "Homespun.HS_WoodenHandle", "doorX", [==[                item 2 [Base.Doorknob;Homespun.HS_WoodenHandle],]==]} } },
+    WoodFenceGate = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 2 [Base.Hinge],]==], [==[                item 1 [Base.Doorknob],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]}, {3, 2, "Base.Hinge", "Homespun.HS_LeatherHinge", "door1", [==[                item 2 [Homespun.HS_LeatherHinge;Base.Hinge],]==]}, {4, 1, "Base.Doorknob", "Homespun.HS_WoodenHandle", "door1", [==[                item 1 [Base.Doorknob;Homespun.HS_WoodenHandle],]==]} } },
+    WoodFenceLvl1 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodFenceLvl2 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodFenceLvl3 = { 7, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodFloorLvl1 = { 1, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 [Base.Plank],]==], [==[                item 1 [Base.Nails],]==] }, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodFloorLvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 [Base.Plank],]==], [==[                item 1 [Base.Nails],]==] }, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodFloorLvl3 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 [Base.Plank],]==], [==[                item 1 [Base.Nails],]==] }, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenWallLvl1 = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenWallLvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenWallLvl3 = { 6, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenWindowFrameLvl1 = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenWindowFrameLvl2 = { 4, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenWindowFrameLvl3 = { 6, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenDoorLvl1 = { 3, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 2 [Base.Hinge],]==], [==[                item 1 [Base.Doorknob],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]}, {3, 2, "Base.Hinge", "Homespun.HS_LeatherHinge", "door1", [==[                item 2 [Homespun.HS_LeatherHinge;Base.Hinge],]==]}, {4, 1, "Base.Doorknob", "Homespun.HS_WoodenHandle", "door1", [==[                item 1 [Base.Doorknob;Homespun.HS_WoodenHandle],]==]} } },
+    WoodenDoorLvl2 = { 5, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 2 [Base.Hinge],]==], [==[                item 1 [Base.Doorknob],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]}, {3, 2, "Base.Hinge", "Homespun.HS_LeatherHinge", "doorX", [==[                item 2 [Homespun.HS_LeatherHinge;Base.Hinge],]==]}, {4, 1, "Base.Doorknob", "Homespun.HS_WoodenHandle", "doorX", [==[                item 1 [Base.Doorknob;Homespun.HS_WoodenHandle],]==]} } },
+    WoodenDoorLvl3 = { 7, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 4 [Base.Plank],]==], [==[                item 4 [Base.Nails],]==], [==[                item 2 [Base.Hinge],]==], [==[                item 1 [Base.Doorknob],]==] }, { {2, 4, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 4 [Homespun.HS_WoodenPeg;Base.Nails],]==]}, {3, 2, "Base.Hinge", "Homespun.HS_LeatherHinge", "doorX", [==[                item 2 [Homespun.HS_LeatherHinge;Base.Hinge],]==]}, {4, 1, "Base.Doorknob", "Homespun.HS_WoodenHandle", "doorX", [==[                item 1 [Base.Doorknob;Homespun.HS_WoodenHandle],]==]} } },
+    WoodenPole = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 1 [Base.Plank],]==], [==[                item 1 [Base.Nails],]==] }, { {2, 1, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 1 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
+    WoodenWallFrame = { 2, { [==[                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],]==], [==[                item 2 [Base.Plank],]==], [==[                item 2 [Base.Nails],]==] }, { {2, 2, "Base.Nails", "Homespun.HS_WoodenPeg", "peg", [==[                item 2 [Homespun.HS_WoodenPeg;Base.Nails],]==]} } },
 }
 
+
+-- Opcoes de sandbox (docs/sandbox-opcoes.md). So sao conhecidas depois que o mundo carrega; no boot valem os padroes.
+local function sandbox()
+    local sv = SandboxVars and SandboxVars.Homespun or {}
+    local function v(key, default) if sv[key] == nil then return default end return sv[key] end
+    return {
+        pegMaxWoodwork = v("PegMaxWoodwork", 3),
+        door1 = v("DoorPartsLvl1", true),
+        doorX = v("DoorPartsAllLevels", false),
+    }
+end
+
+local function enabled(kind, ww, opt)
+    if kind == "peg" then return ww <= opt.pegMaxWoodwork end
+    if kind == "door1" then return opt.door1 end
+    if kind == "doorX" then return opt.doorX end
+    return false
+end
 
 local function itemNames(input)
     local names, list = {}, input:getPossibleInputItems()
@@ -248,22 +140,24 @@ local function itemNames(input)
     return names
 end
 
--- "vanilla": igual ao esperado; "aplicada": ja aceita o item Homespun; "mudou": outro mod ou versao nova, nao mexer
-local function state(recipe, count, lines)
+-- Para cada linha trocavel: true = ja aceita o item Homespun, false = vanilla. nil = outro mod ou versao nova: nao mexer.
+local function current(recipe, def)
     local inputs = recipe:getInputs()
-    if inputs:size() ~= count then return "mudou" end
-    local result = "vanilla"
-    for _, n in ipairs(lines) do
-        local input = inputs:get(n[1])
-        if input:getAmount() ~= n[2] then return "mudou" end
+    if inputs:size() ~= #def[2] then return nil end
+    local state = {}
+    for i, s in ipairs(def[3]) do
+        local input = inputs:get(s[1])
+        if input:getAmount() ~= s[2] then return nil end
         local names = itemNames(input)
-        if #names == 2 and (names[1] == n[4] or names[2] == n[4]) then
-            result = "aplicada"
-        elseif not (#names == 1 and names[1] == n[3]) then
-            return "mudou"
+        if #names == 2 and (names[1] == s[4] or names[2] == s[4]) then
+            state[i] = true
+        elseif #names == 1 and names[1] == s[3] then
+            state[i] = false
+        else
+            return nil
         end
     end
-    return result
+    return state
 end
 
 -- CraftRecipe de cada construcao, pelo mesmo caminho do vanilla (ISBuildIsoEntity.GetAllBuildableEntities).
@@ -281,15 +175,23 @@ local function entityRecipes()
     return byName, n -- n em vez de next(): next nao existe no Lua do PZ (Kahlua)
 end
 
-local function apply(recipe, def)
+local function apply(recipe, def, opt)
     if not recipe then return "faltando" end
-    local st = state(recipe, def[1], def[2])
-    if st ~= "vanilla" then return st end
+    local cur = current(recipe, def)
+    if not cur then return "mudou" end
+    local lines, same = {}, true
+    for i, l in ipairs(def[2]) do lines[i] = l end
+    for i, s in ipairs(def[3]) do
+        local want = enabled(s[5], def[1], opt)
+        if want then lines[s[1] + 1] = s[6] end
+        if want ~= cur[i] then same = false end
+    end
+    if same then return "ja" end
     local ok, err = pcall(function()
         recipe:getInputs():clear()
         recipe:setProp1(nil) -- apontavam para as linhas antigas: OnScriptsLoaded acusaria "Duplicate Prop1"
         recipe:setProp2(nil)
-        recipe:Load(recipe:getName(), "{ inputs {\n" .. def[3] .. "\n} }")
+        recipe:Load(recipe:getName(), "{ inputs {\n" .. table.concat(lines, "\n") .. "\n} }")
         -- Load so le o texto; os itens de cada linha so sao resolvidos aqui. ScriptLoadMode nao e lido pelo Java, nil serve.
         recipe:OnScriptsLoaded(nil)
         recipe:OnPostWorldDictionaryInit()
@@ -302,10 +204,11 @@ local function apply(recipe, def)
 end
 
 local function applyAll(when)
+    local opt = sandbox()
     local count, skipped = {}, {}
     local function run(list, getRecipe)
         for id, def in pairs(list) do
-            local st = apply(getRecipe(id), def)
+            local st = apply(getRecipe(id), def, opt)
             count[st] = (count[st] or 0) + 1
             if st == "mudou" or st == "faltando" then skipped[#skipped + 1] = id .. " (" .. st .. ")" end
         end
@@ -313,13 +216,14 @@ local function applyAll(when)
     run(RECIPES, function(id) return getScriptManager():getCraftRecipe(id) end)
     local entities, loaded = entityRecipes()
     if loaded > 0 then run(ENTITIES, function(id) return entities[id] end) end
-    print(string.format("[Homespun] cavilha (%s): ok=%d ja=%d erro=%d pulada=%d construcoes_no_jogo=%d",
-        when, count.ok or 0, count.aplicada or 0, count.erro or 0, #skipped, loaded))
+    print(string.format("[Homespun] cavilha (%s): ok=%d ja=%d erro=%d pulada=%d construcoes_no_jogo=%d (cavilha ate Woodwork %d, portas nivel1=%s outras=%s)",
+        when, count.ok or 0, count.ja or 0, count.erro or 0, #skipped, loaded,
+        opt.pegMaxWoodwork, tostring(opt.door1), tostring(opt.doorX)))
     if #skipped > 0 then print("[Homespun] puladas: " .. table.concat(skipped, ", ")) end
 end
 
--- clear + Load e idempotente (state() pula o que ja foi aplicado). Repete depois do boot por seguranca:
--- o jogo pode recarregar os scripts ao entrar num save ou servidor.
+-- Reescreve so o que difere do desejado, entao pode rodar varias vezes. No boot usa os padroes; ao carregar
+-- o mundo (OnGameStart no cliente, OnServerStarted no servidor) usa as opcoes do save.
 Events.OnGameBoot.Add(function() applyAll("OnGameBoot") end)
 Events.OnGameStart.Add(function() applyAll("OnGameStart") end)
 Events.OnServerStarted.Add(function() applyAll("OnServerStarted") end)

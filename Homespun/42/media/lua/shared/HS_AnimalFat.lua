@@ -28,11 +28,27 @@ local function amountFor(name)
     end
 end
 
+local inserted = {}
 local done = {} -- varias racas dividem a mesma tabela parts (ex.: cowparts); inserir uma vez so
 for name, def in pairs(AnimalPartsDefinitions.animals) do
     local min, max = amountFor(name)
     if min and def.parts and not done[def.parts] then
         done[def.parts] = true
-        table.insert(def.parts, { item = FAT, minNb = min, maxNb = max })
+        local part = { item = FAT, minNb = min, maxNb = max, hsBaseMin = min, hsBaseMax = max }
+        table.insert(def.parts, part)
+        table.insert(inserted, part)
     end
 end
+
+-- Opcao de sandbox FatMultiplier (0,25x a 3x, padrao 1x). So e conhecida depois que o mundo carrega.
+-- Sempre a partir da base, para rodar duas vezes sem acumular.
+local function applyMultiplier()
+    local sv = SandboxVars and SandboxVars.Homespun
+    local mult = (sv and sv.FatMultiplier) or 1.0
+    for _, part in ipairs(inserted) do
+        part.minNb = part.hsBaseMin * mult
+        part.maxNb = part.hsBaseMax * mult
+    end
+end
+Events.OnGameStart.Add(applyMultiplier)
+Events.OnServerStarted.Add(applyMultiplier)
