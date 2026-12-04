@@ -5,9 +5,9 @@ Rodar:
 
 Saida:
   art/tiles/homespun_01/homespun_01.png + .toml   entrada do pz-pack (pagina com 5 tiles)
-  Homespun/42/media/texturepacks/homespun.pack     (via tools/pz-pack)
-  Homespun/42/media/homespun.tiles                 definicao (formato tdef v1 do TileZed)
-  Homespun/42/media/textures/Item_HS_RainCollectorLeather.png
+  mod/42/media/texturepacks/homespun.pack     (via tools/pz-pack)
+  mod/42/media/homespun.tiles                 definicao (formato tdef v1 do TileZed)
+  mod/42/media/textures/Item_HS_RainCollectorLeather.png
   art/renders/tiles_*.png                          conferencia
 
 Tiles (nome do sprite = homespun_01_<n>):

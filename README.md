@@ -9,24 +9,36 @@ Compatível com multiplayer. Módulo e mod id: `Homespun`, prefixo `HS_`.
 
 | Pasta | Conteúdo |
 |---|---|
-| `Homespun/` | o mod pronto para jogar (`42/` + `common/`), inclusive os arquivos gerados |
+| `mod/` | o mod pronto para jogar (`42/` + `common/`; vira `Contents/mods/Homespun` na Workshop), inclusive os arquivos gerados |
 | `art/blender/` | scripts Blender que geram modelos, texturas, ícones e o tileset |
 | `art/branding/` | imagens-fonte (poster, preview, vitrines) |
 | `art/tiles/` | fonte do tileset `homespun_01` (entrada do pz-pack) |
 | `scripts/` | `gen_pegs.py`: gera a sobrescrita "prego OU cavilha" |
 | `workshop/` | página da Steam Workshop e script de montagem do upload |
-| `tools/`, `vanilla-ref/` | ficam fora do git; ver o README de cada uma |
 
 ## Arquivos gerados (não editar à mão)
 
 | Arquivo | Gerado por |
 |---|---|
-| `Homespun/42/media/scripts/HS_models.txt`, `media/models_X/WorldItems/*.fbx`, `media/textures/**/HS_*.png`, `art/renders/` | `art/blender/make_models.py` |
-| `Homespun/42/media/homespun.tiles`, `media/texturepacks/homespun.pack`, `art/tiles/` | `art/blender/make_tiles.py` (usa `tools/pz-pack`) |
-| `Homespun/42/icon.png`, `art/branding/icon.png` | `art/blender/make_branding.py` |
-| `Homespun/42/media/lua/shared/HS_NailRecipes.lua` | `scripts/gen_pegs.py` (lê `vanilla-ref/`) |
+| `mod/42/media/scripts/HS_models.txt`, `media/models_X/WorldItems/*.fbx`, `media/textures/**/HS_*.png`, `art/renders/` | `art/blender/make_models.py` |
+| `mod/42/media/homespun.tiles`, `media/texturepacks/homespun.pack`, `art/tiles/` | `art/blender/make_tiles.py` (usa `tools/pz-pack`) |
+| `mod/42/icon.png`, `art/branding/icon.png` | `art/blender/make_branding.py` |
+| `mod/42/media/lua/shared/HS_NailRecipes.lua` | `scripts/gen_pegs.py` (lê `vanilla-ref/`) |
 
 Poster, preview e vitrines são imagens feitas à parte e não são geradas por script.
+
+## Requisitos para regerar (fora do repositório)
+
+Três scripts usam pastas locais que não vão para o git:
+
+| Pasta local | Usada por | Como recriar |
+|---|---|---|
+| `vanilla-ref/scripts/` | `scripts/gen_pegs.py` | copiar `media/scripts/` do jogo (inclui `generated/`) |
+| `vanilla-ref/models/` | `art/blender/make_models.py` | malhas vanilla de referência de escala (`Candle`, `HandTorch`, `Log`, `Plank`, `JarLid`...) |
+| `tools/pz-pack/` | `art/blender/make_tiles.py` | `git clone https://github.com/ScottyThePilot/pz-pack` e `cargo build --release` |
+
+Os arquivos do jogo são da The Indie Stone e não podem ser redistribuídos; no Mac ficam em
+`~/Library/Application Support/Steam/steamapps/common/ProjectZomboid/Project Zomboid.app/Contents/Java/media/`.
 
 ## Comandos (na raiz do projeto)
 
@@ -39,7 +51,21 @@ python3 scripts/gen_pegs.py          # depois de atualizar vanilla-ref com uma v
 sh workshop/build_workshop.sh        # monta ~/Zomboid/Workshop/Homespun para o upload
 ```
 
+Para testar no jogo sem upload, um atalho para a pasta do mod:
+`ln -sfn "$PWD/mod" ~/Zomboid/mods/Homespun`
+
 ## Versões
 
 Um commit por mudança lógica; uma tag por versão publicada na Workshop (`v0.1.0`, ...),
-igual ao `modversion` do `Homespun/42/mod.info`.
+igual ao `modversion` do `mod/42/mod.info`.
+
+## Licença
+
+Pode copiar, modificar e redistribuir, inclusive em outros mods, **desde que dê o crédito**
+("Homespun, por Darksome — github.com/paulo2nd/zomboid-homespun").
+
+- **Código** (`.lua`, `.py`, `.sh`, scripts `.txt` e traduções `.json` do mod): [MIT](LICENSE).
+- **Arte e textos** (modelos `.fbx`, texturas e ícones `.png`, tileset, imagens de `art/` e `workshop/`,
+  descrição da Workshop): [CC BY 4.0](LICENSE-ART.md).
+- **Exceção:** trechos copiados dos scripts do jogo (as revistas em `HS_override_items.txt` e as linhas de
+  receita vanilla em `HS_NailRecipes.lua`) continuam da The Indie Stone e não entram nessas licenças.

@@ -3,7 +3,7 @@
 Rodar:
   /Applications/Blender.app/Contents/MacOS/Blender -b -P art/blender/make_branding.py -- <raiz do projeto>
 
-Saida: SO icon.png 128x128 transparente (mod.info: icon=icon.png), em art/branding/ e copiado para Homespun/42/.
+Saida: SO icon.png 128x128 transparente (mod.info: icon=icon.png), em art/branding/ e copiado para mod/42/.
 Poster, preview e vitrines sao as imagens feitas no Gemini (2026-12-03): este script nao as gera nem as toca.
 """
 import os, sys, math
@@ -190,7 +190,7 @@ def main():
         if f.startswith("_"):
             os.remove(os.path.join(OUT, f))
     import shutil
-    dst = {"icon.png": "Homespun/42"}
+    dst = {"icon.png": "mod/42"}
     for f, d in dst.items():
         os.makedirs(os.path.join(mm.ROOT, d), exist_ok=True)
         shutil.copy(os.path.join(OUT, f), os.path.join(mm.ROOT, d, f))

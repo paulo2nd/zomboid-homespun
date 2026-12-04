@@ -10,13 +10,11 @@ __pycache__/
 /docs/
 /gaps/
 
-# Arquivos do jogo (direitos autorais da The Indie Stone): só o README entra
-/vanilla-ref/*
-!/vanilla-ref/README.md
+# Arquivos do jogo (direitos autorais da The Indie Stone)
+/vanilla-ref/
 
-# Ferramentas de terceiros, com git próprio: só o README entra
-/tools/*
-!/tools/README.md
+# Ferramentas de terceiros, com git próprio
+/tools/
 
 # Gerados só para conferência
 /art/renders/

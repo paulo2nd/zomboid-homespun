@@ -4,7 +4,7 @@ Uso (na raiz do projeto):  python3 scripts/gen_pegs.py
 Rodar de novo sempre que vanilla-ref for atualizado com scripts de uma versao nova do jogo.
 
 Saida (nao editar a mao):
-  Homespun/42/media/lua/shared/HS_NailRecipes.lua   clear + Load + OnScriptsLoaded em craftRecipes e construcoes.
+  mod/42/media/lua/shared/HS_NailRecipes.lua   clear + Load + OnScriptsLoaded em craftRecipes e construcoes.
 Por que tudo em Lua: redeclarar craftRecipe em script SOMA os inputs e quebra o load; redeclarar entity
 da "Tile duplicate" para cada sprite, que o modo debug tolera mas o jogo normal recusa (teste de 2026-12-02).
 
@@ -16,7 +16,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'vanilla-ref', 'scripts', 'generated')
-OUT_LUA = os.path.join(ROOT, 'Homespun', '42', 'media', 'lua', 'shared', 'HS_NailRecipes.lua')
+OUT_LUA = os.path.join(ROOT, 'mod', '42', 'media', 'lua', 'shared', 'HS_NailRecipes.lua')
 
 LINE = re.compile(r'^(\s*item (\d+) )\[(Base\.\w+)\](.*)$')
 # item vanilla -> (lista nova, item Homespun). O nosso vem primeiro (o jogo consome na ordem: ISBuildIsoEntity

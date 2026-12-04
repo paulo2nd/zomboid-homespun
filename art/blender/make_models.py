@@ -4,20 +4,20 @@ Rodar (background, sem abrir a interface):
   /Applications/Blender.app/Contents/MacOS/Blender -b -P art/blender/make_models.py -- <raiz do projeto>
 
 Saida:
-  Homespun/42/media/models_X/WorldItems/HS_*.fbx     malhas (metros reais)
-  Homespun/42/media/textures/WorldItems/HS_*.png     texturas 128x128 (atlas 2x2)
-  Homespun/42/media/textures/Item_HS_*.png           icones 32x32 (Icon = HS_*)
-  Homespun/42/media/scripts/HS_models.txt            definicoes model (gerado, nao editar a mao)
+  mod/42/media/models_X/WorldItems/HS_*.fbx     malhas (metros reais)
+  mod/42/media/textures/WorldItems/HS_*.png     texturas 128x128 (atlas 2x2)
+  mod/42/media/textures/Item_HS_*.png           icones 32x32 (Icon = HS_*)
+  mod/42/media/scripts/HS_models.txt            definicoes model (gerado, nao editar a mao)
   art/renders/*.png                                  renders de conferencia
 Limite: 300 triangulos por modelo (o script falha se passar).
 """
-import sys, os, math, random
+import sys, os, math, random, shutil, tempfile
 import bpy, bmesh
 import numpy as np
 from mathutils import Vector, Matrix
 
 ROOT = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else os.getcwd()
-MEDIA = os.path.join(ROOT, "Homespun/42/media")
+MEDIA = os.path.join(ROOT, "mod/42/media")
 MESH_DIR = os.path.join(MEDIA, "models_X/WorldItems")
 TEX_DIR = os.path.join(MEDIA, "textures/WorldItems")
 ICON_DIR = os.path.join(MEDIA, "textures")
@@ -655,9 +655,17 @@ if __name__ == "__main__":
                         or next(t for _, m, t in HAND_MODELS if m == name)])
         for o in bpy.context.scene.objects:
             o.select_set(o is ob)
-        bpy.ops.export_scene.fbx(filepath=os.path.join(MESH_DIR, name + ".fbx"), use_selection=True,
+        # Exporta numa pasta temporaria e depois move: mesmo com path_mode="STRIP", o exportador grava o campo
+        # Filename da textura como caminho absoluto da pasta de destino (expunha /Users/<usuario>/... no repo).
+        tmp = tempfile.mkdtemp(prefix="hs_fbx_")
+        bpy.ops.export_scene.fbx(filepath=os.path.join(tmp, name + ".fbx"), use_selection=True,
                                  object_types={"MESH"}, apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL", bake_space_transform=True,
                                  axis_forward="-Z", axis_up="Y", mesh_smooth_type="FACE", path_mode="STRIP")
+        dst = os.path.join(MESH_DIR, name + ".fbx")
+        shutil.move(os.path.join(tmp, name + ".fbx"), dst)
+        shutil.rmtree(tmp, ignore_errors=True)
+        with open(dst, "rb") as f:
+            assert os.path.expanduser("~").encode() not in f.read(), f"{dst} ainda tem caminho da pasta pessoal"
 
     for name in objs:  # reimporta e confere triangulos e UV
         before = set(bpy.data.objects)
