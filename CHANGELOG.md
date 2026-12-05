@@ -6,6 +6,7 @@ All notable changes to Homespun: Pre-Industrial Survival.
 
 ### Fixes
 - Fixed two Lua errors on world load ("Duplicate Prop"): the pegs per branch and planks per log sandbox options broke the peg and log splitting recipes.
+- Splitting a log is now done crouched, hammering on the ground, instead of over an invisible table.
 
 ## v0.3.0
 

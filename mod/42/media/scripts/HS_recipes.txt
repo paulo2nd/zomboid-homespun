@@ -145,7 +145,7 @@ module Homespun
         xpAward = Woodwork:5,
         inputs
         {
-            item 1 [Base.Log] flags[Prop2],
+            item 1 [Base.Log],
             item 2 [Homespun.HS_WoodenWedge] mode:keep flags[MayDegrade],
             item 1 tags[base:stonemaul;base:sledgehammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
         }

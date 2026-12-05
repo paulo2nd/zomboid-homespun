@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Homespun: rachar tora no chao. Mesma animacao do HammerOre/BuildLow do jogo (agachado, batendo no chao),
+     com o evento de som da acao a cada golpe, como o HammerSmashSurface. -->
+<animNode>
+	<m_Name>HS_SplitLog</m_Name>
+	<m_AnimName>Bob_IdleHammering_Low</m_AnimName>
+	<m_BlendTime>0.40</m_BlendTime>
+	<m_SpeedScale>0.80</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="hs-splitlog-condition">
+		<m_Name>PerformingAction</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>HS_SplitLog</m_Value>
+	</m_Conditions>
+	<m_Events x_name="hs-splitlog-hit">
+		<m_EventName>PlayActionSound</m_EventName>
+		<m_TimePc>0.16</m_TimePc>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_SubStateBoneWeights>
+		<boneName>Dummy01</boneName>
+	</m_SubStateBoneWeights>
+	<m_SubStateBoneWeights>
+		<boneName>Translation_Data</boneName>
+	</m_SubStateBoneWeights>
+</animNode>
