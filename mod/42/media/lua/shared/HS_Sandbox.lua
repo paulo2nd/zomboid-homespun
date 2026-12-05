@@ -30,13 +30,11 @@ end
 -- troca um bloco inteiro (inputs ou outputs) e resolve os itens de novo, como no HS_NailRecipes.lua
 local function reload(r, block, body)
     local ok, err = pcall(function()
-        if block == "inputs" then
-            r:getInputs():clear()
-            r:setProp1(nil)
-            r:setProp2(nil)
-        else
-            r:getOutputs():clear()
-        end
+        if block == "inputs" then r:getInputs():clear() else r:getOutputs():clear() end
+        -- OnScriptsLoaded marca Prop1/Prop2 de novo a partir das entradas; sem limpar acusa "Duplicate Prop1"
+        -- mesmo quando so as saidas mudaram (HS_MakeWoodenPeg, HS_SplitLogWedge)
+        r:setProp1(nil)
+        r:setProp2(nil)
         r:Load(r:getName(), "{ " .. block .. " {\n" .. body .. "\n} }")
         r:OnScriptsLoaded(nil)
         r:OnPostWorldDictionaryInit()

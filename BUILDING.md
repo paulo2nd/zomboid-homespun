@@ -49,7 +49,7 @@ python3 scripts/gen_pegs.py          # depois de atualizar vanilla-ref com uma v
 sh workshop/build_workshop.sh        # monta ~/Zomboid/Workshop/Homespun para o upload
 ```
 
-Para testar no jogo sem upload, um atalho para a pasta do mod:
+Para testar no jogo, um atalho para a pasta do mod (e sem a inscrição da Workshop, para o jogo não ver dois Homespun). Só sobe para a Workshop versão já testada:
 `ln -sfn "$PWD/mod" ~/Zomboid/mods/Homespun`
 
 ## Versões

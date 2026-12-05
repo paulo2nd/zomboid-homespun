@@ -2,12 +2,17 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
-## Unreleased
+## v0.3.0
 
-- Sandbox options for Homespun's own recipes now apply (pegs per branch, carving time, fat per tallow, planks per log, wedge and lever Carving level, glue per repair, recipes need learning). They were silently ignored.
-- Tallow, hide glue and treated twine are now made in hand next to the fire, without a table.
+### Changes
+- Lighting the improvised torch by friction now follows the game's own friction rules. Right-click the unlit torch with a drilled plank and a branch or stick in your inventory: same animation, luck, time limit and chance of breaking the branch as lighting a fireplace. Wilderness Knowledge, Scout and Outdoorsman help. It is no longer a crafting recipe.
+- Tallow, hide glue, treated twine, the improvised torch and log splitting no longer need a table. The fire recipes only need a lit fire nearby.
+- Wooden gambrel now takes a long stick and 1 twine instead of a large branch.
 - New mod icon (small version of the poster).
-- Splitting a log with wedges making the improvised torch and lighting it by friction no longer need a table.
+
+### Fixes
+- Sandbox options for Homespun's own recipes now apply (pegs per branch, carving time, fat per tallow, planks per log, wedge and lever Carving level, glue per repair, recipes need learning). They were silently ignored.
+- Fixed two Lua errors on world load (pegs per branch and planks per log options).
 
 ## v0.2.0
 

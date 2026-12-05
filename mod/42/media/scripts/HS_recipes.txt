@@ -60,7 +60,7 @@ module Homespun
         }
     }
 
-    /* acender: 3 jeitos (fonte de fogo, fogueira acesa perto, friccao). Sempre nasce acesa na mao.
+    /* acender: fonte de fogo ou fogueira acesa perto (a friccao fica no botao direito, HS_TorchFriction.lua). Sempre nasce acesa na mao.
        A fonte de fogo e a lista de base:startfire SEM a propria tocha acesa: com a tag, a tocha acesa
        mostrava "Acender tocha" no menu dela (Paulo, 2026-12-02). */
     craftRecipe HS_LightTallowTorch
@@ -91,24 +91,6 @@ module Homespun
         inputs
         {
             item 1 [Homespun.HS_TallowTorch] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
-        }
-        outputs
-        {
-            item 1 Homespun.HS_TallowTorchLit flags[EquipSecondary;SetActivated],
-        }
-    }
-
-    craftRecipe HS_LightTallowTorchFriction
-    {
-        timedAction = SharpenStakeWood,
-        time = 600,
-        Tags = InHandCraft,
-        category = Miscellaneous,
-        inputs
-        {
-            item 1 [Homespun.HS_TallowTorch] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
-            item 1 [Base.PercedWood] mode:keep flags[Prop2],
-            item 1 [Base.TreeBranch2;Base.WoodenStick2] mode:keep flags[Prop1],
         }
         outputs
         {
@@ -578,7 +560,8 @@ module Homespun
         inputs
         {
             item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
-            item 1 [Base.LargeBranch] flags[Prop2],
+            item 1 [Base.LongStick] flags[Prop2],
+            item 1 [Base.Twine],
         }
         outputs
         {
