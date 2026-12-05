@@ -22,13 +22,15 @@ Homespun fixes that. Every industrial item that locks you out of a proper wilder
 
 ![Cooking and water](https://i.postimg.cc/RZrptHwW/items-cooking-water.png)
 
-**Tools and kitchen.** Bone shears that count as scissors (tailoring unlocked). A clay cooking pot for soups and stews. A wooden lid sealed with tallow for canning. Hide glue for repairs. Tallow-treated twine to make a fishing net without wire. A stone mace head without metal tools. A leather canteen.
+**Kitchen and water.** A clay cooking pot for soups and stews. A wooden lid sealed with tallow for canning. A leather canteen.
+
+![Tools and craft](https://i.postimg.cc/FRKGP3Rk/items-tools-craft.png)
+
+**Tools and craft.** Bone shears that count as scissors (tailoring unlocked) and even shear sheep. Hide glue for repairs. Tallow-treated twine to make a fishing net without wire. A stone mace head without metal tools.
 
 ![No forge needed](https://i.postimg.cc/B6vNhH68/items-no-forge-needed.png)
 
-![Tools](https://i.postimg.cc/FRKGP3Rk/items-tools-craft.png)
-
-**No forge needed.** A carved wooden gambrel stands in for the butcher's large hook. Bone buckles work in every leather recipe that wants a buckle. Green-wood glass jacks count as pliers for glassblowing (they burn up fast). A stone hoe digs, plows and pulls stumps, badly. A clay baking tray bakes cookies and a clay frying pan does stir-fry. And a wooden lever pulls planks off your barricades, but it won't pry a door open and you really don't want to fight with it. Oh, and the bone shears can now shear sheep.
+**No forge needed.** A carved wooden gambrel stands in for the butcher's large hook. Bone buckles work in every leather recipe that wants a buckle. Green-wood glass jacks count as pliers for glassblowing (they burn up fast). A stone hoe digs, plows and pulls stumps, badly. A clay baking tray bakes cookies and a clay frying pan does stir-fry. And a wooden lever pulls planks off your barricades, but it won't pry a door open and you really don't want to fight with it.
 
 ## Good to know
 

@@ -2,6 +2,12 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## Unreleased
+
+- Sandbox options for Homespun's own recipes now apply (pegs per branch, carving time, fat per tallow, planks per log, wedge and lever Carving level, glue per repair, recipes need learning). They were silently ignored.
+- Tallow, hide glue and treated twine are now made in hand next to the fire, without a table.
+- New mod icon (small version of the poster).
+
 ## v0.2.0
 
 ### Sandbox options (new "Homespun" page)

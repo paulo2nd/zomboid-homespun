@@ -22,10 +22,9 @@ Compatível com multiplayer. Módulo e mod id: `Homespun`, prefixo `HS_`.
 |---|---|
 | `mod/42/media/scripts/HS_models.txt`, `media/models_X/WorldItems/*.fbx`, `media/textures/**/HS_*.png`, `art/renders/` | `art/blender/make_models.py` |
 | `mod/42/media/homespun.tiles`, `media/texturepacks/homespun.pack`, `art/tiles/` | `art/blender/make_tiles.py` (usa `tools/pz-pack`) |
-| `mod/42/icon.png`, `art/branding/icon.png` | `art/blender/make_branding.py` |
 | `mod/42/media/lua/shared/HS_NailRecipes.lua` | `scripts/gen_pegs.py` (lê `vanilla-ref/`) |
 
-Poster, preview e vitrines são imagens feitas à parte e não são geradas por script.
+Poster, preview e vitrines são imagens feitas à parte e não são geradas por script. O `mod/42/icon.png` é o `poster.png` reduzido para 128x128 (`sips -z 128 128 mod/42/poster.png --out mod/42/icon.png`).
 
 ## Requisitos para regerar (fora do repositório)
 
@@ -46,7 +45,6 @@ Os arquivos do jogo são da The Indie Stone e não podem ser redistribuídos; no
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 $BLENDER -b -P art/blender/make_models.py   -- "$PWD"
 $BLENDER -b -P art/blender/make_tiles.py    -- "$PWD"
-$BLENDER -b -P art/blender/make_branding.py -- "$PWD"
 python3 scripts/gen_pegs.py          # depois de atualizar vanilla-ref com uma versão nova do jogo
 sh workshop/build_workshop.sh        # monta ~/Zomboid/Workshop/Homespun para o upload
 ```

@@ -22,7 +22,7 @@ function HS_BoneBuckleEnabled() return opt("BoneBuckle", true) end
 function HS_WoodenGambrelEnabled() return opt("WoodenGambrel", true) end
 
 local function recipe(id)
-    local r = getScriptManager():getCraftRecipe(id)
+    local r = getScriptManager():getCraftRecipe("Homespun." .. id)
     if not r then print("[Homespun] sandbox: receita nao encontrada " .. id) end
     return r
 end

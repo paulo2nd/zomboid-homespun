@@ -28,7 +28,7 @@ module Homespun
         time = 200,
         OnTest = RecipeCodeOnTest.openFire,
         Tooltip = Tooltip_Recipe_OpenFire,
-        Tags = AnySurfaceCraft,
+        Tags = InHandCraft,
         category = Cooking,
         xpAward = Cooking:5,
         inputs
@@ -413,7 +413,7 @@ module Homespun
         time = 300,
         OnTest = RecipeCodeOnTest.openFire,
         Tooltip = Tooltip_Recipe_OpenFire,
-        Tags = AnySurfaceCraft,
+        Tags = InHandCraft,
         category = Cooking,
         inputs
         {
@@ -456,7 +456,7 @@ module Homespun
         Tooltip = Tooltip_Recipe_OpenFire,
         SkillRequired = Tailoring:2,
         OnAddToMenu = HS_TreatedTwineEnabled,
-        Tags = AnySurfaceCraft,
+        Tags = InHandCraft,
         category = Tailoring,
         xpAward = Tailoring:5,
         inputs
