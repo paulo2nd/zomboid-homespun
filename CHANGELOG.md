@@ -2,6 +2,11 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.3.1
+
+### Fixes
+- Fixed two Lua errors on world load ("Duplicate Prop"): the pegs per branch and planks per log sandbox options broke the peg and log splitting recipes.
+
 ## v0.3.0
 
 ### Changes
@@ -12,7 +17,6 @@ All notable changes to Homespun: Pre-Industrial Survival.
 
 ### Fixes
 - Sandbox options for Homespun's own recipes now apply (pegs per branch, carving time, fat per tallow, planks per log, wedge and lever Carving level, glue per repair, recipes need learning). They were silently ignored.
-- Fixed two Lua errors on world load (pegs per branch and planks per log options).
 
 ## v0.2.0
 
