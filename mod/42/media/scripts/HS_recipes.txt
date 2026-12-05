@@ -453,11 +453,11 @@ module Homespun
         }
     }
 
-    /* Copia da MakeFishingNet trocando o arame. Mesmo pre-requisito da vanilla: revista FishingMag2 ou sozinha aos 6 de Fishing. */
+    /* Copia da MakeFishingNet trocando o arame. Tempo 260: 30% mais que os 200 anteriores (Paulo, 2026-12-05); vanilla 150. Mesmo pre-requisito da vanilla: revista FishingMag2 ou sozinha aos 6 de Fishing. */
     craftRecipe HS_MakeFishingNetTwine
     {
         timedAction = Knitting,
-        time = 260, /* 30% mais que os 200 anteriores (Paulo, 2026-12-05); vanilla 150 */
+        time = 260,
         NeedToBeLearn = true,
         AutoLearnAny = Fishing:6,
         OnAddToMenu = HS_TreatedTwineEnabled,
