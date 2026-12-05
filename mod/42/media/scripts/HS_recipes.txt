@@ -238,10 +238,10 @@ module Homespun
     /* Cabeca de maca sem ferramenta de metal (Paulo, 2026-12-02): mesma pericia da vanilla (Masonry 8),
        mas aceita marreta de pedra e martelos alem da clubhammer, e cinzel de pedra alem do de metal.
        Sai Base.StoneMaceHead, entao a montagem vanilla (AssembleStoneMace) faz a maca de 1 e de 2 maos.
-       Condicao: regra do jogo pela pericia, menos 30% (HS_StoneMaceHeadCondition, Paulo 2026-12-05). */
+       Condicao: regra do jogo pela pericia, menos 30% (HS_StoneMaceHeadCondition), e tempo 390 (vanilla 300 + 30%) (Paulo 2026-12-05). */
     craftRecipe HS_MakeStoneMaceHead
     {
-        time = 300,
+        time = 390,
         SkillRequired = Masonry:8,
         xpAward = Masonry:80,
         Tags = AnySurfaceCraft;CanBeDoneFromFloor,

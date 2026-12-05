@@ -5,7 +5,7 @@ All notable changes to Homespun: Pre-Industrial Survival.
 ## v0.3.1
 
 ### Changes
-- The handmade stone mace head comes out 30% more worn: condition still depends on Masonry like in the game, then loses 30% (a 100% roll becomes 70%).
+- The handmade stone mace head comes out 30% more worn: condition still depends on Masonry like in the game, then loses 30% (a 100% roll becomes 70%), and takes 30% longer to make. Same Masonry 8 as the game's own recipe.
 - The treated twine fishing net takes 30% longer to make.
 
 ### Fixes
