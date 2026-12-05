@@ -46,7 +46,7 @@ module Homespun
     {
         timedAction = CraftWeapon1H,
         time = 100,
-        Tags = AnySurfaceCraft,
+        Tags = InHandCraft,
         category = Miscellaneous,
         inputs
         {
@@ -158,7 +158,7 @@ module Homespun
     {
         timedAction = HS_SplitLog,
         time = 200,
-        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        Tags = InHandCraft;CanBeDoneFromFloor,
         category = Carpentry,
         xpAward = Woodwork:5,
         inputs
