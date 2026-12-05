@@ -237,7 +237,8 @@ module Homespun
 
     /* Cabeca de maca sem ferramenta de metal (Paulo, 2026-12-02): mesma pericia da vanilla (Masonry 8),
        mas aceita marreta de pedra e martelos alem da clubhammer, e cinzel de pedra alem do de metal.
-       Sai Base.StoneMaceHead, entao a montagem vanilla (AssembleStoneMace) faz a maca de 1 e de 2 maos. */
+       Sai Base.StoneMaceHead, entao a montagem vanilla (AssembleStoneMace) faz a maca de 1 e de 2 maos.
+       Condicao: regra do jogo pela pericia, menos 30% (HS_StoneMaceHeadCondition, Paulo 2026-12-05). */
     craftRecipe HS_MakeStoneMaceHead
     {
         time = 300,
@@ -246,7 +247,7 @@ module Homespun
         Tags = AnySurfaceCraft;CanBeDoneFromFloor,
         category = Masonry,
         timedAction = HammerStoneStanding,
-        OnCreate = RecipeCodeOnCreate.minorCondition,
+        OnCreate = HS_StoneMaceHeadCondition,
         inputs
         {
             item 1 [Base.FlatStone] flags[Prop2],
@@ -456,7 +457,7 @@ module Homespun
     craftRecipe HS_MakeFishingNetTwine
     {
         timedAction = Knitting,
-        time = 200,
+        time = 260, /* 30% mais que os 200 anteriores (Paulo, 2026-12-05); vanilla 150 */
         NeedToBeLearn = true,
         AutoLearnAny = Fishing:6,
         OnAddToMenu = HS_TreatedTwineEnabled,

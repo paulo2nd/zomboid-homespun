@@ -4,6 +4,10 @@ All notable changes to Homespun: Pre-Industrial Survival.
 
 ## v0.3.1
 
+### Changes
+- The handmade stone mace head comes out 30% more worn: condition still depends on Masonry like in the game, then loses 30% (a 100% roll becomes 70%).
+- The treated twine fishing net takes 30% longer to make.
+
 ### Fixes
 - Fixed two Lua errors on world load ("Duplicate Prop"): the pegs per branch and planks per log sandbox options broke the peg and log splitting recipes.
 - Splitting a log is now done crouched, hammering on the ground, instead of over an invisible table.
