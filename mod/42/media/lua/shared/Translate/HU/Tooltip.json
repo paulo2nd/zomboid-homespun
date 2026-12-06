@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Ás, szánt és tuskót irt, mint a kapa, de gyorsan eltörik és gyengén üt.",
     "Tooltip_HS_WoodenLever": "Leszedi a deszkákat a barikádokról. Ajtót nem feszít fel, és gyenge fegyver.",
     "Tooltip_HS_ClayBakingTray": "Sütemény sütéséhez. Használat előtt égesd ki a kemencében.",
-    "Tooltip_HS_ClayFryingPan": "Legfeljebb 3 hozzávalós pirításhoz. Nem fegyver."
+    "Tooltip_HS_ClayFryingPan": "Legfeljebb 3 hozzávalós pirításhoz. Nem fegyver.",
+    "Tooltip_HS_BoneShearingComb": "Lassan nyírja a birkát, fém nélkül. Állatgondozás 3 kell hozzá, és gyorsan kopik.",
+    "Tooltip_HS_ShearingCombSkill": "%1 3. szint szükséges."
 }

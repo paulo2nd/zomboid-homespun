@@ -26,7 +26,7 @@ Homespun fixes that. Every industrial item that locks you out of a proper wilder
 
 ![Tools and craft](https://i.postimg.cc/FRKGP3Rk/items-tools-craft.png)
 
-**Tools and craft.** Bone shears that count as scissors (tailoring unlocked). Hide glue for repairs. Tallow-treated twine to make a fishing net without wire. A stone mace head without metal tools.
+**Tools and craft.** Bone shears that count as scissors (tailoring unlocked). A sharpened bone comb to shear sheep without metal, slowly. Hide glue for repairs. Tallow-treated twine to make a fishing net without wire. A stone mace head without metal tools.
 
 ![No forge needed](https://i.postimg.cc/B6vNhH68/items-no-forge-needed.png)
 

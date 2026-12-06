@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Gräbt, pflügt und entfernt Baumstümpfe wie eine Gartenhacke, bricht aber schnell und trifft schwach.",
     "Tooltip_HS_WoodenLever": "Löst Bretter von Barrikaden. Kann keine Türen aufbrechen und ist eine schwache Waffe.",
     "Tooltip_HS_ClayBakingTray": "Zum Backen von Keksen. Vor Gebrauch im Brennofen brennen.",
-    "Tooltip_HS_ClayFryingPan": "Für Angebratenes mit bis zu 3 Zutaten. Keine Waffe."
+    "Tooltip_HS_ClayFryingPan": "Für Angebratenes mit bis zu 3 Zutaten. Keine Waffe.",
+    "Tooltip_HS_BoneShearingComb": "Schert Schafe langsam, ohne Metall. Benötigt Tierpflege 3 und nutzt sich schnell ab.",
+    "Tooltip_HS_ShearingCombSkill": "Benötigt %1 Stufe 3."
 }

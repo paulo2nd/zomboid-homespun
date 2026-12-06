@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "괭이처럼 땅을 파고 갈고 그루터기를 뽑지만 금방 부러지고 약하게 친다.",
     "Tooltip_HS_WoodenLever": "바리케이드의 판자를 떼어낸다. 문을 억지로 열지 못하며 무기로는 형편없다.",
     "Tooltip_HS_ClayBakingTray": "쿠키를 굽는 용도. 사용 전에 가마에서 구울 것.",
-    "Tooltip_HS_ClayFryingPan": "재료 3개까지의 볶음용. 무기가 아니다."
+    "Tooltip_HS_ClayFryingPan": "재료 3개까지의 볶음용. 무기가 아니다.",
+    "Tooltip_HS_BoneShearingComb": "금속 없이 양털을 천천히 깎는다. 동물 돌보기 3이 필요하고 빨리 닳는다.",
+    "Tooltip_HS_ShearingCombSkill": "%1 3레벨이 필요하다."
 }

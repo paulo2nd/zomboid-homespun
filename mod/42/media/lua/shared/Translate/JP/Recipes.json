@@ -40,5 +40,7 @@
     "HS_MakeOatmealCookieDoughClay": "オートミールクッキーの生地を作る (粘土)",
     "HS_MakeSugarCookieDoughClay": "シュガークッキーの生地を作る (粘土)",
     "HS_MakeShortbreadCookieDoughClay": "ショートブレッドクッキーの生地を作る (粘土)",
-    "HS_Get6CookiesClay": "クッキーを6個焼く (粘土)"
+    "HS_Get6CookiesClay": "クッキーを6個焼く (粘土)",
+    "HS_MakeBoneShearingCombHead": "骨の櫛の頭を彫る",
+    "HS_AssembleBoneShearingComb": "研いだ骨の櫛を組み立てる"
 }

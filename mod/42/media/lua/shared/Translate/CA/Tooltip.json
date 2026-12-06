@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Cava, llaura i arrenca socs com una aixada, però es trenca ràpid i colpeja fluix.",
     "Tooltip_HS_WoodenLever": "Treu les taules de les barricades. No força portes i és una mala arma.",
     "Tooltip_HS_ClayBakingTray": "Per coure galetes. Cou-la al forn abans de fer-la servir.",
-    "Tooltip_HS_ClayFryingPan": "Per a saltejats de fins a 3 ingredients. No és una arma."
+    "Tooltip_HS_ClayFryingPan": "Per a saltejats de fins a 3 ingredients. No és una arma.",
+    "Tooltip_HS_BoneShearingComb": "Esquila ovelles a poc a poc, sense metall. Requereix Cura d'animals 3 i es desgasta ràpid.",
+    "Tooltip_HS_ShearingCombSkill": "Requereix %1 nivell 3."
 }

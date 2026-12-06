@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "くわのように掘ったり耕したり切り株を抜いたりできるが、すぐ壊れて攻撃も弱い。",
     "Tooltip_HS_WoodenLever": "バリケードの板を外せる。ドアはこじ開けられず、武器としては弱い。",
     "Tooltip_HS_ClayBakingTray": "クッキーを焼くためのもの。使う前に窯で焼成すること。",
-    "Tooltip_HS_ClayFryingPan": "材料3つまでの炒め物用。武器ではない。"
+    "Tooltip_HS_ClayFryingPan": "材料3つまでの炒め物用。武器ではない。",
+    "Tooltip_HS_BoneShearingComb": "金属なしで羊の毛をゆっくり刈れる。動物の世話 3 が必要で、すぐに摩耗する。",
+    "Tooltip_HS_ShearingCombSkill": "%1 レベル3が必要。"
 }

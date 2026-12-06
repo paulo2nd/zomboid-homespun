@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "ขุด ไถ และถอนตอไม้ได้เหมือนจอบ แต่หักเร็วและตีเบา",
     "Tooltip_HS_WoodenLever": "แกะแผ่นไม้ออกจากเครื่องกีดขวาง งัดประตูไม่ได้และเป็นอาวุธที่แย่",
     "Tooltip_HS_ClayBakingTray": "สำหรับอบคุกกี้ ต้องเผาในเตาก่อนใช้",
-    "Tooltip_HS_ClayFryingPan": "สำหรับผัดไม่เกิน 3 อย่าง ไม่ใช่อาวุธ"
+    "Tooltip_HS_ClayFryingPan": "สำหรับผัดไม่เกิน 3 อย่าง ไม่ใช่อาวุธ",
+    "Tooltip_HS_BoneShearingComb": "ตัดขนแกะได้ช้าๆ โดยไม่ใช้โลหะ ต้องมีทักษะดูแลสัตว์ 3 และสึกเร็ว",
+    "Tooltip_HS_ShearingCombSkill": "ต้องมี %1 ระดับ 3"
 }

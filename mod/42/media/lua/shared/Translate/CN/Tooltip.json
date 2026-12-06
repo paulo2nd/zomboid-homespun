@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "能像锄头一样挖掘、翻地和清除树桩，但很快损坏且攻击很弱。",
     "Tooltip_HS_WoodenLever": "拆除路障上的木板。不能撬门，作为武器很差。",
     "Tooltip_HS_ClayBakingTray": "用来烤饼干。使用前先在窑里烧制。",
-    "Tooltip_HS_ClayFryingPan": "可炒最多3种食材。不是武器。"
+    "Tooltip_HS_ClayFryingPan": "可炒最多3种食材。不是武器。",
+    "Tooltip_HS_BoneShearingComb": "不用金属也能慢慢剪羊毛。需要动物照料 3 级，磨损很快。",
+    "Tooltip_HS_ShearingCombSkill": "需要%1 3 级。"
 }

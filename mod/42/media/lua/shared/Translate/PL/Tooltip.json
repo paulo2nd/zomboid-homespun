@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Kopie, orze i usuwa pniaki jak motyka, ale szybko się psuje i słabo uderza.",
     "Tooltip_HS_WoodenLever": "Zdejmuje deski z barykad. Nie wyważa drzwi i jest słabą bronią.",
     "Tooltip_HS_ClayBakingTray": "Do pieczenia ciastek. Przed użyciem wypal w piecu.",
-    "Tooltip_HS_ClayFryingPan": "Do smażenia do 3 składników. To nie broń."
+    "Tooltip_HS_ClayFryingPan": "Do smażenia do 3 składników. To nie broń.",
+    "Tooltip_HS_BoneShearingComb": "Powoli strzyże owce, bez metalu. Wymaga Opieki nad zwierzętami 3 i szybko się zużywa.",
+    "Tooltip_HS_ShearingCombSkill": "Wymaga %1 na poziomie 3."
 }

@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Kaivaa, kyntää ja poistaa kantoja kuin kuokka, mutta hajoaa nopeasti ja lyö heikosti.",
     "Tooltip_HS_WoodenLever": "Irrottaa laudat barrikadeista. Ei murra ovia ja on huono ase.",
     "Tooltip_HS_ClayBakingTray": "Pikkuleipien paistamiseen. Polta uunissa ennen käyttöä.",
-    "Tooltip_HS_ClayFryingPan": "Wokkiin enintään 3 ainesosaa. Ei ase."
+    "Tooltip_HS_ClayFryingPan": "Wokkiin enintään 3 ainesosaa. Ei ase.",
+    "Tooltip_HS_BoneShearingComb": "Keritsee lampaita hitaasti ilman metallia. Vaatii Eläintenhoito 3 ja kuluu nopeasti.",
+    "Tooltip_HS_ShearingCombSkill": "Vaatii %1 tason 3."
 }

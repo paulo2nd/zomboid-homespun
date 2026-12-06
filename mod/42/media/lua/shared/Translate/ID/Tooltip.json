@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Menggali, membajak, dan mencabut tunggul seperti cangkul, tapi cepat patah dan pukulannya lemah.",
     "Tooltip_HS_WoodenLever": "Melepas papan dari barikade. Tidak bisa membongkar pintu dan senjata yang buruk.",
     "Tooltip_HS_ClayBakingTray": "Untuk memanggang kue kering. Bakar di tungku sebelum dipakai.",
-    "Tooltip_HS_ClayFryingPan": "Untuk tumisan hingga 3 bahan. Bukan senjata."
+    "Tooltip_HS_ClayFryingPan": "Untuk tumisan hingga 3 bahan. Bukan senjata.",
+    "Tooltip_HS_BoneShearingComb": "Mencukur domba dengan lambat, tanpa logam. Butuh Perawatan Hewan 3 dan cepat aus.",
+    "Tooltip_HS_ShearingCombSkill": "Butuh %1 level 3."
 }

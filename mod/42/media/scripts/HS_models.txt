@@ -204,6 +204,20 @@ module Homespun
         scale = 1.0,
     }
 
+    model HS_BoneShearingComb
+    {
+        mesh = WorldItems/HS_BoneShearingComb,
+        texture = WorldItems/HS_BoneShearingComb,
+        scale = 1.0,
+    }
+
+    model HS_BoneShearingCombHead
+    {
+        mesh = WorldItems/HS_BoneShearingCombHead,
+        texture = WorldItems/HS_BoneShearingCombHead,
+        scale = 1.0,
+    }
+
     model HS_TreatedTwine
     {
         mesh = WorldItems/Twine,

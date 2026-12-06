@@ -170,6 +170,38 @@ module Homespun
         Tags = base:scissors;base:repairwithglue,
     }
 
+    /* Pente de osso afiado para tosquia (Paulo, 2026-12-06): base:shear faz o jogo oferecer "Tosquiar" sozinho.
+       Mais fraco que a tesoura de tosquia de metal (condicao 10, perde 1 a cada 25 porcoes de la em media):
+       condicao 5 e perde 1 a cada 5 porcoes. A perda e a trava de item quebrado sao do proprio jogo
+       (IsoAnimal.shearAnimal usa ConditionLowerStandard). Tempo 2,5x e trava de Cuidado com Animais 3:
+       lua/shared/HS_ShearingComb.lua e lua/client/HS_ShearingCombMenu.lua.
+       Feito em duas etapas, como as armas do jogo: cabeca entalhada (HS_BoneShearingCombHead) e montagem com
+       SmallHandle e amarracao (HS_AssembleBoneShearingComb), herdando a condicao da cabeca. */
+    item HS_BoneShearingCombHead
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.4,
+        Icon = HS_BoneShearingCombHead,
+        ConditionMax = 5,
+        StaticModel = Homespun.HS_BoneShearingCombHead,
+        WorldStaticModel = Homespun.HS_BoneShearingCombHead,
+    }
+
+    item HS_BoneShearingComb
+    {
+        DisplayCategory = Tool,
+        ItemType = base:normal,
+        Weight = 0.5,
+        Icon = HS_BoneShearingComb,
+        Tooltip = Tooltip_HS_BoneShearingComb,
+        ConditionMax = 5,
+        ConditionLowerStandard = 5.0,
+        StaticModel = Homespun.HS_BoneShearingComb,
+        WorldStaticModel = Homespun.HS_BoneShearingComb,
+        Tags = base:shear;base:showcondition,
+    }
+
     item HS_ClayCookingPotUnfired
     {
         DisplayCategory = Material,

@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Creuse, laboure et arrache les souches comme une houe, mais casse vite et frappe faiblement.",
     "Tooltip_HS_WoodenLever": "Retire les planches des barricades. Ne force pas les portes et c'est une piètre arme.",
     "Tooltip_HS_ClayBakingTray": "Pour cuire des biscuits. À cuire au four avant usage.",
-    "Tooltip_HS_ClayFryingPan": "Pour un sauté de 3 ingrédients maximum. Ce n'est pas une arme."
+    "Tooltip_HS_ClayFryingPan": "Pour un sauté de 3 ingrédients maximum. Ce n'est pas une arme.",
+    "Tooltip_HS_BoneShearingComb": "Tond les moutons lentement, sans métal. Requiert Soins aux animaux 3 et s'use vite.",
+    "Tooltip_HS_ShearingCombSkill": "Requiert %1 niveau 3."
 }

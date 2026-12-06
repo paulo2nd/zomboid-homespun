@@ -40,5 +40,7 @@
     "HS_MakeOatmealCookieDoughClay": "เตรียมคุกกี้ข้าวโอ๊ต (ดิน)",
     "HS_MakeSugarCookieDoughClay": "เตรียมคุกกี้น้ำตาล (ดิน)",
     "HS_MakeShortbreadCookieDoughClay": "เตรียมคุกกี้ชอร์ตเบรด (ดิน)",
-    "HS_Get6CookiesClay": "แบ่งคุกกี้ 6 ชิ้น (ดิน)"
+    "HS_Get6CookiesClay": "แบ่งคุกกี้ 6 ชิ้น (ดิน)",
+    "HS_MakeBoneShearingCombHead": "แกะสลักหัวหวีกระดูก",
+    "HS_AssembleBoneShearingComb": "ประกอบหวีกระดูกลับคม"
 }

@@ -603,6 +603,35 @@ def wooden_lever_hand():
     return to_hand(wooden_lever(), 0.12)
 
 
+# --- pente de osso afiado para tosquia: placa larga de osso (escapula) com dentes longos afiados,
+#     cabo de madeira amarrado com couro no dorso. Grande, para abrir o velo, nao pente de cabelo ---
+def bone_shearing_comb(head=False):
+    """head=True: so a placa de osso com os dentes (HS_BoneShearingCombHead), sem cabo nem amarracao."""
+    bm, lay = new_bm()
+    W, T = 0.085, 0.009                       # meia largura e espessura da placa
+    spine = [(-W, 0.0), (-W + 0.006, -0.008), (W - 0.006, -0.008), (W, 0.0), (W - 0.01, 0.03),
+             (0.03, 0.042), (-0.03, 0.042), (-W + 0.01, 0.03)]
+    v = slab(bm, lay, spine, 0.0, T, 1, 1, smooth=True)
+    jitter(v, 0.0015, 7, axes=(0, 1))
+    n = 9
+    for k in range(n):                        # dentes afinando ate a ponta, levemente desencontrados
+        x = -W + 0.012 + k * (2 * W - 0.024) / (n - 1)
+        L = 0.068 + (0.006 if k % 2 else 0.0) - abs(k - (n - 1) / 2) * 0.003
+        w = 0.0062
+        tooth = [(x - w, -0.006), (x + w, -0.006), (x + 0.0012, -L), (x - 0.0012, -L)]
+        tv = slab(bm, lay, tooth, 0.0012, T - 0.0012, 2, 2)
+        for tvv in tv:                        # ponta mais fina tambem na espessura
+            if tvv.co.y < -L + 0.001:
+                tvv.co.z = T / 2 + (tvv.co.z - T / 2) * 0.35
+    if head:
+        return finish(bm)
+    tube(bm, lay, [(0, 0.03, T + 0.008), (0, 0.075, T + 0.011), (0, 0.13, T + 0.012)],
+         [0.011, 0.0105, 0.0095], 6, 0, (0, 0))                     # cabo (SmallHandle)
+    tube(bm, lay, [(0, 0.022, T + 0.007), (0, 0.032, T + 0.006), (0, 0.044, T + 0.006), (0, 0.056, T + 0.008)],
+         [0.0135, 0.0155, 0.0155, 0.013], 8, 3, (3, 3))             # tira de couro enrolada na juncao
+    return finish(bm)
+
+
 # (mesh, funcao) e (item, mesh, paleta). Variantes do mesmo mesh so trocam textura.
 MESHES = {
     "HS_WoodenWedge": wedge, "HS_RoughPlank": rough_plank, "HS_TallowTorch": torch,
@@ -618,6 +647,7 @@ MESHES = {
     "HS_StoneHoe": stone_hoe, "HS_StoneHoe_Hand": stone_hoe_hand,
     "HS_ClayBakingTray": clay_baking_tray, "HS_ClayFryingPan": clay_frying_pan,
     "HS_WoodenLever": wooden_lever, "HS_WoodenLever_Hand": wooden_lever_hand,
+    "HS_BoneShearingComb": bone_shearing_comb, "HS_BoneShearingCombHead": lambda: bone_shearing_comb(True),
 }
 # Modelos de mao: (model, mesh, textura, scale). Sem Prop1 (a malha ja esta no espaco do osso, como as armas);
 # Prop2 copiado do model Plank em vanilla-ref/scripts/generated/models_weapons.txt.
@@ -694,6 +724,11 @@ ITEMS = [
     ("HS_WoodenLever", "HS_WoodenLever", {0: ("rings", (0.5, 0.36, 0.22)), 1: ("grain", (0.5, 0.35, 0.21)),
                                           2: ("grain", (0.62, 0.47, 0.3)), 3: WOOD}),
     ("HS_HideGlue", "HS_HideGlue", {0: BARK, 1: WOOD, 2: END, 3: ("noise", (0.6, 0.38, 0.12))}),
+    ("HS_BoneShearingComb", "HS_BoneShearingComb", {0: WOOD, 1: ("lumps", (0.88, 0.83, 0.7)),
+                                                    2: ("noise", (0.93, 0.9, 0.8)),
+                                                    3: ("wrap", (0.42, 0.26, 0.15))}),  # tira de couro enrolada
+    ("HS_BoneShearingCombHead", "HS_BoneShearingCombHead", {0: WOOD, 1: ("lumps", (0.88, 0.83, 0.7)),
+                                                            2: ("noise", (0.93, 0.9, 0.8)), 3: WOOD}),
 ]
 
 # Itens que usam a MALHA VANILLA (chamada pelo nome, nao distribuimos a malha) com textura vanilla recolorida.

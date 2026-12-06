@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Kope, orá a odstraňuje pařezy jako motyka, ale rychle se láme a slabě udeří.",
     "Tooltip_HS_WoodenLever": "Sundává prkna z barikád. Neotvírá dveře násilím a je to slabá zbraň.",
     "Tooltip_HS_ClayBakingTray": "Na pečení sušenek. Před použitím vypálit v peci.",
-    "Tooltip_HS_ClayFryingPan": "Na restování až 3 přísad. Není to zbraň."
+    "Tooltip_HS_ClayFryingPan": "Na restování až 3 přísad. Není to zbraň.",
+    "Tooltip_HS_BoneShearingComb": "Pomalu stříhá ovce bez kovu. Vyžaduje Péči o zvířata 3 a rychle se opotřebí.",
+    "Tooltip_HS_ShearingCombSkill": "Vyžaduje %1 na úrovni 3."
 }

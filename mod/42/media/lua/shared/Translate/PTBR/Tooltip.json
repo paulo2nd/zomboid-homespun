@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Cava, ara e arranca tocos como a enxada, mas quebra rápido e bate fraco.",
     "Tooltip_HS_WoodenLever": "Tira as tábuas das barricadas. Não força portas e é uma arma ruim.",
     "Tooltip_HS_ClayBakingTray": "Assa biscoitos. Queime no forno antes de usar.",
-    "Tooltip_HS_ClayFryingPan": "Faz refogado com até 3 ingredientes. Não é arma."
+    "Tooltip_HS_ClayFryingPan": "Faz refogado com até 3 ingredientes. Não é arma.",
+    "Tooltip_HS_BoneShearingComb": "Tosquia ovelhas devagar, sem metal. Exige Cuidado com Animais 3 e gasta rápido.",
+    "Tooltip_HS_ShearingCombSkill": "Exige %1 nível 3."
 }

@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Digs, plows and pulls stumps like a garden hoe, but breaks quickly and hits weakly.",
     "Tooltip_HS_WoodenLever": "Pulls planks off barricades. Can't force doors and is a poor weapon.",
     "Tooltip_HS_ClayBakingTray": "Bakes cookies. Fire it in a kiln before use.",
-    "Tooltip_HS_ClayFryingPan": "Holds a stir-fry of up to 3 ingredients. Not a weapon."
+    "Tooltip_HS_ClayFryingPan": "Holds a stir-fry of up to 3 ingredients. Not a weapon.",
+    "Tooltip_HS_BoneShearingComb": "Shears sheep slowly, without metal. Needs Animal Care 3 and wears out fast.",
+    "Tooltip_HS_ShearingCombSkill": "Needs %1 level 3."
 }

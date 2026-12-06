@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Sapă, ară și scoate cioturi ca o sapă, dar se rupe repede și lovește slab.",
     "Tooltip_HS_WoodenLever": "Scoate scândurile de pe baricade. Nu forțează ușile și e o armă slabă.",
     "Tooltip_HS_ClayBakingTray": "Pentru copt biscuiți. Arde-o în cuptor înainte de folosire.",
-    "Tooltip_HS_ClayFryingPan": "Pentru sotat cu până la 3 ingrediente. Nu e o armă."
+    "Tooltip_HS_ClayFryingPan": "Pentru sotat cu până la 3 ingrediente. Nu e o armă.",
+    "Tooltip_HS_BoneShearingComb": "Tunde oile încet, fără metal. Necesită Îngrijirea animalelor 3 și se uzează repede.",
+    "Tooltip_HS_ShearingCombSkill": "Necesită %1 nivelul 3."
 }

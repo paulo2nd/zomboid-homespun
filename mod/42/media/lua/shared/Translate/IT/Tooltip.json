@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Scava, ara e toglie i ceppi come una zappa, ma si rompe presto e colpisce debolmente.",
     "Tooltip_HS_WoodenLever": "Toglie le assi dalle barricate. Non forza le porte ed è un'arma scarsa.",
     "Tooltip_HS_ClayBakingTray": "Per cuocere biscotti. Cuocila nella fornace prima dell'uso.",
-    "Tooltip_HS_ClayFryingPan": "Per saltati fino a 3 ingredienti. Non è un'arma."
+    "Tooltip_HS_ClayFryingPan": "Per saltati fino a 3 ingredienti. Non è un'arma.",
+    "Tooltip_HS_BoneShearingComb": "Tosa le pecore lentamente, senza metallo. Richiede Cura degli animali 3 e si consuma in fretta.",
+    "Tooltip_HS_ShearingCombSkill": "Richiede %1 livello 3."
 }

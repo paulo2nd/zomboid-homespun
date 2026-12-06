@@ -235,6 +235,50 @@ module Homespun
         }
     }
 
+    /* Pente de osso afiado para tosquia (Paulo, 2026-12-06), em duas etapas como as armas do jogo:
+       1) cabeca: Entalhe 4 (osso e entalhe, nao lascamento), osso grande ou comum, faca ou pedra lascada afiada
+          (base:sharpknife inclui a pedra de silex lascada);
+       2) montagem: baseada na MakeCrudeKnife vanilla (SmallHandle), mas amarrado so com tira de couro (Paulo), herdando a
+          condicao da cabeca. */
+    craftRecipe HS_MakeBoneShearingCombHead
+    {
+        time = 250,
+        SkillRequired = Carving:4,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeBone,
+        xpAward = Carving:20,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.LargeAnimalBone;Base.AnimalBone] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_BoneShearingCombHead,
+        }
+    }
+
+    craftRecipe HS_AssembleBoneShearingComb
+    {
+        time = 150,
+        category = Assembly,
+        Tags = InHandCraft,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:5,
+        SkillRequired = Maintenance:1,
+        inputs
+        {
+            item 1 [Homespun.HS_BoneShearingCombHead] flags[InheritCondition],
+            item 1 [Base.SmallHandle],
+            item 1 [Base.LeatherStrips],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_BoneShearingComb,
+        }
+    }
+
     /* Cabeca de maca sem ferramenta de metal (Paulo, 2026-12-02): mesma pericia da vanilla (Masonry 8),
        mas aceita marreta de pedra e martelos alem da clubhammer, e cinzel de pedra alem do de metal.
        Sai Base.StoneMaceHead, entao a montagem vanilla (AssembleStoneMace) faz a maca de 1 e de 2 maos.
@@ -617,7 +661,7 @@ module Homespun
         SkillRequired = FlintKnapping:3,
         Tags = AnySurfaceCraft;CanBeDoneFromFloor,
         timedAction = HammerStoneStanding,
-        xpAward = FlintKnapping:20,
+        xpAward = Carving:20,
         category = Knapping,
         inputs
         {

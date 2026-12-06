@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Çapa gibi kazar, toprağı sürer ve kütük söker, ama çabuk kırılır ve zayıf vurur.",
     "Tooltip_HS_WoodenLever": "Barikatlardan tahtaları söker. Kapıları zorlayamaz ve kötü bir silahtır.",
     "Tooltip_HS_ClayBakingTray": "Kurabiye pişirmek için. Kullanmadan önce fırında pişirin.",
-    "Tooltip_HS_ClayFryingPan": "En fazla 3 malzemeli sote için. Silah değildir."
+    "Tooltip_HS_ClayFryingPan": "En fazla 3 malzemeli sote için. Silah değildir.",
+    "Tooltip_HS_BoneShearingComb": "Koyunları metal olmadan yavaşça kırkar. Hayvan Bakımı 3 gerekir ve çabuk aşınır.",
+    "Tooltip_HS_ShearingCombSkill": "%1 seviye 3 gerekir."
 }

@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Cava, ara y arranca tocones como una azada, pero se rompe rápido y golpea flojo.",
     "Tooltip_HS_WoodenLever": "Quita las tablas de las barricadas. No fuerza puertas y es un arma mala.",
     "Tooltip_HS_ClayBakingTray": "Para hornear galletas. Cuécela en el horno antes de usarla.",
-    "Tooltip_HS_ClayFryingPan": "Para salteados de hasta 3 ingredientes. No es un arma."
+    "Tooltip_HS_ClayFryingPan": "Para salteados de hasta 3 ingredientes. No es un arma.",
+    "Tooltip_HS_BoneShearingComb": "Esquila ovejas despacio, sin metal. Requiere Cuidado de animales 3 y se desgasta rápido.",
+    "Tooltip_HS_ShearingCombSkill": "Requiere %1 nivel 3."
 }

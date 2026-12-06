@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Graver, pløjer og fjerner stubbe som en hakke, men går hurtigt i stykker og slår svagt.",
     "Tooltip_HS_WoodenLever": "Fjerner planker fra barrikader. Kan ikke bryde døre op og er et dårligt våben.",
     "Tooltip_HS_ClayBakingTray": "Til at bage småkager. Brænd den i ovnen før brug.",
-    "Tooltip_HS_ClayFryingPan": "Til wokretter med op til 3 ingredienser. Ikke et våben."
+    "Tooltip_HS_ClayFryingPan": "Til wokretter med op til 3 ingredienser. Ikke et våben.",
+    "Tooltip_HS_BoneShearingComb": "Klipper får langsomt, uden metal. Kræver Dyrepasning 3 og slides hurtigt.",
+    "Tooltip_HS_ShearingCombSkill": "Kræver %1 niveau 3."
 }

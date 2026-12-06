@@ -7,6 +7,9 @@ All notable changes to Homespun: Pre-Industrial Survival.
 ### Changes
 - Bone shears no longer shear sheep, like the game's own scissors.
 
+### New
+- Sharpened bone comb: shears sheep without metal. Carve the head from an animal bone (Carving 4, knife or sharp stone), then assemble it with a small handle and leather strips. Shearing takes 2.5x longer than with metal shears, needs Animal Care 3, and the comb wears out fast (5 condition).
+
 ## v0.3.2
 
 ### Fixes

@@ -19,5 +19,7 @@
     "Tooltip_HS_StoneHoe": "Graaft, ploegt en verwijdert stronken zoals een schoffel, maar breekt snel en slaat zwak.",
     "Tooltip_HS_WoodenLever": "Haalt planken van barricades. Forceert geen deuren en is een slecht wapen.",
     "Tooltip_HS_ClayBakingTray": "Om koekjes te bakken. Bak hem eerst in de oven.",
-    "Tooltip_HS_ClayFryingPan": "Voor roerbakken met maximaal 3 ingrediënten. Geen wapen."
+    "Tooltip_HS_ClayFryingPan": "Voor roerbakken met maximaal 3 ingrediënten. Geen wapen.",
+    "Tooltip_HS_BoneShearingComb": "Scheert schapen langzaam, zonder metaal. Vereist Dierverzorging 3 en slijt snel.",
+    "Tooltip_HS_ShearingCombSkill": "Vereist %1 niveau 3."
 }
