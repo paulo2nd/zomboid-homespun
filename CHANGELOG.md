@@ -2,6 +2,11 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.3.2
+
+### Fixes
+- Making a stone mace head now uses up the flat stone, and crafting several in a row no longer stops after the first one.
+
 ## v0.3.1
 
 ### Changes
