@@ -2,6 +2,11 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.3.3
+
+### Changes
+- Bone shears no longer shear sheep, like the game's own scissors.
+
 ## v0.3.2
 
 ### Fixes

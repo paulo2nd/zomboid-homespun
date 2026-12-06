@@ -154,7 +154,8 @@ module Homespun
     /* ---- Lote 3: ferramentas e cozinha (fichas 01-05) ---- */
 
     /* Tesoura de osso: na tag base:scissors, vale nos 44 slots so-tesoura sem editar receita.
-       Mais fraca: 5 de condicao contra 10 da tesoura de metal; reparo so com cola. */
+       Mais fraca: 5 de condicao contra 10 da tesoura de metal; reparo so com cola.
+       Sem base:shear (Paulo, 2026-12-06): a tesoura de metal do jogo tambem nao tosquia. */
     item HS_BoneShears
     {
         DisplayCategory = Tool,
@@ -166,7 +167,7 @@ module Homespun
         ConditionLowerChanceOneIn = 1,
         StaticModel = Homespun.HS_BoneShears,
         WorldStaticModel = Homespun.HS_BoneShears,
-        Tags = base:scissors;base:shear;base:repairwithglue,
+        Tags = base:scissors;base:repairwithglue,
     }
 
     item HS_ClayCookingPotUnfired

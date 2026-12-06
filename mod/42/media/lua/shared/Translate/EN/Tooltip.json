@@ -2,7 +2,7 @@
     "Tooltip_HS_WoodenPeg": "Carved wooden fastener. Accepted instead of nails in simple wooden builds (level 1 carpentry). Nails still work.",
     "Tooltip_HS_TallowTorch": "Burns tallow. Only works lit and held in hand: it goes out when unequipped. Lights fires like a lighter (campfires, forges, kilns). Cannot be refuelled; make a new one.",
     "Tooltip_HS_DoorParts": "Replaces the metal part in the level 1 wooden door and the wooden fence gate. A door built with the wooden pull has no key.",
-    "Tooltip_HS_BoneShears": "Cuts cloth and leather like scissors and shears sheep, but wears out fast. Repair with glue.",
+    "Tooltip_HS_BoneShears": "Cuts cloth and leather like scissors, but wears out fast. Repair with glue.",
     "Tooltip_HS_Tallow": "Rendered animal fat. Used for torches, candles, sealed lids, treated twine and leather canteens.",
     "Tooltip_HS_AnimalFat": "Raw fat from butchering. Render it into tallow next to an open fire. Spoils like meat.",
     "Tooltip_HS_WoodenWedge": "Hammered with a maul to split logs. Wears out quickly.",
