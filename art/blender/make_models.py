@@ -685,14 +685,14 @@ def clay_oil_lamp(lit=False):
 
 
 # --- conserva na gordura: pote de vidro com legumes, camada branca de sebo e tampa de madeira ---
-LAMP_HAND_YAW = 0  # giro (graus, em torno do eixo vertical) para apontar o bico para a frente; ajustar no teste
+LAMP_HAND_YAW = 180  # teste 2026-12-07: com 0 o bico ficava para tras; giro (graus, em torno do eixo vertical) para apontar o bico para a frente; ajustar no teste
 
 
 def clay_oil_lamp_hand(lit=False):
     """Lamparina para a mao, na pose da tocha (HoldingUmbrella, braco dobrado a 90 graus):
     mesma malha em pe, origem na alca (onde a mao segura), attachment Prop2 igual ao da tocha."""
     bm = clay_oil_lamp(lit)
-    bmesh.ops.translate(bm, verts=bm.verts[:], vec=(0.06, 0, -0.019))
+    bmesh.ops.translate(bm, verts=bm.verts[:], vec=(0.06, 0, -0.005))  # alca na mao, corpo acima da pegada
     bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0),
                      matrix=Matrix.Rotation(math.radians(LAMP_HAND_YAW), 3, "Z"))
     return bm
