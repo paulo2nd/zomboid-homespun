@@ -13,7 +13,7 @@ module Base
         Icon = MagazineFarming5,
         BoredomChange = -20,
         StressChange = -15,
-        LearnedRecipes = MakeJar;HS_MakeJarSealed;HS_MakeConfitJar,
+        LearnedRecipes = MakeJar;HS_MakeConfitJar,
         StaticModel = Magazine,
         WorldStaticModel = MagazineFarming5,
         Tags = base:magazine,

@@ -632,6 +632,72 @@ def bone_shearing_comb(head=False):
     return finish(bm)
 
 
+# ===== v0.4 (2026-12-07): tenaz reforcada, lamparina de barro, conserva na gordura =====
+
+def flame(bm, lay, base, h, w, reg=0):
+    """Chama de icosaedro esticado em Z, afinando e tombando de leve na ponta."""
+    fl = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)["verts"]
+    for v in fl:
+        x, y, z = v.co
+        t = (z + 1) / 2
+        r = w * (1 - 0.8 * t ** 1.3)
+        v.co = (base[0] + x * r + 0.15 * w * t * t, base[1] + y * r, base[2] + t * h)
+    for f in {f for v in fl for f in v.link_faces}:
+        f[lay] = reg
+        f.smooth = True
+
+
+# --- tenaz reforcada: dois bracos de galho entalhados, cruzados numa cavilha, pivo amarrado com couro ---
+def reinforced_tongs():
+    bm, lay = new_bm()
+    for s_ in (-1, 1):
+        rings = tube(bm, lay, [(0.0, 0.03 * s_, 0.012), (0.12, 0.022 * s_, 0.012 + 0.002 * s_),
+                               (0.2, 0.0, 0.012 + 0.005 * s_), (0.27, -0.013 * s_, 0.012 + 0.003 * s_),
+                               (0.33, -0.012 * s_, 0.012)], [0.008, 0.0085, 0.009, 0.007, 0.005], 6, 1, (2, 2))
+        for f in {f for v in rings[-1] for f in v.link_faces if len(f.verts) == 4}:
+            f[lay] = 2  # ponta da boca chamuscada
+        for f in {f for v in rings[0] for f in v.link_faces if len(f.verts) == 4}:
+            f[lay] = 0  # cabo com casca
+    tube(bm, lay, [(0.2, 0, -0.004), (0.2, 0, 0.012), (0.2, 0, 0.028)], [0.004, 0.0042, 0.0048], 6, 2, (2, 2))  # cavilha
+    tube(bm, lay, [(0.172, 0, 0.012), (0.186, 0, 0.012), (0.2, 0, 0.012)], [0.016, 0.018, 0.016], 8, 3, (3, 3))
+    return finish(bm)
+
+
+# --- lamparina de barro (candeia): tigelinha com bico de pavio e alca; a acesa tem chama no bico ---
+def clay_oil_lamp(lit=False):
+    bm, lay = new_bm()
+    rings = lathe(bm, lay, [(0, 0), (0.028, 0), (0.04, 0.011), (0.045, 0.024), (0.041, 0.028), (0.036, 0.019),
+                            (0.025, 0.01), (0, 0.009)], [1, 1, 1, 1, 2, 2, 2], n=10)
+    for r in rings[2:6]:  # puxa o bico para a frente (+X)
+        for v in r:
+            a = math.atan2(v.co.y, v.co.x)
+            if abs(a) < 0.7:
+                k = 1 - abs(a) / 0.7
+                v.co.x *= 1 + 0.55 * k
+                v.co.y *= 1 - 0.45 * k
+    lathe(bm, lay, [(0, 0.018), (0.038, 0.018)], [3], n=10)  # sebo/oleo
+    tube(bm, lay, [(-0.04, 0, 0.022), (-0.056, 0, 0.03), (-0.063, 0, 0.018), (-0.05, 0, 0.008)],
+         0.0045, 6, 1, (1, 1))  # alca
+    tube(bm, lay, [(0.045, 0, 0.02), (0.062, 0, 0.026), (0.07, 0, 0.033)], 0.003, 4, 3, (None, 3))  # pavio
+    if lit:
+        flame(bm, lay, (0.07, 0, 0.03), 0.045, 0.009)
+    return finish(bm)
+
+
+# --- conserva na gordura: pote de vidro com legumes, camada branca de sebo e tampa de madeira ---
+def confit_jar(open_=False):
+    bm, lay = new_bm()
+    if open_:  # sem tampa nem sebo: boca aberta mostrando os legumes
+        lathe(bm, lay, [(0, 0), (0.034, 0), (0.038, 0.008), (0.038, 0.08), (0.034, 0.094), (0.03, 0.104),
+                        (0.03, 0.112), (0.026, 0.112), (0.026, 0.1), (0.033, 0.082), (0, 0.082)],
+              [2, 1, 1, 2, 2, 2, 2, 2, 2, 1], n=10)
+    else:
+        lathe(bm, lay, [(0, 0), (0.034, 0), (0.038, 0.008), (0.038, 0.07), (0.038, 0.084), (0.034, 0.094),
+                        (0.03, 0.104), (0.03, 0.11), (0.035, 0.111), (0.036, 0.12), (0.03, 0.124), (0, 0.125)],
+              [2, 1, 1, 3, 2, 2, 2, 0, 0, 0, 0], n=10)
+    return finish(bm)
+
+
 # (mesh, funcao) e (item, mesh, paleta). Variantes do mesmo mesh so trocam textura.
 MESHES = {
     "HS_WoodenWedge": wedge, "HS_RoughPlank": rough_plank, "HS_TallowTorch": torch,
@@ -648,6 +714,9 @@ MESHES = {
     "HS_ClayBakingTray": clay_baking_tray, "HS_ClayFryingPan": clay_frying_pan,
     "HS_WoodenLever": wooden_lever, "HS_WoodenLever_Hand": wooden_lever_hand,
     "HS_BoneShearingComb": bone_shearing_comb, "HS_BoneShearingCombHead": lambda: bone_shearing_comb(True),
+    "HS_ReinforcedWoodenTongs": reinforced_tongs,
+    "HS_ClayOilLamp": clay_oil_lamp, "HS_ClayOilLampLit": lambda: clay_oil_lamp(True),
+    "HS_ConfitJar": confit_jar, "HS_ConfitJar_Open": lambda: confit_jar(True),
 }
 # Modelos de mao: (model, mesh, textura, scale). Sem Prop1 (a malha ja esta no espaco do osso, como as armas);
 # Prop2 copiado do model Plank em vanilla-ref/scripts/generated/models_weapons.txt.
@@ -729,6 +798,14 @@ ITEMS = [
                                                     3: ("wrap", (0.42, 0.26, 0.15))}),  # tira de couro enrolada
     ("HS_BoneShearingCombHead", "HS_BoneShearingCombHead", {0: WOOD, 1: ("lumps", (0.88, 0.83, 0.7)),
                                                             2: ("noise", (0.93, 0.9, 0.8)), 3: WOOD}),
+    ("HS_ReinforcedWoodenTongs", "HS_ReinforcedWoodenTongs", {0: BARK, 1: ("grain", (0.72, 0.58, 0.38)),
+                                                              2: ("noise", (0.14, 0.1, 0.08)),
+                                                              3: ("wrap", (0.42, 0.26, 0.15))}),
+    ("HS_ClayOilLampUnfired", "HS_ClayOilLamp", {0: ("glow", (1.0, 0.65, 0.2)), 1: CLAY_RAW, 2: ("noise", (0.6, 0.53, 0.44)), 3: ("noise", (0.6, 0.53, 0.44))}),  # crua: sem sebo
+    ("HS_ClayOilLamp", "HS_ClayOilLamp", {0: ("glow", (1.0, 0.65, 0.2)), 1: CLAY_FIRED, 2: ("noise", (0.45, 0.24, 0.15)), 3: ("lumps", (0.6, 0.45, 0.2))}),  # sebo derretido e pavio
+    ("HS_ClayOilLampLit", "HS_ClayOilLampLit", {0: ("glow", (1.0, 0.65, 0.2)), 1: CLAY_FIRED, 2: ("noise", (0.45, 0.24, 0.15)), 3: ("lumps", (0.6, 0.45, 0.2))}),  # sebo derretido e pavio
+    ("HS_ConfitJar", "HS_ConfitJar", {0: ("grain", (0.58, 0.43, 0.27)), 1: ("lumps", (0.62, 0.5, 0.25)), 2: ("noise", (0.42, 0.5, 0.42)), 3: ("lumps", (0.93, 0.9, 0.8))}),
+    ("HS_ConfitJar_Open", "HS_ConfitJar_Open", {0: ("grain", (0.58, 0.43, 0.27)), 1: ("lumps", (0.62, 0.5, 0.25)), 2: ("noise", (0.42, 0.5, 0.42)), 3: ("lumps", (0.93, 0.9, 0.8))}),
 ]
 
 # Itens que usam a MALHA VANILLA (chamada pelo nome, nao distribuimos a malha) com textura vanilla recolorida.

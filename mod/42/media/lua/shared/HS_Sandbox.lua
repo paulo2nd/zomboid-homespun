@@ -85,9 +85,9 @@ local function applyAll(when)
         "item 1 tags[base:repairwithglue] mode:keep flags[Prop2;IsDamaged],\n" ..
         "item " .. opt("GluePerRepair", 3) .. " [Homespun.HS_HideGlue] flags[Prop1],") end
 
-    -- 22. conserva com tampa de madeira e rede de barbante tratado pedem aprender
+    -- 22. conserva na gordura (v0.4, no lugar da conserva com tampa de madeira) e rede de barbante tratado pedem aprender
     local learn = opt("RecipesNeedLearning", true) and "true" or "false"
-    for _, id in ipairs({ "HS_MakeJarSealed", "HS_MakeFishingNetTwine" }) do
+    for _, id in ipairs({ "HS_MakeConfitJar", "HS_MakeFishingNetTwine" }) do
         r = recipe(id)
         if r then setProp(r, "NeedToBeLearn = " .. learn .. ",") end
     end
@@ -123,12 +123,3 @@ end
 Events.OnGameStart.Add(function() applyAll("OnGameStart") end)
 Events.OnServerStarted.Add(function() applyAll("OnServerStarted") end)
 
--- v0.4 (Paulo, 2026-12-06): a conserva na gordura segue a opcao 22 (pedir aprender), como a conserva com tampa de madeira.
--- Bloco separado para nao mexer no applyAll acima; usa as mesmas funcoes locais (opt, recipe, setProp).
-local function applyV04(when)
-    local r = recipe("HS_MakeConfitJar")
-    if r then setProp(r, "NeedToBeLearn = " .. (opt("RecipesNeedLearning", true) and "true" or "false") .. ",") end
-end
-
-Events.OnGameStart.Add(function() applyV04("OnGameStart") end)
-Events.OnServerStarted.Add(function() applyV04("OnServerStarted") end)

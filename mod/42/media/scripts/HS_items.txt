@@ -739,19 +739,19 @@ module Homespun
        Na vanilla a CrudeWoodenTongs quebra a cada uso na forja pela tag base:breakonsmithing (nao pela condicao 1).
        Esta nao tem essa tag: gasta pela condicao, 5 contra 10 da tenaz de metal, e perde condicao quase sempre (ChanceOneIn 1).
        So base:crudetongs, nunca base:tongs: continua fora das receitas que pedem tenaz de ferro (bigorna, balde, lampiao...).
-       Modelo e icone provisorios da tenaz vanilla de galho (Tongs_Twine / TwigTongs) ate a arte definitiva. */
+       Modelo e icone proprios (art/blender/make_models.py). */
     item HS_ReinforcedWoodenTongs
     {
         DisplayCategory = Tool,
         ItemType = base:normal,
         Weight = 1.0,
-        Icon = TwigTongs,
+        Icon = HS_ReinforcedWoodenTongs,
         Tooltip = Tooltip_HS_ReinforcedWoodenTongs,
         ConditionMax = 5,
         ConditionLowerChanceOneIn = 1,
         BreakSound = PlankBreak,
-        StaticModel = Base.Tongs_Twine,
-        WorldStaticModel = Base.Tongs_Twine,
+        StaticModel = Homespun.HS_ReinforcedWoodenTongs,
+        WorldStaticModel = Homespun.HS_ReinforcedWoodenTongs,
         Tags = base:crudetongs;base:crude;base:isfirefuel;base:showcondition,
     }
 
@@ -761,13 +761,13 @@ module Homespun
        (RecipeCodeOnCreate.applyLidCondition cria Base.JarLid). Aqui a validade e fixa no script e nada devolve tampa.
        Mais fraca que o picles do jogo: 180/360 dias contra 730/1560 depois de cozido, e enjoa um pouco (gordurenta).
        Ja sai pronta (a receita pede fogo aceso perto), sem etapa de cozinhar o pote.
-       Icone e modelo provisorios do pote vanilla de cenoura. */
+       Modelo e icone proprios (art/blender/make_models.py). */
     item HS_ConfitJar
     {
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.9,
-        Icon = JarBrown,
+        Icon = HS_ConfitJar,
         Tooltip = Tooltip_HS_ConfitJar,
         DaysFresh = 180,
         DaysTotallyRotten = 360,
@@ -778,7 +778,8 @@ module Homespun
         Carbohydrates = 30.0,
         Lipids = 12.0,
         Proteins = 3.0,
-        WorldStaticModel = Base.JarFoodCarrots_Ground,
+        StaticModel = Homespun.HS_ConfitJar,
+        WorldStaticModel = Homespun.HS_ConfitJar,
         Tags = base:hidehungerchange,
     }
 
@@ -788,11 +789,11 @@ module Homespun
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.9,
-        Icon = JarBrown,
+        Icon = HS_ConfitJar_Open,
         DaysFresh = 2,
         DaysTotallyRotten = 4,
-        StaticModel = Base.JarFoodOrange_Open,
-        WorldStaticModel = Base.JarFoodOrange_Open,
+        StaticModel = Homespun.HS_ConfitJar_Open,
+        WorldStaticModel = Homespun.HS_ConfitJar_Open,
         ReplaceOnUse = Base.EmptyJar,
         FoodType = Vegetables,
         EvolvedRecipe = Soup:8;Stew:8;Pie:8;Stir fry:8;Sandwich:4;Salad:4;Rice:8;Pasta:8,
@@ -812,15 +813,15 @@ module Homespun
        lampiao de metal, que precisa da mao.
        Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5, e queima mais rapido (UseDelta 0.01 contra 0.007, ~70% da duracao).
        Sem base:startfire: e so luz (a vela e a tocha ja acendem fogo).
-       Icones e modelos provisorios: os da vela de sebo e da panela de barro crua, ate a arte definitiva. */
+       Modelos e icones proprios (art/blender/make_models.py). */
     item HS_ClayOilLampUnfired
     {
         DisplayCategory = Material,
         ItemType = base:normal,
         Weight = 0.3,
-        Icon = HS_ClayCookingPotUnfired,
-        StaticModel = Homespun.HS_ClayCookingPotUnfired,
-        WorldStaticModel = Homespun.HS_ClayCookingPotUnfired,
+        Icon = HS_ClayOilLampUnfired,
+        StaticModel = Homespun.HS_ClayOilLampUnfired,
+        WorldStaticModel = Homespun.HS_ClayOilLampUnfired,
     }
 
     item HS_ClayOilLamp
@@ -828,7 +829,7 @@ module Homespun
         DisplayCategory = LightSource,
         ItemType = base:drainable,
         Weight = 0.4,
-        Icon = HS_TallowCandle,
+        Icon = HS_ClayOilLamp,
         Tooltip = Tooltip_HS_ClayOilLamp,
         DisappearOnUse = false,
         UseDelta = 0.01,
@@ -836,8 +837,8 @@ module Homespun
         UseWhileEquipped = false,
         primaryAnimMask = holdingbagright,
         secondaryAnimMask = holdingbagleft,
-        StaticModel = Homespun.HS_TallowCandle,
-        WorldStaticModel = Homespun.HS_TallowCandle,
+        StaticModel = Homespun.HS_ClayOilLamp,
+        WorldStaticModel = Homespun.HS_ClayOilLamp,
         Tags = base:unlitlantern,
         DoubleClickRecipe = HS_LightClayOilLamp,
     }
@@ -847,7 +848,7 @@ module Homespun
         DisplayCategory = LightSource,
         ItemType = base:drainable,
         Weight = 0.4,
-        Icon = HS_TallowCandleLit,
+        Icon = HS_ClayOilLampLit,
         Tooltip = Tooltip_HS_ClayOilLamp,
         ActivatedItem = false,
         DisappearOnUse = false,
@@ -858,8 +859,8 @@ module Homespun
         cantBeConsolided = true,
         primaryAnimMask = holdingbagright,
         secondaryAnimMask = holdingbagleft,
-        StaticModel = Homespun.HS_TallowCandleLit,
-        WorldStaticModel = Homespun.HS_TallowCandleLit,
+        StaticModel = Homespun.HS_ClayOilLampLit,
+        WorldStaticModel = Homespun.HS_ClayOilLampLit,
         Tags = base:litlantern,
         ReplaceOnExtinguish = Homespun.HS_ClayOilLamp,
         DoubleClickRecipe = HS_ExtinguishClayOilLamp,

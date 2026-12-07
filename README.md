@@ -22,7 +22,7 @@ Homespun fixes that. Every industrial item that locks you out of a proper wilder
 
 ![Cooking and water](https://i.postimg.cc/RZrptHwW/items-cooking-water.png)
 
-**Kitchen and water.** A clay cooking pot for soups and stews. A wooden lid sealed with tallow for canning. A leather canteen.
+**Kitchen and water.** A clay cooking pot for soups and stews. A wooden lid sealed with tallow to preserve vegetables in fat, no vinegar or salt needed. A leather canteen.
 
 ![Tools and craft](https://i.postimg.cc/FRKGP3Rk/items-tools-craft.png)
 

@@ -218,6 +218,48 @@ module Homespun
         scale = 1.0,
     }
 
+    model HS_ReinforcedWoodenTongs
+    {
+        mesh = WorldItems/HS_ReinforcedWoodenTongs,
+        texture = WorldItems/HS_ReinforcedWoodenTongs,
+        scale = 1.0,
+    }
+
+    model HS_ClayOilLampUnfired
+    {
+        mesh = WorldItems/HS_ClayOilLamp,
+        texture = WorldItems/HS_ClayOilLampUnfired,
+        scale = 1.0,
+    }
+
+    model HS_ClayOilLamp
+    {
+        mesh = WorldItems/HS_ClayOilLamp,
+        texture = WorldItems/HS_ClayOilLamp,
+        scale = 1.0,
+    }
+
+    model HS_ClayOilLampLit
+    {
+        mesh = WorldItems/HS_ClayOilLampLit,
+        texture = WorldItems/HS_ClayOilLampLit,
+        scale = 1.0,
+    }
+
+    model HS_ConfitJar
+    {
+        mesh = WorldItems/HS_ConfitJar,
+        texture = WorldItems/HS_ConfitJar,
+        scale = 1.0,
+    }
+
+    model HS_ConfitJar_Open
+    {
+        mesh = WorldItems/HS_ConfitJar_Open,
+        texture = WorldItems/HS_ConfitJar_Open,
+        scale = 1.0,
+    }
+
     model HS_TreatedTwine
     {
         mesh = WorldItems/Twine,

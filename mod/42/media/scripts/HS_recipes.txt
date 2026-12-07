@@ -392,47 +392,9 @@ module Homespun
         }
     }
 
-    /* Copia da MakeJar com a tampa de madeira. Mesmo pre-requisito da vanilla (Paulo, 2026-12-02): aprendida pela
-       revista FarmingMag5 (HS_override_items.txt) ou sozinha aos 8 de Cooking. */
-    craftRecipe HS_MakeJarSealed
-    {
-        timedAction = MixingBowl,
-        time = 100,
-        NeedToBeLearn = true,
-        AutoLearnAny = Cooking:8,
-        OnCreate = RecipeCodeOnCreate.makeJar,
-        Tags = InHandCraft;Cooking,
-        category = Cooking,
-        xpAward = Cooking:10,
-        inputs
-        {
-            item 1 tags[base:dullknife;base:sharpknife;base:meatcleaver] mode:keep flags[MayDegradeLight],
-            item 1 tags[base:jar] mode:destroy flags[ItemCount],
-            item 1 [Homespun.HS_SealedLid],
-            item 6 [Base.BellPepper;5:Base.Broccoli;2:Base.Cabbage;5:Base.Carrots;3:Base.Eggplant;4:Base.Leek;3:Base.Potato;15:Base.RedRadish;4:Base.Tomato;1:Base.FishRoe] mappers[veggieType] flags[InheritFood;ItemCount] mode:destroy,
-            item 2.0 tags[base:vinegar],
-            item 1.0 [Base.Salt;Base.SeasoningSalt],
-            item 1 [*],
-            -fluid 0.5 [Water],
-        }
-        outputs
-        {
-            item 1 mapper:veggieType,
-        }
-        itemMapper veggieType
-        {
-            Base.CannedBellPepper = Base.BellPepper,
-            Base.CannedBroccoli = Base.Broccoli,
-            Base.CannedCabbage = Base.Cabbage,
-            Base.CannedCarrots = Base.Carrots,
-            Base.CannedEggplant = Base.Eggplant,
-            Base.CannedLeek = Base.Leek,
-            Base.CannedPotato = Base.Potato,
-            Base.CannedRedRadish = Base.RedRadish,
-            Base.CannedTomato = Base.Tomato,
-            Base.CannedRoe = Base.FishRoe,
-        }
-    }
+    /* HS_MakeJarSealed (copia da MakeJar com a tampa de madeira) saiu na v0.4 (Paulo, 2026-12-06): o makeJar do jogo
+       procura uma Base.JarLid gasta e falhava sem ela, e abrir o pote devolvia tampa de metal. Substituida pela
+       HS_MakeConfitJar (conserva na gordura), no fim do arquivo. */
 
     craftRecipe HS_MakeHideGlue
     {
