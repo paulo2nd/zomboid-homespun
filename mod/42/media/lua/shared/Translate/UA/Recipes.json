@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (глина)",
     "HS_Get6CookiesClay": "Get 6 Cookies (глина)",
     "HS_MakeBoneShearingCombHead": "Вирізати головку кістяного гребеня",
-    "HS_AssembleBoneShearingComb": "Зібрати загострений кістяний гребінь"
+    "HS_AssembleBoneShearingComb": "Зібрати загострений кістяний гребінь",
+    "HS_DrawWire": "Тягнути дріт",
+    "HS_MakeReinforcedWoodenTongs": "Зробити посилені дерев'яні кліщі",
+    "HS_MakeConfitJar": "Законсервувати овочі в жирі",
+    "HS_OpenConfitJar": "Відкрити банку овочів у жирі",
+    "HS_MakeClayOilLamp": "Виліпити глиняну олійну лампу",
+    "HS_FireClayOilLamp": "Випалити глиняну олійну лампу",
+    "HS_RefillClayOilLamp": "Заправити глиняну олійну лампу",
+    "HS_LightClayOilLamp": "Запалити глиняну олійну лампу",
+    "HS_ExtinguishClayOilLamp": "Загасити глиняну олійну лампу"
 }

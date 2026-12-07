@@ -35,5 +35,11 @@
     "Homespun.HS_ClayCookiesShortbreadDough": "Teglia con biscotti di pasta frolla (argilla)",
     "Homespun.HS_ClayPanFriedVegetables": "Soffritto (argilla)",
     "Homespun.HS_BoneShearingCombHead": "Testa di pettine d'osso",
-    "Homespun.HS_BoneShearingComb": "Pettine d'osso affilato"
+    "Homespun.HS_BoneShearingComb": "Pettine d'osso affilato",
+    "Homespun.HS_ReinforcedWoodenTongs": "Tenaglie di legno rinforzate",
+    "Homespun.HS_ConfitJar": "Barattolo di verdure sotto grasso",
+    "Homespun.HS_ConfitJar_Open": "Barattolo aperto di verdure sotto grasso",
+    "Homespun.HS_ClayOilLampUnfired": "Lucerna d'argilla cruda",
+    "Homespun.HS_ClayOilLamp": "Lucerna d'argilla",
+    "Homespun.HS_ClayOilLampLit": "Lucerna d'argilla accesa"
 }

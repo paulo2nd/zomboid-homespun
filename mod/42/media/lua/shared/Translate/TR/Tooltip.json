@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Kurabiye pişirmek için. Kullanmadan önce fırında pişirin.",
     "Tooltip_HS_ClayFryingPan": "En fazla 3 malzemeli sote için. Silah değildir.",
     "Tooltip_HS_BoneShearingComb": "Koyunları metal olmadan yavaşça kırkar. Hayvan Bakımı 3 gerekir ve çabuk aşınır.",
-    "Tooltip_HS_ShearingCombSkill": "%1 seviye 3 gerekir."
+    "Tooltip_HS_ShearingCombSkill": "%1 seviye 3 gerekir.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Demirhane için basit maşa. İlk kullanımda kırılmak yerine birkaç kez dayanır ama demir maşadan çok daha hızlı aşınır.",
+    "Tooltip_HS_ConfitJar": "Don yağıyla mühürlenmiş sebze, sirke ve tuz gerekmez. Aylarca dayanır, sirkeli turşu gibi yıllarca değil.",
+    "Tooltip_HS_ClayOilLamp": "Don yağı, domuz yağı veya bitkisel yağ yakar. Bitince doldurun. Fırtına fenerinden daha az aydınlatır ve daha çabuk biter. Elden bırakınca söner."
 }

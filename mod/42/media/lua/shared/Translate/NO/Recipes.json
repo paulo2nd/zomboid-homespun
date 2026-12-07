@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": " (leire)",
     "HS_Get6CookiesClay": "Få 6 småkaker (leire)",
     "HS_MakeBoneShearingCombHead": "Skjær ut beinkamhode",
-    "HS_AssembleBoneShearingComb": "Sett sammen slipt beinkam"
+    "HS_AssembleBoneShearingComb": "Sett sammen slipt beinkam",
+    "HS_DrawWire": "Trekk ståltråd",
+    "HS_MakeReinforcedWoodenTongs": "Lag forsterket tretang",
+    "HS_MakeConfitJar": "Konserver grønnsaker i fett",
+    "HS_OpenConfitJar": "Åpne glass med grønnsaker i fett",
+    "HS_MakeClayOilLamp": "Form oljelampe av leire",
+    "HS_FireClayOilLamp": "Brenn oljelampe av leire",
+    "HS_RefillClayOilLamp": "Fyll oljelampe av leire",
+    "HS_LightClayOilLamp": "Tenn oljelampe av leire",
+    "HS_ExtinguishClayOilLamp": "Slukk oljelampe av leire"
 }

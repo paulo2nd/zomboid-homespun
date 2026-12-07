@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Hacer masa de galletas de mantequilla (barro)",
     "HS_Get6CookiesClay": "Sacar 6 galletas (barro)",
     "HS_MakeBoneShearingCombHead": "Tallar cabeza de peine de hueso",
-    "HS_AssembleBoneShearingComb": "Montar peine de hueso afilado"
+    "HS_AssembleBoneShearingComb": "Montar peine de hueso afilado",
+    "HS_DrawWire": "Estirar alambre",
+    "HS_MakeReinforcedWoodenTongs": "Hacer tenazas de madera reforzadas",
+    "HS_MakeConfitJar": "Conservar verduras en grasa",
+    "HS_OpenConfitJar": "Abrir tarro de verduras en grasa",
+    "HS_MakeClayOilLamp": "Modelar candil de barro",
+    "HS_FireClayOilLamp": "Cocer candil de barro",
+    "HS_RefillClayOilLamp": "Rellenar candil de barro",
+    "HS_LightClayOilLamp": "Encender candil de barro",
+    "HS_ExtinguishClayOilLamp": "Apagar candil de barro"
 }

@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Do pieczenia ciastek. Przed użyciem wypal w piecu.",
     "Tooltip_HS_ClayFryingPan": "Do smażenia do 3 składników. To nie broń.",
     "Tooltip_HS_BoneShearingComb": "Powoli strzyże owce, bez metalu. Wymaga Opieki nad zwierzętami 3 i szybko się zużywa.",
-    "Tooltip_HS_ShearingCombSkill": "Wymaga %1 na poziomie 3."
+    "Tooltip_HS_ShearingCombSkill": "Wymaga %1 na poziomie 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Prymitywne szczypce do kuźni. Wytrzymują kilka użyć zamiast pękać przy pierwszym, ale zużywają się dużo szybciej niż żelazne.",
+    "Tooltip_HS_ConfitJar": "Warzywa zalane łojem, bez octu i soli. Wytrzymują miesiące, nie lata jak marynaty w occie.",
+    "Tooltip_HS_ClayOilLamp": "Pali łój, smalec lub olej roślinny. Napełnij, gdy się skończy. Świeci słabiej i zużywa się szybciej niż lampa naftowa. Gaśnie, gdy ją odłożysz."
 }

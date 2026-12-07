@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Pentru copt biscuiți. Arde-o în cuptor înainte de folosire.",
     "Tooltip_HS_ClayFryingPan": "Pentru sotat cu până la 3 ingrediente. Nu e o armă.",
     "Tooltip_HS_BoneShearingComb": "Tunde oile încet, fără metal. Necesită Îngrijirea animalelor 3 și se uzează repede.",
-    "Tooltip_HS_ShearingCombSkill": "Necesită %1 nivelul 3."
+    "Tooltip_HS_ShearingCombSkill": "Necesită %1 nivelul 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Clește rudimentar pentru forjă. Rezistă câteva folosiri în loc să se rupă la prima, dar se uzează mult mai repede decât unul de fier.",
+    "Tooltip_HS_ConfitJar": "Legume sigilate în seu, fără oțet sau sare. Țin luni, nu ani ca murăturile în oțet.",
+    "Tooltip_HS_ClayOilLamp": "Arde seu, untură sau ulei vegetal. Umple-l când se golește. Luminează mai slab și se consumă mai repede decât felinarul. Se stinge când îl lași din mână."
 }

@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Подготовить тесто для песочного печенья (глина)",
     "HS_Get6CookiesClay": "Достать 6 печений (глина)",
     "HS_MakeBoneShearingCombHead": "Вырезать головку костяного гребня",
-    "HS_AssembleBoneShearingComb": "Собрать заточенный костяной гребень"
+    "HS_AssembleBoneShearingComb": "Собрать заточенный костяной гребень",
+    "HS_DrawWire": "Тянуть проволоку",
+    "HS_MakeReinforcedWoodenTongs": "Сделать усиленные деревянные клещи",
+    "HS_MakeConfitJar": "Законсервировать овощи в жиру",
+    "HS_OpenConfitJar": "Открыть банку овощей в жиру",
+    "HS_MakeClayOilLamp": "Вылепить глиняную масляную лампу",
+    "HS_FireClayOilLamp": "Обжечь глиняную масляную лампу",
+    "HS_RefillClayOilLamp": "Заправить глиняную масляную лампу",
+    "HS_LightClayOilLamp": "Зажечь глиняную масляную лампу",
+    "HS_ExtinguishClayOilLamp": "Потушить глиняную масляную лампу"
 }

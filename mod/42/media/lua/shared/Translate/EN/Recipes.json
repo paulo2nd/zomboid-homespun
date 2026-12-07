@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (clay)",
     "HS_Get6CookiesClay": "Get 6 Cookies (clay)",
     "HS_MakeBoneShearingCombHead": "Carve Bone Comb Head",
-    "HS_AssembleBoneShearingComb": "Assemble Sharpened Bone Comb"
+    "HS_AssembleBoneShearingComb": "Assemble Sharpened Bone Comb",
+    "HS_DrawWire": "Draw Wire",
+    "HS_MakeReinforcedWoodenTongs": "Make Reinforced Wooden Tongs",
+    "HS_MakeConfitJar": "Preserve Vegetables in Fat",
+    "HS_OpenConfitJar": "Open Jar of Vegetables in Fat",
+    "HS_MakeClayOilLamp": "Shape Clay Oil Lamp",
+    "HS_FireClayOilLamp": "Fire Clay Oil Lamp",
+    "HS_RefillClayOilLamp": "Refill Clay Oil Lamp",
+    "HS_LightClayOilLamp": "Light Clay Oil Lamp",
+    "HS_ExtinguishClayOilLamp": "Put Out Clay Oil Lamp"
 }

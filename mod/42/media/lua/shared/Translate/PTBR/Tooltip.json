@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Assa biscoitos. Queime no forno antes de usar.",
     "Tooltip_HS_ClayFryingPan": "Faz refogado com até 3 ingredientes. Não é arma.",
     "Tooltip_HS_BoneShearingComb": "Tosquia ovelhas devagar, sem metal. Exige Cuidado com Animais 3 e gasta rápido.",
-    "Tooltip_HS_ShearingCombSkill": "Exige %1 nível 3."
+    "Tooltip_HS_ShearingCombSkill": "Exige %1 nível 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Tenaz rústica para a forja. Aguenta alguns usos em vez de quebrar no primeiro, mas gasta bem mais rápido que a tenaz de ferro.",
+    "Tooltip_HS_ConfitJar": "Legumes selados no sebo, sem vinagre nem sal. Dura meses, não anos como a conserva em vinagre.",
+    "Tooltip_HS_ClayOilLamp": "Queima sebo, banha ou óleo vegetal. Encha quando acabar. Ilumina menos e gasta mais rápido que o lampião. Apaga ao sair da mão."
 }

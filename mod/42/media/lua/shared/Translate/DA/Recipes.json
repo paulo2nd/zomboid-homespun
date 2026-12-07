@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": " (ler)",
     "HS_Get6CookiesClay": " (ler)",
     "HS_MakeBoneShearingCombHead": "Snit benkamhoved",
-    "HS_AssembleBoneShearingComb": "Saml slebet benkam"
+    "HS_AssembleBoneShearingComb": "Saml slebet benkam",
+    "HS_DrawWire": "Træk tråd",
+    "HS_MakeReinforcedWoodenTongs": "Lav forstærket trætang",
+    "HS_MakeConfitJar": "Henkog grøntsager i fedt",
+    "HS_OpenConfitJar": "Åbn glas med grøntsager i fedt",
+    "HS_MakeClayOilLamp": "Form olielampe af ler",
+    "HS_FireClayOilLamp": "Brænd olielampe af ler",
+    "HS_RefillClayOilLamp": "Fyld olielampe af ler",
+    "HS_LightClayOilLamp": "Tænd olielampe af ler",
+    "HS_ExtinguishClayOilLamp": "Sluk olielampe af ler"
 }

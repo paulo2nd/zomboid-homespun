@@ -941,4 +941,189 @@ module Homespun
             Base.CookiesShortbread = Homespun.HS_ClayCookiesShortbreadDough,
         }
     }
+
+    /* ---- v0.4: arame, tenaz reforcada, conserva em sebo e lamparina de barro (Paulo, 2026-12-06) ---- */
+
+    /* Arame na forja primitiva com a fieira (Base.DrawPlate). Na vanilla a fieira sai da Forge_Draw_Plate mas nenhuma
+       receita usa, e o arame so vem de loot; sem arame nao ha balde de madeira grande (MakeWoodenBucket), e sem balde nao
+       ha Forge nem Advanced Forge. Mesmos requisitos da Forge_Draw_Plate (carvao, martelo, tenaz rustica ou de metal).
+       Rendimento: 1 barra de 1/4 (= 1 pedaco de ferro) da 1 rolo de arame (10 usos = 10 pregos na Forge_Nails_From_Wire),
+       o mesmo que 1 pedaco da na Forge_Nails. O arame nao e fundivel, entao nao gera metal do nada. */
+    craftRecipe HS_DrawWire
+    {
+        time = 300,
+        SkillRequired = Blacksmith:2,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:20,
+        Tags = PrimitiveForge,
+        category = Blacksmithing,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 tags[base:barstockquarter],
+            item 1 [Base.DrawPlate] mode:keep,
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:crudetongs;base:metalworkingpliers;base:tongs] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Wire,
+        }
+    }
+
+    /* Tenaz reforcada: Entalhe 2, mais cara que a rustica vanilla (galho + amarracao, sem pericia). */
+    craftRecipe HS_MakeReinforcedWoodenTongs
+    {
+        time = 250,
+        SkillRequired = Carving:2,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        xpAward = Carving:15,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 2 [Base.WoodenStick2;Base.TreeBranch2] flags[Prop2],
+            item 1 [Homespun.HS_WoodenPeg;Base.Nails],
+            item 1 [Base.LeatherStrips],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ReinforcedWoodenTongs,
+        }
+    }
+
+    /* Conserva na gordura: mesmos legumes e mesmo pre-requisito da MakeJar (revista FarmingMag5 ou Cooking 8; opcao 22
+       da sandbox em HS_Sandbox.lua), mas 2 sebos no lugar do vinagre e do sal, e fogo aceso perto. */
+    craftRecipe HS_MakeConfitJar
+    {
+        timedAction = MixingBowl,
+        time = 150,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:8,
+        OnTest = RecipeCodeOnTest.openFire,
+        Tooltip = Tooltip_Recipe_OpenFire,
+        Tags = InHandCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:10,
+        inputs
+        {
+            item 1 tags[base:dullknife;base:sharpknife;base:meatcleaver] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:jar] mode:destroy flags[ItemCount],
+            item 1 [Homespun.HS_SealedLid],
+            item 6 [Base.BellPepper;5:Base.Broccoli;2:Base.Cabbage;5:Base.Carrots;3:Base.Eggplant;4:Base.Leek;3:Base.Potato;15:Base.RedRadish;4:Base.Tomato;1:Base.FishRoe] flags[InheritFoodAge;ItemCount] mode:destroy,
+            item 2 [Homespun.HS_Tallow;Base.Lard] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ConfitJar,
+        }
+    }
+
+    /* Abrir: copia da OpenJarOfFood sem o OnCreate que devolve tampa de metal. */
+    craftRecipe HS_OpenConfitJar
+    {
+        timedAction = Making,
+        time = 30,
+        Tags = InHandCraft;Cooking;CanBeDoneInDark,
+        category = Cooking,
+        inputs
+        {
+            item 1 [Homespun.HS_ConfitJar] flags[AllowRottenItem;InheritFood;ItemCount],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ConfitJar_Open,
+        }
+    }
+
+    /* Lamparina: barro modelado a mao (como os moldes de tijolo vanilla), sem torno. */
+    craftRecipe HS_MakeClayOilLamp
+    {
+        timedAction = Making,
+        time = 120,
+        Tags = AnySurfaceCraft;Pottery,
+        xpAward = Pottery:5,
+        category = Pottery,
+        inputs
+        {
+            item 1 [Base.Clay],
+            item 1 [*] mode:keep flags[ItemIsFluid;HandcraftOnly],
+            -fluid 0.1 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayOilLampUnfired,
+        }
+    }
+
+    /* Sai vazia do forno (HasNoUses): encha com HS_RefillClayOilLamp. */
+    craftRecipe HS_FireClayOilLamp
+    {
+        time = 20,
+        timedAction = Making_With_Kiln,
+        Tags = KilnSmall;KilnLarge,
+        category = Pottery,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayOilLampUnfired],
+            item 1 tags[base:startfire],
+            item 1 tags[base:log;base:charcoal],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayOilLamp flags[HasNoUses],
+        }
+    }
+
+    /* Encher: 1 sebo (ou banha, ou 1 garrafa de oleo vegetal) enche a lamparina, cheia ou nao, como o lampiao com 0,1 L. */
+    craftRecipe HS_RefillClayOilLamp
+    {
+        timedAction = Making,
+        time = 50,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayOilLamp] mode:destroy flags[NotFull;AllowFavorite;InheritFavorite;ItemCount],
+            item 1 [Homespun.HS_Tallow;Base.Lard;Base.OilVegetable] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayOilLamp,
+        }
+    }
+
+    craftRecipe HS_LightClayOilLamp
+    {
+        timedAction = Making,
+        time = 20,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayOilLamp] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+            item 1 tags[base:startfire],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayOilLampLit flags[EquipSecondary;SetActivated],
+        }
+    }
+
+    craftRecipe HS_ExtinguishClayOilLamp
+    {
+        timedAction = Making,
+        time = 5,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayOilLampLit] mode:destroy flags[InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayOilLamp,
+        }
+    }
 }

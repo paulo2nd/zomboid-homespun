@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Připravit máslové sušenky (hlína)",
     "HS_Get6CookiesClay": "Získat 6 cookies (hlína)",
     "HS_MakeBoneShearingCombHead": "Vyřezat hlavu kostěného hřebenu",
-    "HS_AssembleBoneShearingComb": "Sestavit nabroušený kostěný hřeben"
+    "HS_AssembleBoneShearingComb": "Sestavit nabroušený kostěný hřeben",
+    "HS_DrawWire": "Táhnout drát",
+    "HS_MakeReinforcedWoodenTongs": "Vyrobit zesílené dřevěné kleště",
+    "HS_MakeConfitJar": "Naložit zeleninu do tuku",
+    "HS_OpenConfitJar": "Otevřít sklenici zeleniny v tuku",
+    "HS_MakeClayOilLamp": "Vytvarovat hliněnou olejovou lampu",
+    "HS_FireClayOilLamp": "Vypálit hliněnou olejovou lampu",
+    "HS_RefillClayOilLamp": "Doplnit hliněnou olejovou lampu",
+    "HS_LightClayOilLamp": "Zapálit hliněnou olejovou lampu",
+    "HS_ExtinguishClayOilLamp": "Zhasnout hliněnou olejovou lampu"
 }

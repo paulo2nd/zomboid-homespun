@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Pour cuire des biscuits. À cuire au four avant usage.",
     "Tooltip_HS_ClayFryingPan": "Pour un sauté de 3 ingrédients maximum. Ce n'est pas une arme.",
     "Tooltip_HS_BoneShearingComb": "Tond les moutons lentement, sans métal. Requiert Soins aux animaux 3 et s'use vite.",
-    "Tooltip_HS_ShearingCombSkill": "Requiert %1 niveau 3."
+    "Tooltip_HS_ShearingCombSkill": "Requiert %1 niveau 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Pinces rustiques pour la forge. Tiennent plusieurs usages au lieu de casser au premier, mais s'usent bien plus vite que des pinces en fer.",
+    "Tooltip_HS_ConfitJar": "Légumes scellés dans le suif, sans vinaigre ni sel. Se conservent des mois, pas des années comme un bocal au vinaigre.",
+    "Tooltip_HS_ClayOilLamp": "Brûle du suif, du saindoux ou de l'huile végétale. Remplissez-la quand elle est vide. Éclaire moins et brûle plus vite qu'une lampe tempête. S'éteint quand on la lâche."
 }

@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Valmista murokeksejä (savi)",
     "HS_Get6CookiesClay": "Ota kuusia keksiä (savi)",
     "HS_MakeBoneShearingCombHead": "Veistä luukamman pää",
-    "HS_AssembleBoneShearingComb": "Kokoa teroitettu luukampa"
+    "HS_AssembleBoneShearingComb": "Kokoa teroitettu luukampa",
+    "HS_DrawWire": "Vedä lankaa",
+    "HS_MakeReinforcedWoodenTongs": "Tee vahvistetut puupihdit",
+    "HS_MakeConfitJar": "Säilö vihanneksia rasvaan",
+    "HS_OpenConfitJar": "Avaa purkki rasvaan säilöttyjä vihanneksia",
+    "HS_MakeClayOilLamp": "Muotoile saviöljylamppu",
+    "HS_FireClayOilLamp": "Polta saviöljylamppu",
+    "HS_RefillClayOilLamp": "Täytä saviöljylamppu",
+    "HS_LightClayOilLamp": "Sytytä saviöljylamppu",
+    "HS_ExtinguishClayOilLamp": "Sammuta saviöljylamppu"
 }

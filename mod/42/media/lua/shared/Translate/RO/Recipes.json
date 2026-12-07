@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Prepară Fursecuri cu Unt (lut)",
     "HS_Get6CookiesClay": "Obține 6 Fursecuri (lut)",
     "HS_MakeBoneShearingCombHead": "Cioplește cap de pieptene de os",
-    "HS_AssembleBoneShearingComb": "Asamblează pieptene de os ascuțit"
+    "HS_AssembleBoneShearingComb": "Asamblează pieptene de os ascuțit",
+    "HS_DrawWire": "Trage sârmă",
+    "HS_MakeReinforcedWoodenTongs": "Fă clește de lemn întărit",
+    "HS_MakeConfitJar": "Conservă legume în grăsime",
+    "HS_OpenConfitJar": "Deschide borcan cu legume în grăsime",
+    "HS_MakeClayOilLamp": "Modelează opaiț de lut",
+    "HS_FireClayOilLamp": "Arde opaiț de lut",
+    "HS_RefillClayOilLamp": "Umple opaițul de lut",
+    "HS_LightClayOilLamp": "Aprinde opaițul de lut",
+    "HS_ExtinguishClayOilLamp": "Stinge opaițul de lut"
 }

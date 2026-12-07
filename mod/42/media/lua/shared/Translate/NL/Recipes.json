@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (klei)",
     "HS_Get6CookiesClay": "Get 6 Cookies (klei)",
     "HS_MakeBoneShearingCombHead": "Botkamkop snijden",
-    "HS_AssembleBoneShearingComb": "Geslepen botkam in elkaar zetten"
+    "HS_AssembleBoneShearingComb": "Geslepen botkam in elkaar zetten",
+    "HS_DrawWire": "Draad trekken",
+    "HS_MakeReinforcedWoodenTongs": "Versterkte houten tang maken",
+    "HS_MakeConfitJar": "Groenten in vet inmaken",
+    "HS_OpenConfitJar": "Pot groenten in vet openen",
+    "HS_MakeClayOilLamp": "Kleien olielamp vormen",
+    "HS_FireClayOilLamp": "Kleien olielamp bakken",
+    "HS_RefillClayOilLamp": "Kleien olielamp bijvullen",
+    "HS_LightClayOilLamp": "Kleien olielamp aansteken",
+    "HS_ExtinguishClayOilLamp": "Kleien olielamp doven"
 }

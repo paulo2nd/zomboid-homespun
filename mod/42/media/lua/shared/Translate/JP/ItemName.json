@@ -35,5 +35,11 @@
     "Homespun.HS_ClayCookiesShortbreadDough": "ベーキングトレイ(ショートブレッドクッキー) (粘土)",
     "Homespun.HS_ClayPanFriedVegetables": "炒め物 (粘土)",
     "Homespun.HS_BoneShearingCombHead": "骨の櫛の頭",
-    "Homespun.HS_BoneShearingComb": "研いだ骨の櫛"
+    "Homespun.HS_BoneShearingComb": "研いだ骨の櫛",
+    "Homespun.HS_ReinforcedWoodenTongs": "補強した木製トング",
+    "Homespun.HS_ConfitJar": "脂漬け野菜の瓶",
+    "Homespun.HS_ConfitJar_Open": "開封した脂漬け野菜の瓶",
+    "Homespun.HS_ClayOilLampUnfired": "素焼き前の土製オイルランプ",
+    "Homespun.HS_ClayOilLamp": "土製オイルランプ",
+    "Homespun.HS_ClayOilLampLit": "点火した土製オイルランプ"
 }

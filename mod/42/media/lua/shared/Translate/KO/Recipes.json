@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "쇼트브레드 쿠키 준비하기 (점토)",
     "HS_Get6CookiesClay": "쿠키 6개 꺼내기 (점토)",
     "HS_MakeBoneShearingCombHead": "뼈 빗 머리 깎기",
-    "HS_AssembleBoneShearingComb": "날카로운 뼈 빗 조립"
+    "HS_AssembleBoneShearingComb": "날카로운 뼈 빗 조립",
+    "HS_DrawWire": "철사 뽑기",
+    "HS_MakeReinforcedWoodenTongs": "보강된 나무 집게 만들기",
+    "HS_MakeConfitJar": "채소 기름에 저장하기",
+    "HS_OpenConfitJar": "기름에 절인 채소 병 열기",
+    "HS_MakeClayOilLamp": "점토 기름 등잔 빚기",
+    "HS_FireClayOilLamp": "점토 기름 등잔 굽기",
+    "HS_RefillClayOilLamp": "점토 기름 등잔 채우기",
+    "HS_LightClayOilLamp": "점토 기름 등잔 켜기",
+    "HS_ExtinguishClayOilLamp": "점토 기름 등잔 끄기"
 }

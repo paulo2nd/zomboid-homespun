@@ -732,4 +732,136 @@ module Homespun
         BadInMicrowave = true,
         CookingSound = FryingFood,
     }
+
+    /* ---- v0.4: tenaz reforcada, conserva em sebo e lamparina de barro (Paulo, 2026-12-06) ---- */
+
+    /* Tenaz de madeira reforcada: dois bracos entalhados presos por cavilha (ou prego) e amarrados com couro.
+       Na vanilla a CrudeWoodenTongs quebra a cada uso na forja pela tag base:breakonsmithing (nao pela condicao 1).
+       Esta nao tem essa tag: gasta pela condicao, 5 contra 10 da tenaz de metal, e perde condicao quase sempre (ChanceOneIn 1).
+       So base:crudetongs, nunca base:tongs: continua fora das receitas que pedem tenaz de ferro (bigorna, balde, lampiao...).
+       Modelo e icone provisorios da tenaz vanilla de galho (Tongs_Twine / TwigTongs) ate a arte definitiva. */
+    item HS_ReinforcedWoodenTongs
+    {
+        DisplayCategory = Tool,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = TwigTongs,
+        Tooltip = Tooltip_HS_ReinforcedWoodenTongs,
+        ConditionMax = 5,
+        ConditionLowerChanceOneIn = 1,
+        BreakSound = PlankBreak,
+        StaticModel = Base.Tongs_Twine,
+        WorldStaticModel = Base.Tongs_Twine,
+        Tags = base:crudetongs;base:crude;base:isfirefuel;base:showcondition,
+    }
+
+    /* Conserva na gordura (confit): legumes cozidos e cobertos de sebo, sem vinagre e sem sal.
+       Item proprio em vez das Canned* vanilla porque: (1) o pote vanilla, ao cozinhar, ganha 730 dias de validade
+       (RecipeCodeOnCooked.cannedFood, fixo no Java) e (2) abrir o pote vanilla sempre devolve uma tampa de metal
+       (RecipeCodeOnCreate.applyLidCondition cria Base.JarLid). Aqui a validade e fixa no script e nada devolve tampa.
+       Mais fraca que o picles do jogo: 180/360 dias contra 730/1560 depois de cozido, e enjoa um pouco (gordurenta).
+       Ja sai pronta (a receita pede fogo aceso perto), sem etapa de cozinhar o pote.
+       Icone e modelo provisorios do pote vanilla de cenoura. */
+    item HS_ConfitJar
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.9,
+        Icon = JarBrown,
+        Tooltip = Tooltip_HS_ConfitJar,
+        DaysFresh = 180,
+        DaysTotallyRotten = 360,
+        CantEat = true,
+        HungerChange = -40.0,
+        UnhappyChange = 10,
+        Calories = 225.0,
+        Carbohydrates = 30.0,
+        Lipids = 12.0,
+        Proteins = 3.0,
+        WorldStaticModel = Base.JarFoodCarrots_Ground,
+        Tags = base:hidehungerchange,
+    }
+
+    /* Pote aberto: copia do CannedCarrots_Open. Estraga em 2 a 4 dias e devolve so o pote vazio (a tampa de sebo se perde). */
+    item HS_ConfitJar_Open
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.9,
+        Icon = JarBrown,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        StaticModel = Base.JarFoodOrange_Open,
+        WorldStaticModel = Base.JarFoodOrange_Open,
+        ReplaceOnUse = Base.EmptyJar,
+        FoodType = Vegetables,
+        EvolvedRecipe = Soup:8;Stew:8;Pie:8;Stir fry:8;Sandwich:4;Salad:4;Rice:8;Pasta:8,
+        HungerChange = -40.0,
+        UnhappyChange = 10,
+        Calories = 225.0,
+        Carbohydrates = 30.0,
+        Lipids = 12.0,
+        Proteins = 3.0,
+        EatType = Candrink,
+    }
+
+    /* Lamparina de barro: barro modelado a mao e queimado no forno, queima sebo (ou banha, ou oleo vegetal).
+       Mesma ideia do lampiao (Lantern_Hurricane): drainable com DisappearOnUse = false, entao nao some quando a carga
+       acaba e recarrega com 1 sebo. Portatil como o lampiao (base:unlitlantern / base:litlantern: apaga ao sair da mao,
+       ao ser guardada ou largada, HS_LightSources.lua). Nao fica acesa no inventario como a vela: seria melhor que o
+       lampiao de metal, que precisa da mao.
+       Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5, e queima mais rapido (UseDelta 0.01 contra 0.007, ~70% da duracao).
+       Sem base:startfire: e so luz (a vela e a tocha ja acendem fogo).
+       Icones e modelos provisorios: os da vela de sebo e da panela de barro crua, ate a arte definitiva. */
+    item HS_ClayOilLampUnfired
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = HS_ClayCookingPotUnfired,
+        StaticModel = Homespun.HS_ClayCookingPotUnfired,
+        WorldStaticModel = Homespun.HS_ClayCookingPotUnfired,
+    }
+
+    item HS_ClayOilLamp
+    {
+        DisplayCategory = LightSource,
+        ItemType = base:drainable,
+        Weight = 0.4,
+        Icon = HS_TallowCandle,
+        Tooltip = Tooltip_HS_ClayOilLamp,
+        DisappearOnUse = false,
+        UseDelta = 0.01,
+        cantBeConsolided = true,
+        UseWhileEquipped = false,
+        primaryAnimMask = holdingbagright,
+        secondaryAnimMask = holdingbagleft,
+        StaticModel = Homespun.HS_TallowCandle,
+        WorldStaticModel = Homespun.HS_TallowCandle,
+        Tags = base:unlitlantern,
+        DoubleClickRecipe = HS_LightClayOilLamp,
+    }
+
+    item HS_ClayOilLampLit
+    {
+        DisplayCategory = LightSource,
+        ItemType = base:drainable,
+        Weight = 0.4,
+        Icon = HS_TallowCandleLit,
+        Tooltip = Tooltip_HS_ClayOilLamp,
+        ActivatedItem = false,
+        DisappearOnUse = false,
+        LightDistance = 9,
+        LightStrength = 1.2,
+        TorchCone = false,
+        UseDelta = 0.01,
+        cantBeConsolided = true,
+        primaryAnimMask = holdingbagright,
+        secondaryAnimMask = holdingbagleft,
+        StaticModel = Homespun.HS_TallowCandleLit,
+        WorldStaticModel = Homespun.HS_TallowCandleLit,
+        Tags = base:litlantern,
+        ReplaceOnExtinguish = Homespun.HS_ClayOilLamp,
+        DoubleClickRecipe = HS_ExtinguishClayOilLamp,
+    }
 }

@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Prepare Shortbread Cookies (barro)",
     "HS_Get6CookiesClay": "Get 6 Cookies (barro)",
     "HS_MakeBoneShearingCombHead": "Entalhar cabeça de pente de osso",
-    "HS_AssembleBoneShearingComb": "Montar pente de osso afiado"
+    "HS_AssembleBoneShearingComb": "Montar pente de osso afiado",
+    "HS_DrawWire": "Puxar arame na fieira",
+    "HS_MakeReinforcedWoodenTongs": "Fazer tenaz de madeira reforçada",
+    "HS_MakeConfitJar": "Conservar legumes em gordura",
+    "HS_OpenConfitJar": "Abrir frasco de legumes em gordura",
+    "HS_MakeClayOilLamp": "Moldar candeia de barro",
+    "HS_FireClayOilLamp": "Cozer candeia de barro",
+    "HS_RefillClayOilLamp": "Encher candeia de barro",
+    "HS_LightClayOilLamp": "Acender candeia de barro",
+    "HS_ExtinguishClayOilLamp": "Apagar candeia de barro"
 }

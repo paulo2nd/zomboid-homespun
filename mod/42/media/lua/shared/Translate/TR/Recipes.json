@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Kurabiye Hazırla (Shortbread) (kil)",
     "HS_Get6CookiesClay": "6 Kurabiye Çıkar (kil)",
     "HS_MakeBoneShearingCombHead": "Kemik tarak başı oy",
-    "HS_AssembleBoneShearingComb": "Bilenmiş kemik tarağı birleştir"
+    "HS_AssembleBoneShearingComb": "Bilenmiş kemik tarağı birleştir",
+    "HS_DrawWire": "Tel çek",
+    "HS_MakeReinforcedWoodenTongs": "Güçlendirilmiş tahta maşa yap",
+    "HS_MakeConfitJar": "Sebzeleri yağda sakla",
+    "HS_OpenConfitJar": "Yağda sebze kavanozunu aç",
+    "HS_MakeClayOilLamp": "Kil kandil şekillendir",
+    "HS_FireClayOilLamp": "Kil kandili pişir",
+    "HS_RefillClayOilLamp": "Kil kandili doldur",
+    "HS_LightClayOilLamp": "Kil kandili yak",
+    "HS_ExtinguishClayOilLamp": "Kil kandili söndür"
 }

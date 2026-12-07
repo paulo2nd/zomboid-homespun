@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Untuk memanggang kue kering. Bakar di tungku sebelum dipakai.",
     "Tooltip_HS_ClayFryingPan": "Untuk tumisan hingga 3 bahan. Bukan senjata.",
     "Tooltip_HS_BoneShearingComb": "Mencukur domba dengan lambat, tanpa logam. Butuh Perawatan Hewan 3 dan cepat aus.",
-    "Tooltip_HS_ShearingCombSkill": "Butuh %1 level 3."
+    "Tooltip_HS_ShearingCombSkill": "Butuh %1 level 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Penjepit sederhana untuk tempa. Tahan beberapa kali pakai alih-alih patah pada pemakaian pertama, tetapi jauh lebih cepat aus daripada penjepit besi.",
+    "Tooltip_HS_ConfitJar": "Sayur disegel dengan lemak hewan, tanpa cuka atau garam. Tahan berbulan-bulan, bukan bertahun-tahun seperti acar cuka.",
+    "Tooltip_HS_ClayOilLamp": "Membakar lemak hewan, lemak babi, atau minyak sayur. Isi ulang saat habis. Lebih redup dan lebih cepat habis daripada lentera badai. Padam saat dilepas dari tangan."
 }

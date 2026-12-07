@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Per coure galetes. Cou-la al forn abans de fer-la servir.",
     "Tooltip_HS_ClayFryingPan": "Per a saltejats de fins a 3 ingredients. No és una arma.",
     "Tooltip_HS_BoneShearingComb": "Esquila ovelles a poc a poc, sense metall. Requereix Cura d'animals 3 i es desgasta ràpid.",
-    "Tooltip_HS_ShearingCombSkill": "Requereix %1 nivell 3."
+    "Tooltip_HS_ShearingCombSkill": "Requereix %1 nivell 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Tenalles rústiques per a la farga. Aguanten uns quants usos en lloc de trencar-se al primer, però es desgasten molt més de pressa que les de ferro.",
+    "Tooltip_HS_ConfitJar": "Verdures segellades amb sèu, sense vinagre ni sal. Duren mesos, no anys com una conserva en vinagre.",
+    "Tooltip_HS_ClayOilLamp": "Crema sèu, llard o oli vegetal. Omple'l quan s'acabi. Fa menys llum i es gasta més de pressa que el fanal. S'apaga en deixar-lo de la mà."
 }

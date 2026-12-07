@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Per cuocere biscotti. Cuocila nella fornace prima dell'uso.",
     "Tooltip_HS_ClayFryingPan": "Per saltati fino a 3 ingredienti. Non è un'arma.",
     "Tooltip_HS_BoneShearingComb": "Tosa le pecore lentamente, senza metallo. Richiede Cura degli animali 3 e si consuma in fretta.",
-    "Tooltip_HS_ShearingCombSkill": "Richiede %1 livello 3."
+    "Tooltip_HS_ShearingCombSkill": "Richiede %1 livello 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Tenaglie rustiche per la forgia. Reggono qualche lavorazione invece di rompersi alla prima, ma si consumano molto prima di quelle di ferro.",
+    "Tooltip_HS_ConfitJar": "Verdure sigillate nel sego, senza aceto né sale. Durano mesi, non anni come una conserva sott'aceto.",
+    "Tooltip_HS_ClayOilLamp": "Brucia sego, strutto o olio vegetale. Riempila quando è vuota. Illumina meno e si consuma prima della lanterna. Si spegne quando la lasci."
 }

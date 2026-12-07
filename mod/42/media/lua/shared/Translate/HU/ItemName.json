@@ -35,5 +35,11 @@
     "Homespun.HS_ClayCookiesShortbreadDough": "Tepsi Omlós Kalács Süti (agyag)",
     "Homespun.HS_ClayPanFriedVegetables": "Párolt Zöldség (agyag)",
     "Homespun.HS_BoneShearingCombHead": "Csontfésűfej",
-    "Homespun.HS_BoneShearingComb": "Élezett csontfésű"
+    "Homespun.HS_BoneShearingComb": "Élezett csontfésű",
+    "Homespun.HS_ReinforcedWoodenTongs": "Megerősített fafogó",
+    "Homespun.HS_ConfitJar": "Zsírban eltett zöldség",
+    "Homespun.HS_ConfitJar_Open": "Felbontott zsírban eltett zöldség",
+    "Homespun.HS_ClayOilLampUnfired": "Égetetlen agyagmécses",
+    "Homespun.HS_ClayOilLamp": "Agyagmécses",
+    "Homespun.HS_ClayOilLampLit": "Égő agyagmécses"
 }

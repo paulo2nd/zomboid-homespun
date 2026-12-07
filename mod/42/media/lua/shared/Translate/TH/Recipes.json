@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "เตรียมคุกกี้ชอร์ตเบรด (ดิน)",
     "HS_Get6CookiesClay": "แบ่งคุกกี้ 6 ชิ้น (ดิน)",
     "HS_MakeBoneShearingCombHead": "แกะสลักหัวหวีกระดูก",
-    "HS_AssembleBoneShearingComb": "ประกอบหวีกระดูกลับคม"
+    "HS_AssembleBoneShearingComb": "ประกอบหวีกระดูกลับคม",
+    "HS_DrawWire": "ดึงลวด",
+    "HS_MakeReinforcedWoodenTongs": "ทำคีมไม้เสริมแรง",
+    "HS_MakeConfitJar": "ถนอมผักในไขมัน",
+    "HS_OpenConfitJar": "เปิดโถผักดองในไขมัน",
+    "HS_MakeClayOilLamp": "ปั้นตะเกียงดินเผา",
+    "HS_FireClayOilLamp": "เผาตะเกียงดินเผา",
+    "HS_RefillClayOilLamp": "เติมตะเกียงดินเผา",
+    "HS_LightClayOilLamp": "จุดตะเกียงดินเผา",
+    "HS_ExtinguishClayOilLamp": "ดับตะเกียงดินเผา"
 }

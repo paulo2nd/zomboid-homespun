@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Butterkekse zubereiten (Ton)",
     "HS_Get6CookiesClay": "6 Kekse nehmen (Ton)",
     "HS_MakeBoneShearingCombHead": "Knochenkammkopf schnitzen",
-    "HS_AssembleBoneShearingComb": "Geschärften Knochenkamm zusammensetzen"
+    "HS_AssembleBoneShearingComb": "Geschärften Knochenkamm zusammensetzen",
+    "HS_DrawWire": "Draht ziehen",
+    "HS_MakeReinforcedWoodenTongs": "Verstärkte Holzzange herstellen",
+    "HS_MakeConfitJar": "Gemüse in Fett einlegen",
+    "HS_OpenConfitJar": "Glas mit Gemüse in Fett öffnen",
+    "HS_MakeClayOilLamp": "Tonöllampe formen",
+    "HS_FireClayOilLamp": "Tonöllampe brennen",
+    "HS_RefillClayOilLamp": "Tonöllampe auffüllen",
+    "HS_LightClayOilLamp": "Tonöllampe anzünden",
+    "HS_ExtinguishClayOilLamp": "Tonöllampe löschen"
 }

@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Preparar galletes (fang)",
     "HS_Get6CookiesClay": "Traure 6 galletes (fang)",
     "HS_MakeBoneShearingCombHead": "Tallar capçal de pinta d'os",
-    "HS_AssembleBoneShearingComb": "Muntar pinta d'os esmolada"
+    "HS_AssembleBoneShearingComb": "Muntar pinta d'os esmolada",
+    "HS_DrawWire": "Estirar filferro",
+    "HS_MakeReinforcedWoodenTongs": "Fer tenalles de fusta reforçades",
+    "HS_MakeConfitJar": "Conservar verdures en greix",
+    "HS_OpenConfitJar": "Obrir pot de verdures en greix",
+    "HS_MakeClayOilLamp": "Modelar llum d'oli de fang",
+    "HS_FireClayOilLamp": "Coure llum d'oli de fang",
+    "HS_RefillClayOilLamp": "Omplir llum d'oli de fang",
+    "HS_LightClayOilLamp": "Encendre llum d'oli de fang",
+    "HS_ExtinguishClayOilLamp": "Apagar llum d'oli de fang"
 }

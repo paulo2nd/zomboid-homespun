@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Przygotuj ciasterczka kruche (glina)",
     "HS_Get6CookiesClay": "Weź 6 ciasteczek (glina)",
     "HS_MakeBoneShearingCombHead": "Wyrzeźbij głowicę kościanego grzebienia",
-    "HS_AssembleBoneShearingComb": "Złóż naostrzony kościany grzebień"
+    "HS_AssembleBoneShearingComb": "Złóż naostrzony kościany grzebień",
+    "HS_DrawWire": "Ciągnij drut",
+    "HS_MakeReinforcedWoodenTongs": "Zrób wzmocnione drewniane szczypce",
+    "HS_MakeConfitJar": "Zakonserwuj warzywa w tłuszczu",
+    "HS_OpenConfitJar": "Otwórz słoik warzyw w tłuszczu",
+    "HS_MakeClayOilLamp": "Uformuj glinianą lampkę oliwną",
+    "HS_FireClayOilLamp": "Wypal glinianą lampkę oliwną",
+    "HS_RefillClayOilLamp": "Napełnij glinianą lampkę oliwną",
+    "HS_LightClayOilLamp": "Zapal glinianą lampkę oliwną",
+    "HS_ExtinguishClayOilLamp": "Zgaś glinianą lampkę oliwną"
 }

@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "製作脆餅曲奇 (陶)",
     "HS_Get6CookiesClay": "獲得6個餅乾 (陶)",
     "HS_MakeBoneShearingCombHead": "雕刻骨梳頭",
-    "HS_AssembleBoneShearingComb": "組裝磨利骨梳"
+    "HS_AssembleBoneShearingComb": "組裝磨利骨梳",
+    "HS_DrawWire": "拉製鐵絲",
+    "HS_MakeReinforcedWoodenTongs": "製作加固木鉗",
+    "HS_MakeConfitJar": "用油脂封存蔬菜",
+    "HS_OpenConfitJar": "打開油封蔬菜罐",
+    "HS_MakeClayOilLamp": "捏製陶油燈",
+    "HS_FireClayOilLamp": "燒製陶油燈",
+    "HS_RefillClayOilLamp": "給陶油燈加油",
+    "HS_LightClayOilLamp": "點燃陶油燈",
+    "HS_ExtinguishClayOilLamp": "熄滅陶油燈"
 }

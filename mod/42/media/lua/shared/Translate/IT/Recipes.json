@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Prepara biscotti di pasta frolla (argilla)",
     "HS_Get6CookiesClay": "Prendi 6 biscotti (argilla)",
     "HS_MakeBoneShearingCombHead": "Intaglia testa di pettine d'osso",
-    "HS_AssembleBoneShearingComb": "Assembla pettine d'osso affilato"
+    "HS_AssembleBoneShearingComb": "Assembla pettine d'osso affilato",
+    "HS_DrawWire": "Trafilare filo di ferro",
+    "HS_MakeReinforcedWoodenTongs": "Fare tenaglie di legno rinforzate",
+    "HS_MakeConfitJar": "Conservare verdure sotto grasso",
+    "HS_OpenConfitJar": "Aprire barattolo di verdure sotto grasso",
+    "HS_MakeClayOilLamp": "Modellare lucerna d'argilla",
+    "HS_FireClayOilLamp": "Cuocere lucerna d'argilla",
+    "HS_RefillClayOilLamp": "Riempire lucerna d'argilla",
+    "HS_LightClayOilLamp": "Accendere lucerna d'argilla",
+    "HS_ExtinguishClayOilLamp": "Spegnere lucerna d'argilla"
 }

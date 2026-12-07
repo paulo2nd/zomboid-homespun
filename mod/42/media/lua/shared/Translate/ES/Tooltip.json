@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Para hornear galletas. Cuécela en el horno antes de usarla.",
     "Tooltip_HS_ClayFryingPan": "Para salteados de hasta 3 ingredientes. No es un arma.",
     "Tooltip_HS_BoneShearingComb": "Esquila ovejas despacio, sin metal. Requiere Cuidado de animales 3 y se desgasta rápido.",
-    "Tooltip_HS_ShearingCombSkill": "Requiere %1 nivel 3."
+    "Tooltip_HS_ShearingCombSkill": "Requiere %1 nivel 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Tenazas rústicas para la forja. Aguantan varios usos en vez de romperse al primero, pero se desgastan mucho más rápido que las de hierro.",
+    "Tooltip_HS_ConfitJar": "Verduras selladas con sebo, sin vinagre ni sal. Duran meses, no años como una conserva en vinagre.",
+    "Tooltip_HS_ClayOilLamp": "Quema sebo, manteca o aceite vegetal. Rellénalo cuando se acabe. Ilumina menos y se gasta más rápido que el farol. Se apaga al soltarlo de la mano."
 }

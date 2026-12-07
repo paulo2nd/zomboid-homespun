@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "Préparer des biscuits sablés (argile)",
     "HS_Get6CookiesClay": "Récupérer les biscuits (argile)",
     "HS_MakeBoneShearingCombHead": "Sculpter une tête de peigne en os",
-    "HS_AssembleBoneShearingComb": "Assembler un peigne en os affûté"
+    "HS_AssembleBoneShearingComb": "Assembler un peigne en os affûté",
+    "HS_DrawWire": "Tréfiler du fil de fer",
+    "HS_MakeReinforcedWoodenTongs": "Fabriquer des pinces en bois renforcées",
+    "HS_MakeConfitJar": "Confire des légumes dans la graisse",
+    "HS_OpenConfitJar": "Ouvrir un bocal de légumes confits",
+    "HS_MakeClayOilLamp": "Modeler une lampe à huile en argile",
+    "HS_FireClayOilLamp": "Cuire une lampe à huile en argile",
+    "HS_RefillClayOilLamp": "Remplir une lampe à huile en argile",
+    "HS_LightClayOilLamp": "Allumer une lampe à huile en argile",
+    "HS_ExtinguishClayOilLamp": "Éteindre une lampe à huile en argile"
 }

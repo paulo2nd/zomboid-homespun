@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Pikkuleipien paistamiseen. Polta uunissa ennen käyttöä.",
     "Tooltip_HS_ClayFryingPan": "Wokkiin enintään 3 ainesosaa. Ei ase.",
     "Tooltip_HS_BoneShearingComb": "Keritsee lampaita hitaasti ilman metallia. Vaatii Eläintenhoito 3 ja kuluu nopeasti.",
-    "Tooltip_HS_ShearingCombSkill": "Vaatii %1 tason 3."
+    "Tooltip_HS_ShearingCombSkill": "Vaatii %1 tason 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Alkeelliset ahjopihdit. Kestävät muutaman käyttökerran eivätkä hajoa heti, mutta kuluvat paljon rautapihtejä nopeammin.",
+    "Tooltip_HS_ConfitJar": "Vihanneksia taliin suljettuna, ilman etikkaa tai suolaa. Säilyy kuukausia, ei vuosia kuten etikkasäilyke.",
+    "Tooltip_HS_ClayOilLamp": "Polttaa talia, laardia tai kasviöljyä. Täytä, kun se on tyhjä. Valaisee heikommin ja kuluu nopeammin kuin myrskylyhty. Sammuu, kun päästät irti."
 }

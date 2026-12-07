@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": "ショートブレッドクッキーの生地を作る (粘土)",
     "HS_Get6CookiesClay": "クッキーを6個焼く (粘土)",
     "HS_MakeBoneShearingCombHead": "骨の櫛の頭を彫る",
-    "HS_AssembleBoneShearingComb": "研いだ骨の櫛を組み立てる"
+    "HS_AssembleBoneShearingComb": "研いだ骨の櫛を組み立てる",
+    "HS_DrawWire": "針金を引く",
+    "HS_MakeReinforcedWoodenTongs": "補強した木製トングを作る",
+    "HS_MakeConfitJar": "野菜を脂で保存する",
+    "HS_OpenConfitJar": "脂漬け野菜の瓶を開ける",
+    "HS_MakeClayOilLamp": "土製オイルランプを成形する",
+    "HS_FireClayOilLamp": "土製オイルランプを焼く",
+    "HS_RefillClayOilLamp": "土製オイルランプに補充する",
+    "HS_LightClayOilLamp": "土製オイルランプを点ける",
+    "HS_ExtinguishClayOilLamp": "土製オイルランプを消す"
 }

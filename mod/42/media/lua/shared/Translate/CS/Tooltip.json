@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "Na pečení sušenek. Před použitím vypálit v peci.",
     "Tooltip_HS_ClayFryingPan": "Na restování až 3 přísad. Není to zbraň.",
     "Tooltip_HS_BoneShearingComb": "Pomalu stříhá ovce bez kovu. Vyžaduje Péči o zvířata 3 a rychle se opotřebí.",
-    "Tooltip_HS_ShearingCombSkill": "Vyžaduje %1 na úrovni 3."
+    "Tooltip_HS_ShearingCombSkill": "Vyžaduje %1 na úrovni 3.",
+    "Tooltip_HS_ReinforcedWoodenTongs": "Primitivní kovářské kleště. Vydrží několik použití, místo aby se zlomily hned napoprvé, ale opotřebí se mnohem rychleji než železné.",
+    "Tooltip_HS_ConfitJar": "Zelenina zalitá lojem, bez octa a soli. Vydrží měsíce, ne roky jako nakládaná v octě.",
+    "Tooltip_HS_ClayOilLamp": "Spaluje lůj, sádlo nebo rostlinný olej. Doplň, když dojde. Svítí slaběji a dojde rychleji než petrolejka. Zhasne, když ji pustíš z ruky."
 }

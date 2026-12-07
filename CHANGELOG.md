@@ -2,13 +2,17 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
-## v0.3.3
+## v0.4.0
 
 ### Changes
 - Bone shears no longer shear sheep, like the game's own scissors.
 
 ### New
 - Sharpened bone comb: shears sheep without metal. Carve the head from an animal bone (Carving 4, knife or sharp stone), then assemble it with a small handle and leather strips. Shearing takes 2.5x longer than with metal shears, needs Animal Care 3, and the comb wears out fast (5 condition).
+- Wire from the draw plate: at the primitive forge, draw a quarter bar into a full roll of wire with the game's draw plate (Blacksmithing 2, charcoal, hammer, tongs). The draw plate had no use before, and wire only came from loot, which blocked the wooden bucket and with it the Forge and Advanced Forge.
+- Reinforced wooden tongs (Carving 2): two carved sticks, a peg or nail and leather strips. Count as crude tongs at the forge but last 5 condition instead of breaking on the first use. Still not accepted where iron tongs are required.
+- Vegetables preserved in fat: the same vegetables as the game's jars, sealed with 2 tallow (or lard) and the tallow-sealed wooden lid, near a lit fire. No vinegar or salt. Keeps 180 days fresh (a cooked pickled jar keeps about 2 years). Opening it gives back only the empty jar. Same learning as the game's jars (Farming magazine 5 or Cooking 8).
+- Clay oil lamp: shape it by hand from 1 clay, fire it in the kiln, fill it with 1 tallow, lard or vegetable oil. Refillable, it does not disappear when empty. Dimmer than the hurricane lantern (radius 9 instead of 15) and burns about 30% faster. Held in the hand like a lantern; it goes out when unequipped, stored or dropped.
 
 ## v0.3.2
 

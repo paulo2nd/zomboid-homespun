@@ -21,5 +21,8 @@
     "Tooltip_HS_ClayBakingTray": "クッキーを焼くためのもの。使う前に窯で焼成すること。",
     "Tooltip_HS_ClayFryingPan": "材料3つまでの炒め物用。武器ではない。",
     "Tooltip_HS_BoneShearingComb": "金属なしで羊の毛をゆっくり刈れる。動物の世話 3 が必要で、すぐに摩耗する。",
-    "Tooltip_HS_ShearingCombSkill": "%1 レベル3が必要。"
+    "Tooltip_HS_ShearingCombSkill": "%1 レベル3が必要。",
+    "Tooltip_HS_ReinforcedWoodenTongs": "簡素な鍛冶用トング。最初の一回で壊れずに数回使えるが、鉄のトングよりずっと早く傷む。",
+    "Tooltip_HS_ConfitJar": "獣脂で封をした野菜。酢も塩もいらない。酢漬けのように何年もはもたず、数か月で傷む。",
+    "Tooltip_HS_ClayOilLamp": "獣脂、ラード、植物油を燃やす。空になったら補充する。ハリケーンランタンより暗く、早く燃え尽きる。手から離すと消える。"
 }

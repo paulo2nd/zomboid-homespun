@@ -48,3 +48,6 @@ function ISDropWorldItemAction:complete()
     end
     return originalDrop(self)
 end
+
+-- v0.4 (Paulo, 2026-12-06): a lamparina de barro acesa apaga do mesmo jeito, como o lampiao vanilla.
+UNLIT["Homespun.HS_ClayOilLampLit"] = "Homespun.HS_ClayOilLamp"

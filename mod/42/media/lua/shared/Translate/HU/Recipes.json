@@ -42,5 +42,14 @@
     "HS_MakeShortbreadCookieDoughClay": " (agyag)",
     "HS_Get6CookiesClay": " (agyag)",
     "HS_MakeBoneShearingCombHead": "Csontfésűfej faragása",
-    "HS_AssembleBoneShearingComb": "Élezett csontfésű összeszerelése"
+    "HS_AssembleBoneShearingComb": "Élezett csontfésű összeszerelése",
+    "HS_DrawWire": "Drót húzása",
+    "HS_MakeReinforcedWoodenTongs": "Megerősített fafogó készítése",
+    "HS_MakeConfitJar": "Zöldség eltevése zsírba",
+    "HS_OpenConfitJar": "Zsírban eltett zöldség felbontása",
+    "HS_MakeClayOilLamp": "Agyagmécses formázása",
+    "HS_FireClayOilLamp": "Agyagmécses kiégetése",
+    "HS_RefillClayOilLamp": "Agyagmécses feltöltése",
+    "HS_LightClayOilLamp": "Agyagmécses meggyújtása",
+    "HS_ExtinguishClayOilLamp": "Agyagmécses eloltása"
 }

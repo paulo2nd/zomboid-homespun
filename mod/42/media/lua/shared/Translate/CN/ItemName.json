@@ -35,5 +35,11 @@
     "Homespun.HS_ClayCookiesShortbreadDough": "烤板 (脆饼曲奇) (陶)",
     "Homespun.HS_ClayPanFriedVegetables": "平底煎锅 (炒菜) (陶)",
     "Homespun.HS_BoneShearingCombHead": "骨梳头",
-    "Homespun.HS_BoneShearingComb": "磨利骨梳"
+    "Homespun.HS_BoneShearingComb": "磨利骨梳",
+    "Homespun.HS_ReinforcedWoodenTongs": "加固木钳",
+    "Homespun.HS_ConfitJar": "油封蔬菜罐",
+    "Homespun.HS_ConfitJar_Open": "打开的油封蔬菜罐",
+    "Homespun.HS_ClayOilLampUnfired": "未烧制的陶油灯",
+    "Homespun.HS_ClayOilLamp": "陶油灯",
+    "Homespun.HS_ClayOilLampLit": "点燃的陶油灯"
 }

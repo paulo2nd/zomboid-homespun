@@ -122,3 +122,13 @@ end
 
 Events.OnGameStart.Add(function() applyAll("OnGameStart") end)
 Events.OnServerStarted.Add(function() applyAll("OnServerStarted") end)
+
+-- v0.4 (Paulo, 2026-12-06): a conserva na gordura segue a opcao 22 (pedir aprender), como a conserva com tampa de madeira.
+-- Bloco separado para nao mexer no applyAll acima; usa as mesmas funcoes locais (opt, recipe, setProp).
+local function applyV04(when)
+    local r = recipe("HS_MakeConfitJar")
+    if r then setProp(r, "NeedToBeLearn = " .. (opt("RecipesNeedLearning", true) and "true" or "false") .. ",") end
+end
+
+Events.OnGameStart.Add(function() applyV04("OnGameStart") end)
+Events.OnServerStarted.Add(function() applyV04("OnServerStarted") end)
