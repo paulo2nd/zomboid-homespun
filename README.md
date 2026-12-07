@@ -32,7 +32,7 @@ Homespun fixes that. Every industrial item that locks you out of a proper wilder
 
 **No forge needed.** A carved wooden gambrel stands in for the butcher's large hook. Bone buckles work in every leather recipe that wants a buckle. Green-wood glass jacks count as pliers for glassblowing (they burn up fast). A stone hoe digs, plows and pulls stumps, badly. A clay baking tray bakes cookies and a clay frying pan does stir-fry. And a wooden lever pulls planks off your barricades, but it won't pry a door open and you really don't want to fight with it.
 
-**Forge and hearth.** Reinforced wooden tongs that survive a few trips to the forge instead of snapping on the first one (still no good where iron tongs are required). A clay oil lamp you refill with tallow, lard or vegetable oil (2 per fill): it burns a long time and doesn't vanish when it runs dry, but it's dimmer than a hurricane lantern. And the game's draw plate finally does something: draw a quarter bar into wire at the primitive forge, so the wooden bucket, and the Forge after it, no longer depend on looted wire.
+**Forge and hearth.** Reinforced wooden tongs that survive a few trips to the forge instead of snapping on the first one (still no good where iron tongs are required). A clay oil lamp you refill with tallow, lard or vegetable oil (2 per fill, plus a new wick): it burns a long time and doesn't vanish when it runs dry, but it's dimmer than a hurricane lantern. And the game's draw plate finally does something: draw a quarter bar into wire at the primitive forge, so the wooden bucket, and the Forge after it, no longer depend on looted wire.
 
 ## Good to know
 

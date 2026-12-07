@@ -24,5 +24,5 @@
     "Tooltip_HS_ShearingCombSkill": "Needs %1 level 3.",
     "Tooltip_HS_ReinforcedWoodenTongs": "Crude tongs for the forge. Lasts a few crafts instead of breaking on the first, but wears out far faster than iron tongs.",
     "Tooltip_HS_ConfitJar": "Vegetables sealed in tallow, no vinegar or salt needed. Keeps for months, not years like a pickled jar.",
-    "Tooltip_HS_ClayOilLamp": "Burns tallow, lard or vegetable oil, 2 per refill. Long-lasting, but dimmer than a hurricane lantern. Goes out when unequipped."
+    "Tooltip_HS_ClayOilLamp": "Burns tallow, lard or vegetable oil, 2 per refill, plus a new wick (twine or rag). Long-lasting, but dimmer than a hurricane lantern. Goes out when unequipped."
 }

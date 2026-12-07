@@ -1039,7 +1039,8 @@ module Homespun
     }
 
     /* Encher: 2 sebos (ou banha, ou garrafas de oleo vegetal, misturados) enchem a lamparina, cheia ou nao, como o lampiao com 0,1 L.
-       Sao 2 porque a carga dura o dobro (Paulo, 2026-12-07). */
+       Sao 2 porque a carga dura o dobro (Paulo, 2026-12-07). Pavio novo a cada recarga (Paulo, 2026-12-07): barbante, como na
+       vela de sebo, ou tira de pano. */
     craftRecipe HS_RefillClayOilLamp
     {
         timedAction = Making,
@@ -1050,6 +1051,7 @@ module Homespun
         {
             item 1 [Homespun.HS_ClayOilLamp] mode:destroy flags[NotFull;AllowFavorite;InheritFavorite;ItemCount],
             item 2 [Homespun.HS_Tallow;Base.Lard;Base.OilVegetable] flags[ItemCount],
+            item 1 [Base.Twine;Base.RippedSheets],
         }
         outputs
         {
