@@ -2,11 +2,11 @@
 
 # Homespun: Pre-Industrial Survival
 
-A Project Zomboid (Build 42) mod for people who'd rather live in the woods than loot another hardware store.
+A Project Zomboid (Build 42) mod for people who'd rather live in the woods than loot another hardware store, or for people who play with rare loot.
 
 You know the feeling. You've got a cabin, a garden, a trap line, and then you need nails. Or matches to fire a pot. Or scissors to cut a sheet. And it's back to town you go.
 
-Homespun fixes that. Every industrial item that locks you out of a proper wilderness run gets a handmade version you can make from what you hunt, carve and gather. The catch: **the homemade stuff is always worse than the real thing.** Wooden pegs cost more to make, the tallow torch burns out fast, bone shears wear down quickly. Metal and store-bought items still work everywhere, so looting is still worth it. You just aren't stuck without it anymore.
+Homespun fixes that. Every industrial item that locks you out of a proper wilderness run gets a handmade version you can make from what you hunt, carve and gather. The catch: **the homemade stuff is always worse than the real thing.** Wooden pegs cost more to make, the tallow torch burns out fast, bone shears wear down quickly. Metal and looted items still work everywhere, so looting is still worth it. You just aren't stuck without it anymore.
 
 **[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850315912)**
 
@@ -14,15 +14,15 @@ Homespun fixes that. Every industrial item that locks you out of a proper wilder
 
 ![Fire and light](https://raw.githubusercontent.com/paulo2nd/zomboid-homespun/main/workshop/images/items_fire_light.png)
 
-**Fire and light.** Butcher an animal and you get animal fat (more from a cow than a rabbit, none from a mouse). Render it into tallow over a campfire, then wrap a stick in a rag soaked in it: that's your improvised torch. It only burns while you hold it and it can't be refuelled, but it lights anything a lighter does: campfires, fireplaces, forges, furnaces, pottery kilns. No more hoarding matches just to fire clay. (Your cigarettes still need a real lighter.) There's a tallow candle too, if you want a bit of light at home, and a clay oil lamp you refill with tallow, lard or vegetable oil (2 per fill, plus a new wick): it burns a long time and doesn't vanish when it runs dry, but it's dimmer than a hurricane lantern.
+**Fire and light.** Butcher an animal and you get animal fat (more from a cow than a rabbit, none from a mouse). Render it into tallow over a campfire, then wrap a stick in a rag soaked in it: that's your improvised torch. It only burns while you hold it and it can't be refuelled, but it lights anything a lighter does: campfires, fireplaces, forges, furnaces, pottery kilns. No more hoarding matches just to fire clay. (Your cigarettes still need a real lighter.) There's a tallow candle too, if you want a bit of light at home, and a clay oil lamp you refill with tallow, lard or vegetable oil (2 per fill, plus twine): it burns a long time and doesn't vanish when it runs dry, but it's dimmer than a hurricane lantern.
 
 ![Wood and building](https://raw.githubusercontent.com/paulo2nd/zomboid-homespun/main/workshop/images/items_wood_building.png)
 
-**Wood and building.** Carve wooden pegs and use them instead of nails on the simple stuff: basic walls, floors, frames, fences, starter furniture, farm stations. Hinges and door knobs get a leather and wood version for the basic wooden door and the fence gate (no key though). No saw? Carve some wedges, split the log with a stone maul and carve the halves into planks. You'll get 2 planks per log instead of 3. There's also a leather rain collector that holds a bit less than the tarp one.
+**Wood and building.** Carve wooden pegs and use them instead of nails on the simple stuff: basic walls, floors, frames, fences, starter furniture, farm stations. Hinges and door knobs get a leather and wood version for the basic wooden door and the fence gate (no key though). No saw? Carve some wedges, split the log with a stone maul and get 2 rough planks per log, which you can carve into planks. There's also a leather rain collector that holds a bit less than the tarp one.
 
 ![Cooking and water](https://raw.githubusercontent.com/paulo2nd/zomboid-homespun/main/workshop/images/items_cooking_water.png)
 
-**Cooking and water.** A clay cooking pot for soups and stews, a clay baking tray for cookies and a clay frying pan for stir-fry. A wooden lid sealed with tallow for canning, now preserving vegetables in fat: no vinegar or salt needed, but it keeps for months instead of years. A leather canteen.
+**Cooking and water.** A clay cooking pot for soups and stews, a clay baking tray for cookies and a clay frying pan for stir-fry. A wooden lid sealed with tallow for canning, now preserving vegetables in fat: no vinegar or salt needed, but it keeps for months instead of years. A leather canteen you can attach to your belt.
 
 ![Bone, leather and animals](https://raw.githubusercontent.com/paulo2nd/zomboid-homespun/main/workshop/images/items_bone_leather.png)
 
@@ -34,11 +34,11 @@ Homespun fixes that. Every industrial item that locks you out of a proper wilder
 
 ![Primitive forge](https://raw.githubusercontent.com/paulo2nd/zomboid-homespun/main/workshop/images/items_primitive_forge.png)
 
-**Primitive forge.** Reinforced wooden tongs that survive a few trips to the forge instead of snapping on the first one (still no good where iron tongs are required). And the game's draw plate finally does something: draw a quarter bar into wire at the primitive forge, so the wooden bucket, and the Forge after it, no longer depend on looted wire.
+**Primitive forge.** Reinforced wooden tongs that survive a few trips to the forge instead of snapping on the first one (still no good where iron tongs are required). And the game's draw plate finally does something: draw a quarter bar into wire at the primitive forge.
 
 ## Good to know
 
-- **Build 42**, tested on 42.22.
+- **Build 42**.
 - **Multiplayer works.** Server and clients stay in sync.
 - **Safe to add mid-save.** It doesn't replace any game file. If another mod already changed one of the recipes Homespun touches, Homespun leaves that recipe alone.
 - **Tweak it in the sandbox settings** (Homespun page): yields, costs, how far pegs go, and so on.
