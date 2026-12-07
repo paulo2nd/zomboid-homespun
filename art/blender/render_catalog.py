@@ -7,6 +7,8 @@ Rodar (background):
 Saida (so leitura do mod, nao grava nada em mod/):
   art/renders/catalogo/<model>.png   800x1000, modelo em cima e legenda embaixo
   art/renders/catalogo/_todos.png    folha com todos, 4 colunas
+  art/renders/catalogo/_steam.png    3840x2160 (16:9) para as screenshots da Workshop: um cartao por item, so o
+                                     nome em ingles, sem as versoes na mao
 
 Malhas, texturas e lista de itens vem do make_models.py (ITEMS, VANILLA, HAND_MODELS),
 nomes e descricoes de mod/42/media/lua/shared/Translate/PTBR (ItemName.json e Tooltip.json).
@@ -25,6 +27,7 @@ TMP = tempfile.mkdtemp(prefix="hs_cat_")  # texturas temporarias, para nao regra
 TR = os.path.join(mm.MEDIA, "lua/shared/Translate/PTBR")
 NAMES = json.load(open(os.path.join(TR, "ItemName.json"), encoding="utf-8"))
 TIPS = json.load(open(os.path.join(TR, "Tooltip.json"), encoding="utf-8"))
+NAMES_EN = json.load(open(os.path.join(mm.MEDIA, "lua/shared/Translate/EN/ItemName.json"), encoding="utf-8"))
 W, H_IMG, H_CAP = 800, 800, 200
 SUFFIXES = ("Lit", "Unfired", "_Open", "Head", "_Hand")
 
@@ -136,7 +139,40 @@ def save(px, path):
     bpy.data.images.remove(im)
 
 
-cards = []
+# folha 16:9 da Workshop: STEAM_COLS x STEAM_ROWS cartoes de SW x (SW + SC) px, centrados em 3840 x 2160
+SHEET_W, SHEET_H, STEAM_COLS, STEAM_ROWS = 3840, 2160, 10, 4
+SW, SC = 380, 70
+
+
+def steam_caption(lines, path):
+    """Nome centrado, ate 2 linhas, num quadro SW x SC (mesma tecnica do shoot_caption)."""
+    sc.display.shading.color_type = "OBJECT"
+    for o in sc.objects:
+        o.hide_render = o.type == "MESH"
+    size = 0.5
+    top = 100.0 + (len(lines) - 1) * size * 1.25 / 2  # linhas centradas no quadro
+    texts = []
+    for k, txt in enumerate(lines):
+        cu = bpy.data.curves.new("t", "FONT")
+        cu.body = txt
+        cu.size = size
+        cu.align_x, cu.align_y = "CENTER", "CENTER"
+        ob = bpy.data.objects.new("t", cu)
+        ob.location = (100.0, top - k * size * 1.25, 0)
+        ob.color = (1.0, 0.85, 0.55, 1)
+        sc.collection.objects.link(ob)
+        texts.append(ob)
+    cam.location = (100.0, 100.0, 10.0)
+    cam.rotation_euler = (0, 0, 0)
+    cam.data.ortho_scale = 8.0
+    sc.render.resolution_x, sc.render.resolution_y = SW, SC
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    for ob in texts:
+        bpy.data.objects.remove(ob)
+
+
+cards, steam_cards = [], []
 for model, mesh, tex, extra in jobs:
     ob = objs[mesh or model]
     mm.set_tex(ob, texs[tex])
@@ -152,6 +188,13 @@ for model, mesh, tex, extra in jobs:
     card = np.concatenate([load(b), load(a)], 0)  # pixels de baixo para cima: legenda fica embaixo
     save(card, os.path.join(OUT, model + ".png"))
     cards.append(card)
+    if not extra.startswith("versão na mão"):
+        name_en = NAMES_EN.get(f"Homespun.{base_item}", base_item)
+        shoot_model(ob, a)
+        sc.render.resolution_x = sc.render.resolution_y = SW
+        bpy.ops.render.render(write_still=True)
+        steam_caption(textwrap.wrap(name_en, 24)[:2], b)
+        steam_cards.append(np.concatenate([load(b), load(a)], 0))
     print(f"[HS] catalogo: {model}")
 
 # folha com todos, 4 colunas, cartoes reduzidos para 300 x 375
@@ -165,4 +208,18 @@ for i, card in enumerate(cards):
     r, c = rows - 1 - i // cols, i % cols
     sheet[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] = card[iy][:, ix]
 save(sheet, os.path.join(OUT, "_todos.png"))
+
+# folha 16:9 da Workshop; a ultima linha fica centrada
+assert len(steam_cards) <= STEAM_COLS * STEAM_ROWS, f"{len(steam_cards)} cartoes nao cabem em {STEAM_COLS}x{STEAM_ROWS}"
+ch = SW + SC
+bg = steam_cards[0][0, 0].copy()
+sheet = np.tile(bg, (SHEET_H, SHEET_W, 1))
+x0, y0 = (SHEET_W - STEAM_COLS * SW) // 2, (SHEET_H - STEAM_ROWS * ch) // 2
+for i, card in enumerate(steam_cards):
+    r, c = i // STEAM_COLS, i % STEAM_COLS
+    n_row = min(STEAM_COLS, len(steam_cards) - r * STEAM_COLS)
+    x = x0 + (STEAM_COLS - n_row) * SW // 2 + c * SW
+    y = SHEET_H - y0 - (r + 1) * ch  # pixels de baixo para cima: linha 0 fica em cima
+    sheet[y:y + ch, x:x + SW] = card
+save(sheet, os.path.join(OUT, "_steam.png"))
 print(f"[HS] catalogo pronto: {len(cards)} modelos em {OUT}")
