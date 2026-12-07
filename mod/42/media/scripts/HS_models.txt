@@ -320,15 +320,10 @@ module Homespun
         mesh = WorldItems/HS_ClayOilLamp_Hand,
         texture = WorldItems/HS_ClayOilLamp,
         scale = 1.0,
-        attachment Bip01_Prop1
-        {
-            offset = 0.015 0.0133 0.0,
-            rotate = -94.8078 -85.9541 174.4184,
-        }
         attachment Bip01_Prop2
         {
-            offset = -0.0077 0.0093 0.0,
-            rotate = 118.31 -87.603 29.3687,
+            offset = -0.0131 -0.0221 0.0007,
+            rotate = 0.0 -86.9102 0.0,
         }
     }
 
@@ -337,15 +332,10 @@ module Homespun
         mesh = WorldItems/HS_ClayOilLampLit_Hand,
         texture = WorldItems/HS_ClayOilLampLit,
         scale = 1.0,
-        attachment Bip01_Prop1
-        {
-            offset = 0.015 0.0133 0.0,
-            rotate = -94.8078 -85.9541 174.4184,
-        }
         attachment Bip01_Prop2
         {
-            offset = -0.0077 0.0093 0.0,
-            rotate = 118.31 -87.603 29.3687,
+            offset = -0.0131 -0.0221 0.0007,
+            rotate = 0.0 -86.9102 0.0,
         }
     }
 

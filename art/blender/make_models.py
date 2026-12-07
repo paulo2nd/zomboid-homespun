@@ -685,10 +685,16 @@ def clay_oil_lamp(lit=False):
 
 
 # --- conserva na gordura: pote de vidro com legumes, camada branca de sebo e tampa de madeira ---
+LAMP_HAND_YAW = 0  # giro (graus, em torno do eixo vertical) para apontar o bico para a frente; ajustar no teste
+
+
 def clay_oil_lamp_hand(lit=False):
-    """Lamparina para a mao: mesma malha, origem na alca (onde a mao segura)."""
+    """Lamparina para a mao, na pose da tocha (HoldingUmbrella, braco dobrado a 90 graus):
+    mesma malha em pe, origem na alca (onde a mao segura), attachment Prop2 igual ao da tocha."""
     bm = clay_oil_lamp(lit)
     bmesh.ops.translate(bm, verts=bm.verts[:], vec=(0.06, 0, -0.019))
+    bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0),
+                     matrix=Matrix.Rotation(math.radians(LAMP_HAND_YAW), 3, "Z"))
     return bm
 
 
@@ -733,15 +739,13 @@ HAND_MODELS = [
     ("HS_TallowTorchLit_Hand", "HS_TallowTorchLit_Hand", "HS_TallowTorchLit", 0.7),
     ("HS_StoneHoe_Hand", "HS_StoneHoe_Hand", "HS_StoneHoe", 0.6),  # 0,64 m na mao, como a Plank vanilla (0,56 m)
     ("HS_WoodenLever_Hand", "HS_WoodenLever_Hand", "HS_WoodenLever", 0.7),
-    ("HS_ClayOilLamp_Hand", "HS_ClayOilLamp_Hand", "HS_ClayOilLamp", 1.0),
+    ("HS_ClayOilLamp_Hand", "HS_ClayOilLamp_Hand", "HS_ClayOilLamp", 1.0),        # pose da tocha
     ("HS_ClayOilLampLit_Hand", "HS_ClayOilLampLit_Hand", "HS_ClayOilLampLit", 1.0),
 ]
-# Itens segurados como lampiao (primaryAnimMask holdingbagright): rotacao copiada do model
-# Lantern_Hurricane_HandleUp vanilla (malha em pe, Y para cima, como a nossa). Offset zerado porque
-# a nossa malha de mao ja tem a origem na alca (o vanilla desce 22 cm ate a alca do lampiao).
-_LAMP = [("Bip01_Prop1", "0.015 0.0133 0.0", "-94.8078 -85.9541 174.4184"),
-         ("Bip01_Prop2", "-0.0077 0.0093 0.0", "118.31 -87.603 29.3687")]
-HAND_ATTACH = {"HS_ClayOilLamp_Hand": _LAMP, "HS_ClayOilLampLit_Hand": _LAMP}
+# Attachments especiais por model de mao (o padrao e o Prop2 da Plank, usado pela tocha).
+# A lamparina usa o padrao: pose da tocha (HoldingUmbrella). A tentativa com a rotacao do
+# Lantern_Hurricane_HandleUp (pose holdingbag) deixou a lamparina virada para tras (teste do Paulo, 2026-12-07).
+HAND_ATTACH = {}
 # Export FBX_SCALE_ALL + bake_space_transform: no identidade, vertices em metros, Y para cima.
 # Testes de 2026-12-02 foram inconsistentes (provavel cache de malha sem reiniciar o jogo). Mao em metros, como as armas.
 # Vanilla (vanilla-ref/models/*.x): frame identidade, metros, Y para cima, como o nosso export.
