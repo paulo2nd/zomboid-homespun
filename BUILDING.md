@@ -13,7 +13,7 @@ Compatível com multiplayer. Módulo e mod id: `Homespun`, prefixo `HS_`.
 | `art/blender/` | scripts Blender que geram modelos, texturas, ícones e o tileset |
 | `art/branding/` | imagens-fonte (poster, preview, vitrines) |
 | `art/tiles/` | fonte do tileset `homespun_01` (entrada do pz-pack) |
-| `scripts/` | `gen_pegs.py`: gera a sobrescrita "prego OU cavilha" |
+| `scripts/` | `gen_pegs.py`: gera a sobrescrita "prego OU cavilha"; `gen_wiki.py`: gera as páginas da wiki |
 | `workshop/` | página da Steam Workshop e script de montagem do upload |
 
 ## Arquivos gerados (não editar à mão)
@@ -23,16 +23,18 @@ Compatível com multiplayer. Módulo e mod id: `Homespun`, prefixo `HS_`.
 | `mod/42/media/scripts/HS_models.txt`, `media/models_X/WorldItems/*.fbx`, `media/textures/**/HS_*.png`, `art/renders/` | `art/blender/make_models.py` |
 | `mod/42/media/homespun.tiles`, `media/texturepacks/homespun.pack`, `art/tiles/` | `art/blender/make_tiles.py` (usa `tools/pz-pack`) |
 | `mod/42/media/lua/shared/HS_NailRecipes.lua` | `scripts/gen_pegs.py` (lê `vanilla-ref/`) |
+| páginas da wiki (`wiki/`, repositório próprio `zomboid-homespun.wiki.git`) | `scripts/gen_wiki.py` (lê `mod/` e os nomes em inglês de `vanilla-ref/lua/shared/Translate/EN/`) |
 
 Poster, preview e vitrines são imagens feitas à parte e não são geradas por script. O `mod/42/icon.png` é o `poster.png` reduzido para 128x128 (`sips -z 128 128 mod/42/poster.png --out mod/42/icon.png`).
 
 ## Requisitos para regerar (fora do repositório)
 
-Três scripts usam pastas locais que não vão para o git:
+Quatro scripts usam pastas locais que não vão para o git:
 
 | Pasta local | Usada por | Como recriar |
 |---|---|---|
 | `vanilla-ref/scripts/` | `scripts/gen_pegs.py` | copiar `media/scripts/` do jogo (inclui `generated/`) |
+| `vanilla-ref/lua/shared/Translate/EN/` | `scripts/gen_wiki.py` | copiar `media/lua/shared/Translate/EN/` do jogo |
 | `vanilla-ref/models/` | `art/blender/make_models.py` | malhas vanilla de referência de escala (`Candle`, `HandTorch`, `Log`, `Plank`, `JarLid`...) |
 | `tools/pz-pack/` | `art/blender/make_tiles.py` | `git clone https://github.com/ScottyThePilot/pz-pack` e `cargo build --release` |
 
@@ -46,6 +48,7 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 $BLENDER -b -P art/blender/make_models.py   -- "$PWD"
 $BLENDER -b -P art/blender/make_tiles.py    -- "$PWD"
 python3 scripts/gen_pegs.py          # depois de atualizar vanilla-ref com uma versão nova do jogo
+python3 scripts/gen_wiki.py wiki     # a cada versão; wiki/ é o clone da wiki (fora do git do mod): commit e push lá
 sh workshop/build_workshop.sh        # monta ~/Zomboid/Workshop/Homespun para o upload
 ```
 

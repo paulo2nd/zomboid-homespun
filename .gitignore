@@ -19,3 +19,6 @@ __pycache__/
 # Gerados só para conferência
 /art/renders/
 /art/tiles/_check/
+
+# Clone da wiki do GitHub (repositório próprio), gerada por scripts/gen_wiki.py
+/wiki/
