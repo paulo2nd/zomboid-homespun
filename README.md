@@ -1,4 +1,4 @@
-![Homespun: Pre-Industrial Survival](https://i.postimg.cc/rFRYzJRK/banner-hero.png)
+![Homespun: Pre-Industrial Survival](https://raw.githubusercontent.com/paulo2nd/zomboid-homespun/main/workshop/images/banner_hero.png)
 
 # Homespun: Pre-Industrial Survival
 
