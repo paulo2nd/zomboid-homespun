@@ -811,7 +811,8 @@ module Homespun
        acaba e recarrega com 1 sebo. Portatil como o lampiao (base:unlitlantern / base:litlantern: apaga ao sair da mao,
        ao ser guardada ou largada, HS_LightSources.lua). Nao fica acesa no inventario como a vela: seria melhor que o
        lampiao de metal, que precisa da mao.
-       Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5, e queima mais rapido (UseDelta 0.01 contra 0.007, ~70% da duracao).
+       Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5. Carga longa (UseDelta 0.005, era 0.01; lampiao 0.007), mas cada recarga
+       custa 2 sebos (Paulo, 2026-12-07): o gasto de sebo por hora fica igual ao da versao anterior.
        Sem base:startfire: e so luz (a vela e a tocha ja acendem fogo).
        Modelos e icones proprios (art/blender/make_models.py). */
     item HS_ClayOilLampUnfired
@@ -832,7 +833,7 @@ module Homespun
         Icon = HS_ClayOilLamp,
         Tooltip = Tooltip_HS_ClayOilLamp,
         DisappearOnUse = false,
-        UseDelta = 0.01,
+        UseDelta = 0.005,
         cantBeConsolided = true,
         UseWhileEquipped = false,
         primaryAnimMask = holdingbagright,
@@ -855,7 +856,7 @@ module Homespun
         LightDistance = 9,
         LightStrength = 1.2,
         TorchCone = false,
-        UseDelta = 0.01,
+        UseDelta = 0.005,
         cantBeConsolided = true,
         primaryAnimMask = holdingbagright,
         secondaryAnimMask = holdingbagleft,

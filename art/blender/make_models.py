@@ -802,7 +802,7 @@ ITEMS = [
                                                               2: ("noise", (0.14, 0.1, 0.08)),
                                                               3: ("wrap", (0.42, 0.26, 0.15))}),
     ("HS_ClayOilLampUnfired", "HS_ClayOilLamp", {0: ("glow", (1.0, 0.65, 0.2)), 1: CLAY_RAW, 2: ("noise", (0.6, 0.53, 0.44)), 3: ("noise", (0.6, 0.53, 0.44))}),  # crua: sem sebo
-    ("HS_ClayOilLamp", "HS_ClayOilLamp", {0: ("glow", (1.0, 0.65, 0.2)), 1: CLAY_FIRED, 2: ("noise", (0.45, 0.24, 0.15)), 3: ("lumps", (0.6, 0.45, 0.2))}),  # sebo derretido e pavio
+    ("HS_ClayOilLamp", "HS_ClayOilLamp", {0: ("glow", (1.0, 0.65, 0.2)), 1: CLAY_FIRED, 2: ("noise", (0.45, 0.24, 0.15)), 3: ("noise", (0.45, 0.24, 0.15))}),  # apagada: sai do forno vazia
     ("HS_ClayOilLampLit", "HS_ClayOilLampLit", {0: ("glow", (1.0, 0.65, 0.2)), 1: CLAY_FIRED, 2: ("noise", (0.45, 0.24, 0.15)), 3: ("lumps", (0.6, 0.45, 0.2))}),  # sebo derretido e pavio
     ("HS_ConfitJar", "HS_ConfitJar", {0: ("grain", (0.58, 0.43, 0.27)), 1: ("lumps", (0.62, 0.5, 0.25)), 2: ("noise", (0.42, 0.5, 0.42)), 3: ("lumps", (0.93, 0.9, 0.8))}),
     ("HS_ConfitJar_Open", "HS_ConfitJar_Open", {0: ("grain", (0.58, 0.43, 0.27)), 1: ("lumps", (0.62, 0.5, 0.25)), 2: ("noise", (0.42, 0.5, 0.42)), 3: ("lumps", (0.93, 0.9, 0.8))}),
