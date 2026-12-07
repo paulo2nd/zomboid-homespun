@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Випалити глиняну олійну лампу",
     "HS_RefillClayOilLamp": "Заправити глиняну олійну лампу",
     "HS_LightClayOilLamp": "Запалити глиняну олійну лампу",
-    "HS_ExtinguishClayOilLamp": "Загасити глиняну олійну лампу"
+    "HS_ExtinguishClayOilLamp": "Загасити глиняну олійну лампу",
+    "HS_LightClayOilLampAtFire": "Запалити глиняну олійну лампу від вогню"
 }

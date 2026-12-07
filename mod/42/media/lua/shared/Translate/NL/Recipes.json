@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Kleien olielamp bakken",
     "HS_RefillClayOilLamp": "Kleien olielamp bijvullen",
     "HS_LightClayOilLamp": "Kleien olielamp aansteken",
-    "HS_ExtinguishClayOilLamp": "Kleien olielamp doven"
+    "HS_ExtinguishClayOilLamp": "Kleien olielamp doven",
+    "HS_LightClayOilLampAtFire": "Kleien olielamp aansteken bij vuur"
 }

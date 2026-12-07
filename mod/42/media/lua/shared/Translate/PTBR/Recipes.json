@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Queimar lamparina de barro",
     "HS_RefillClayOilLamp": "Encher lamparina de barro",
     "HS_LightClayOilLamp": "Acender lamparina de barro",
-    "HS_ExtinguishClayOilLamp": "Apagar lamparina de barro"
+    "HS_ExtinguishClayOilLamp": "Apagar lamparina de barro",
+    "HS_LightClayOilLampAtFire": "Acender lamparina de barro na fogueira"
 }

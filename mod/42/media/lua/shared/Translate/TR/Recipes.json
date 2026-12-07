@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Kil kandili pişir",
     "HS_RefillClayOilLamp": "Kil kandili doldur",
     "HS_LightClayOilLamp": "Kil kandili yak",
-    "HS_ExtinguishClayOilLamp": "Kil kandili söndür"
+    "HS_ExtinguishClayOilLamp": "Kil kandili söndür",
+    "HS_LightClayOilLampAtFire": "Kil kandili ateşte yak"
 }

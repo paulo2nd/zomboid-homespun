@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "烧制陶油灯",
     "HS_RefillClayOilLamp": "给陶油灯加油",
     "HS_LightClayOilLamp": "点燃陶油灯",
-    "HS_ExtinguishClayOilLamp": "熄灭陶油灯"
+    "HS_ExtinguishClayOilLamp": "熄灭陶油灯",
+    "HS_LightClayOilLampAtFire": "用火堆点燃陶油灯"
 }

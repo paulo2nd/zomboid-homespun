@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Обжечь глиняную масляную лампу",
     "HS_RefillClayOilLamp": "Заправить глиняную масляную лампу",
     "HS_LightClayOilLamp": "Зажечь глиняную масляную лампу",
-    "HS_ExtinguishClayOilLamp": "Потушить глиняную масляную лампу"
+    "HS_ExtinguishClayOilLamp": "Потушить глиняную масляную лампу",
+    "HS_LightClayOilLampAtFire": "Зажечь глиняную масляную лампу от огня"
 }

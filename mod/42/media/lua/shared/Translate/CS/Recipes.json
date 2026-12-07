@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Vypálit hliněnou olejovou lampu",
     "HS_RefillClayOilLamp": "Doplnit hliněnou olejovou lampu",
     "HS_LightClayOilLamp": "Zapálit hliněnou olejovou lampu",
-    "HS_ExtinguishClayOilLamp": "Zhasnout hliněnou olejovou lampu"
+    "HS_ExtinguishClayOilLamp": "Zhasnout hliněnou olejovou lampu",
+    "HS_LightClayOilLampAtFire": "Zapálit hliněnou olejovou lampu u ohně"
 }

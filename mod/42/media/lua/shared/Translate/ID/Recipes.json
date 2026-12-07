@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Bakar pelita tanah liat",
     "HS_RefillClayOilLamp": "Isi ulang pelita tanah liat",
     "HS_LightClayOilLamp": "Nyalakan pelita tanah liat",
-    "HS_ExtinguishClayOilLamp": "Padamkan pelita tanah liat"
+    "HS_ExtinguishClayOilLamp": "Padamkan pelita tanah liat",
+    "HS_LightClayOilLampAtFire": "Nyalakan pelita tanah liat di Api"
 }

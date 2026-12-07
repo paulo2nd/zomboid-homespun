@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Coure llum d'oli de fang",
     "HS_RefillClayOilLamp": "Omplir llum d'oli de fang",
     "HS_LightClayOilLamp": "Encendre llum d'oli de fang",
-    "HS_ExtinguishClayOilLamp": "Apagar llum d'oli de fang"
+    "HS_ExtinguishClayOilLamp": "Apagar llum d'oli de fang",
+    "HS_LightClayOilLampAtFire": "Encendre llum d'oli de fang al foc"
 }

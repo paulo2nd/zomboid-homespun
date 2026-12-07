@@ -9,7 +9,11 @@ require "TimedActions/ISBBQLightFromKindle"
 
 HS_LightTorchFromKindle = ISBBQLightFromKindle:derive("HS_LightTorchFromKindle")
 
-local UNLIT, LIT = "Homespun.HS_TallowTorch", "Homespun.HS_TallowTorchLit"
+-- apagado -> aceso: tocha improvisada e lamparina de barro (Paulo, 2026-12-06)
+HS_FRICTION_LIT = {
+    ["Homespun.HS_TallowTorch"] = "Homespun.HS_TallowTorchLit",
+    ["Homespun.HS_ClayOilLamp"] = "Homespun.HS_ClayOilLampLit",
+}
 
 local function has(inv, item)
     if not item then return false end
@@ -19,7 +23,7 @@ end
 
 function HS_LightTorchFromKindle:isValid()
     local inv = self.character:getInventory()
-    return self.torch and self.torch:getFullType() == UNLIT and has(inv, self.torch)
+    return self.torch and HS_FRICTION_LIT[self.torch:getFullType()] and has(inv, self.torch)
         and has(inv, self.item) and has(inv, self.plank)
         and self.character:getStats():isAboveMinimum(CharacterStat.ENDURANCE)
 end
@@ -32,7 +36,7 @@ end
 function HS_LightTorchFromKindle:lightTorch()
     local inv, old = self.character:getInventory(), self.torch
     if not old or not inv:contains(old) then return end
-    local lit = instanceItem(LIT)
+    local lit = instanceItem(HS_FRICTION_LIT[old:getFullType()])
     lit:setUsedDelta(old:getCurrentUsesFloat())
     lit:setCondition(old:getCondition())
     lit:setFavorite(old:isFavorite())

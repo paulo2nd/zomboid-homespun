@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Cuire une lampe à huile en argile",
     "HS_RefillClayOilLamp": "Remplir une lampe à huile en argile",
     "HS_LightClayOilLamp": "Allumer une lampe à huile en argile",
-    "HS_ExtinguishClayOilLamp": "Éteindre une lampe à huile en argile"
+    "HS_ExtinguishClayOilLamp": "Éteindre une lampe à huile en argile",
+    "HS_LightClayOilLampAtFire": "Allumer une lampe à huile en argile au feu"
 }

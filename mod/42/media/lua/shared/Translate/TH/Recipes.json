@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "เผาตะเกียงดินเผา",
     "HS_RefillClayOilLamp": "เติมตะเกียงดินเผา",
     "HS_LightClayOilLamp": "จุดตะเกียงดินเผา",
-    "HS_ExtinguishClayOilLamp": "ดับตะเกียงดินเผา"
+    "HS_ExtinguishClayOilLamp": "ดับตะเกียงดินเผา",
+    "HS_LightClayOilLampAtFire": "จุดตะเกียงดินเผาที่กองไฟ"
 }

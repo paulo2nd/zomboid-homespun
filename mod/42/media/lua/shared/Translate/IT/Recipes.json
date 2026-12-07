@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Cuocere lucerna d'argilla",
     "HS_RefillClayOilLamp": "Riempire lucerna d'argilla",
     "HS_LightClayOilLamp": "Accendere lucerna d'argilla",
-    "HS_ExtinguishClayOilLamp": "Spegnere lucerna d'argilla"
+    "HS_ExtinguishClayOilLamp": "Spegnere lucerna d'argilla",
+    "HS_LightClayOilLampAtFire": "Accendere lucerna d'argilla al fuoco"
 }

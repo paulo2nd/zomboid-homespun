@@ -1076,6 +1076,24 @@ module Homespun
         }
     }
 
+    craftRecipe HS_LightClayOilLampAtFire
+    {
+        timedAction = Making,
+        time = 30,
+        OnTest = RecipeCodeOnTest.openFire,
+        Tooltip = Tooltip_Recipe_OpenFire,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Homespun.HS_ClayOilLamp] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Homespun.HS_ClayOilLampLit flags[EquipSecondary;SetActivated],
+        }
+    }
+
     craftRecipe HS_ExtinguishClayOilLamp
     {
         timedAction = Making,

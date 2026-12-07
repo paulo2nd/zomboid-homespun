@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Arde opaiț de lut",
     "HS_RefillClayOilLamp": "Umple opaițul de lut",
     "HS_LightClayOilLamp": "Aprinde opaițul de lut",
-    "HS_ExtinguishClayOilLamp": "Stinge opaițul de lut"
+    "HS_ExtinguishClayOilLamp": "Stinge opaițul de lut",
+    "HS_LightClayOilLampAtFire": "Aprinde opaițul de lut la foc"
 }

@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "점토 기름 등잔 굽기",
     "HS_RefillClayOilLamp": "점토 기름 등잔 채우기",
     "HS_LightClayOilLamp": "점토 기름 등잔 켜기",
-    "HS_ExtinguishClayOilLamp": "점토 기름 등잔 끄기"
+    "HS_ExtinguishClayOilLamp": "점토 기름 등잔 끄기",
+    "HS_LightClayOilLampAtFire": "모닥불로 점토 기름 등잔 켜기"
 }

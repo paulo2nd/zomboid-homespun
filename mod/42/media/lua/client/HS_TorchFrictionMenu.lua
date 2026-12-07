@@ -1,4 +1,4 @@
--- Botao direito na tocha improvisada apagada: "Acender por friccao", com tabua furada e galho, como o
+-- Botao direito na tocha improvisada ou lamparina de barro apagada: "Acender por friccao", com tabua furada e galho, como o
 -- "Acender fogo" vanilla (ISCampingMenu). A acao fica em shared/HS_TorchFriction.lua.
 
 require "Camping/ISCampingMenu"
@@ -16,7 +16,7 @@ Events.OnFillInventoryObjectContextMenu.Add(function(player, context, items)
     local torch
     for _, v in ipairs(items) do
         local it = type(v) == "table" and v.items and v.items[1] or v
-        if instanceof(it, "InventoryItem") and it:getFullType() == "Homespun.HS_TallowTorch" then torch = it break end
+        if instanceof(it, "InventoryItem") and HS_FRICTION_LIT[it:getFullType()] then torch = it break end
     end
     if not torch or torch:getCurrentUsesFloat() <= 0 then return end
 

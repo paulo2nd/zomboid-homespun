@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Brenn oljelampe av leire",
     "HS_RefillClayOilLamp": "Fyll oljelampe av leire",
     "HS_LightClayOilLamp": "Tenn oljelampe av leire",
-    "HS_ExtinguishClayOilLamp": "Slukk oljelampe av leire"
+    "HS_ExtinguishClayOilLamp": "Slukk oljelampe av leire",
+    "HS_LightClayOilLampAtFire": "Tenn oljelampe av leire ved bålet"
 }

@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Wypal glinianą lampkę oliwną",
     "HS_RefillClayOilLamp": "Napełnij glinianą lampkę oliwną",
     "HS_LightClayOilLamp": "Zapal glinianą lampkę oliwną",
-    "HS_ExtinguishClayOilLamp": "Zgaś glinianą lampkę oliwną"
+    "HS_ExtinguishClayOilLamp": "Zgaś glinianą lampkę oliwną",
+    "HS_LightClayOilLampAtFire": "Zapal glinianą lampkę oliwną od ognia"
 }

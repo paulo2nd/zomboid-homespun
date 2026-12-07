@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "土製オイルランプを焼く",
     "HS_RefillClayOilLamp": "土製オイルランプに補充する",
     "HS_LightClayOilLamp": "土製オイルランプを点ける",
-    "HS_ExtinguishClayOilLamp": "土製オイルランプを消す"
+    "HS_ExtinguishClayOilLamp": "土製オイルランプを消す",
+    "HS_LightClayOilLampAtFire": "焚き火で土製オイルランプを点ける"
 }

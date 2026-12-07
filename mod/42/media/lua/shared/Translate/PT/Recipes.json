@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Cozer candeia de barro",
     "HS_RefillClayOilLamp": "Encher candeia de barro",
     "HS_LightClayOilLamp": "Acender candeia de barro",
-    "HS_ExtinguishClayOilLamp": "Apagar candeia de barro"
+    "HS_ExtinguishClayOilLamp": "Apagar candeia de barro",
+    "HS_LightClayOilLampAtFire": "Acender candeia de barro na fogueira"
 }

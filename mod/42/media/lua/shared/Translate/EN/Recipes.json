@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Fire Clay Oil Lamp",
     "HS_RefillClayOilLamp": "Refill Clay Oil Lamp",
     "HS_LightClayOilLamp": "Light Clay Oil Lamp",
-    "HS_ExtinguishClayOilLamp": "Put Out Clay Oil Lamp"
+    "HS_ExtinguishClayOilLamp": "Put Out Clay Oil Lamp",
+    "HS_LightClayOilLampAtFire": "Light Clay Oil Lamp at Fire"
 }

@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Tonöllampe brennen",
     "HS_RefillClayOilLamp": "Tonöllampe auffüllen",
     "HS_LightClayOilLamp": "Tonöllampe anzünden",
-    "HS_ExtinguishClayOilLamp": "Tonöllampe löschen"
+    "HS_ExtinguishClayOilLamp": "Tonöllampe löschen",
+    "HS_LightClayOilLampAtFire": "Tonöllampe am Feuer anzünden"
 }

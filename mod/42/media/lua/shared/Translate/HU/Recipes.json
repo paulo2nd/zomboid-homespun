@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Agyagmécses kiégetése",
     "HS_RefillClayOilLamp": "Agyagmécses feltöltése",
     "HS_LightClayOilLamp": "Agyagmécses meggyújtása",
-    "HS_ExtinguishClayOilLamp": "Agyagmécses eloltása"
+    "HS_ExtinguishClayOilLamp": "Agyagmécses eloltása",
+    "HS_LightClayOilLampAtFire": "Agyagmécses meggyújtása tűznél"
 }

@@ -50,5 +50,6 @@
     "HS_FireClayOilLamp": "Polta saviöljylamppu",
     "HS_RefillClayOilLamp": "Täytä saviöljylamppu",
     "HS_LightClayOilLamp": "Sytytä saviöljylamppu",
-    "HS_ExtinguishClayOilLamp": "Sammuta saviöljylamppu"
+    "HS_ExtinguishClayOilLamp": "Sammuta saviöljylamppu",
+    "HS_LightClayOilLampAtFire": "Sytytä saviöljylamppu nuotiolla"
 }
