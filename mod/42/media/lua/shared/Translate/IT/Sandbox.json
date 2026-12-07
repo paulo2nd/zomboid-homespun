@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Spago trattato e rete da pesca",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Attiva lo spago trattato col sego e la rete da pesca fatta con esso.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conserve e rete da imparare",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Il barattolo con coperchio di legno e la rete di spago trattato si imparano come le ricette originali (rivista o abilità). Disattivato: noti fin dall'inizio.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Le verdure sotto grasso e la rete di spago trattato si imparano come le ricette originali (rivista o abilità). Disattivato: noti fin dall'inizio.",
     "Sandbox_Homespun_WoodenLever": "Leva di legno",
     "Sandbox_Homespun_WoodenLever_tooltip": "Attiva la leva di legno (toglie le barricate).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Leva di legno: livello di intaglio",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Fibbia d'osso",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Le ricette di cuoio e cinture accettano anche la fibbia d'osso, che si può intagliare.",
     "Sandbox_Homespun_WoodenGambrel": "Gancio di legno",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Il gancio da macellaio accetta anche il gancio di legno, che si può intagliare."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Il gancio da macellaio accetta anche il gancio di legno, che si può intagliare.",
+    "Sandbox_Homespun_LampDuration": "Lucerna d'argilla: durata",
+    "Sandbox_Homespun_LampDuration_tooltip": "Moltiplicatore della durata di una ricarica della lucerna d'argilla. Anche al massimo, ogni sego dura meno di una ricarica della lanterna.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Tenaglie di legno rinforzate: durabilità",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Durabilità delle nuove tenaglie di legno rinforzate.",
+    "Sandbox_Homespun_BoneCombDurability": "Pettine d'osso affilato: durabilità",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Durabilità dei nuovi pettini d'osso affilati (cesoie da tosa di metallo: 10)."
 }

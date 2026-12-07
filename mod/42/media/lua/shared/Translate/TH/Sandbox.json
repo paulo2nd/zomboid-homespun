@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "เชือกเคลือบและแหจับปลา",
     "Sandbox_Homespun_TreatedTwine_tooltip": "เปิดใช้เชือกเคลือบไขสัตว์และแหจับปลาที่ทำจากเชือกนั้น",
     "Sandbox_Homespun_RecipesNeedLearning": "ถนอมอาหารและแหต้องเรียนรู้",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "โหลถนอมอาหารฝาไม้และแหจากเชือกเคลือบต้องเรียนรู้เหมือนสูตรดั้งเดิม (นิตยสารหรือทักษะ) ปิด: รู้ตั้งแต่เริ่ม",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "ผักถนอมในไขมันและแหจากเชือกเคลือบต้องเรียนรู้เหมือนสูตรดั้งเดิม (นิตยสารหรือทักษะ) ปิด: รู้ตั้งแต่เริ่ม",
     "Sandbox_Homespun_WoodenLever": "ชะแลงไม้",
     "Sandbox_Homespun_WoodenLever_tooltip": "เปิดใช้ชะแลงไม้ (แกะเครื่องกีดขวาง)",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "ชะแลงไม้: ระดับการแกะสลัก",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "หัวเข็มขัดกระดูก",
     "Sandbox_Homespun_BoneBuckle_tooltip": "สูตรหนังและเข็มขัดรับหัวเข็มขัดกระดูกด้วย และแกะได้",
     "Sandbox_Homespun_WoodenGambrel": "ไม้ง่ามแขวนซาก",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "ตะขอแขวนเนื้อรับไม้ง่ามแขวนซากด้วย และแกะได้"
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "ตะขอแขวนเนื้อรับไม้ง่ามแขวนซากด้วย และแกะได้",
+    "Sandbox_Homespun_LampDuration": "ตะเกียงดินเผา: ระยะเวลา",
+    "Sandbox_Homespun_LampDuration_tooltip": "ตัวคูณเวลาที่ตะเกียงดินเผาลุกไหม้ต่อการเติมหนึ่งครั้ง แม้ที่ค่าสูงสุด ไขแต่ละชิ้นก็ยังใช้ได้น้อยกว่าการเติมตะเกียงเฮอริเคนหนึ่งครั้ง",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "คีมไม้เสริมแรง: ความทนทาน",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "ความทนทานของคีมไม้เสริมแรงที่ทำใหม่",
+    "Sandbox_Homespun_BoneCombDurability": "หวีกระดูกลับคม: ความทนทาน",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "ความทนทานของหวีกระดูกลับคมที่ทำใหม่ (กรรไกรตัดขนแกะโลหะ: 10)"
 }

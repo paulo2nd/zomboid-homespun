@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Nasączony sznurek i sieć rybacka",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Włącza sznurek nasączony łojem i sieć rybacką z niego.",
     "Sandbox_Homespun_RecipesNeedLearning": "Przetwory i sieć trzeba poznać",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Słoik z drewnianą pokrywką i sieć z nasączonego sznurka trzeba poznać jak oryginalne przepisy (czasopismo lub umiejętność). Wył.: znane od początku.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Warzywa w tłuszczu i sieć z nasączonego sznurka trzeba poznać jak oryginalne przepisy (czasopismo lub umiejętność). Wył.: znane od początku.",
     "Sandbox_Homespun_WoodenLever": "Drewniana dźwignia",
     "Sandbox_Homespun_WoodenLever_tooltip": "Włącza drewnianą dźwignię (zdejmuje barykady).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Drewniana dźwignia: poziom rzeźbienia",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Kościana sprzączka",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Przepisy ze skóry i pasków przyjmują też kościaną sprzączkę, którą można wyrzeźbić.",
     "Sandbox_Homespun_WoodenGambrel": "Drewniany rozpieracz do tusz",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Hak rzeźniczy przyjmuje też drewniany rozpieracz, który można wyrzeźbić."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Hak rzeźniczy przyjmuje też drewniany rozpieracz, który można wyrzeźbić.",
+    "Sandbox_Homespun_LampDuration": "Gliniana lampka oliwna: czas palenia",
+    "Sandbox_Homespun_LampDuration_tooltip": "Mnożnik czasu palenia jednego napełnienia glinianej lampki oliwnej. Nawet na maksimum każdy łój starcza na krócej niż jedno napełnienie lampy naftowej.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Wzmocnione drewniane szczypce: wytrzymałość",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Wytrzymałość nowych wzmocnionych drewnianych szczypiec.",
+    "Sandbox_Homespun_BoneCombDurability": "Naostrzony kościany grzebień: wytrzymałość",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Wytrzymałość nowych naostrzonych kościanych grzebieni (metalowe nożyce do strzyżenia owiec: 10)."
 }

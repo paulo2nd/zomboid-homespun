@@ -1,7 +1,7 @@
 /*
   Revistas vanilla redeclaradas inteiras (copia de vanilla-ref/items/literature.txt), so com a nossa receita
   acrescentada em LearnedRecipes: a revista que ensina a receita original ensina tambem a versao Homespun.
-  Fumo: a vela de sebo acesa entra na lista fixa RequireInHandOrInventory, como a vela vanilla (a tocha nao: Paulo, 2026-12-04).
+  Fumo: a vela de sebo acesa entra na lista fixa RequireInHandOrInventory, como a vela vanilla (a tocha e a lamparina nao).
 */
 module Base
 {

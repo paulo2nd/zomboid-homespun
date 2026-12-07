@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "浸漬麻繩和漁網",
     "Sandbox_Homespun_TreatedTwine_tooltip": "啟用牛脂浸漬麻繩以及用它製作的漁網。",
     "Sandbox_Homespun_RecipesNeedLearning": "罐頭和漁網需要學習",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "木蓋罐頭和浸漬麻繩漁網需像原版配方一樣學習（雜誌或技能）。關閉：一開始就已掌握。",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "油封蔬菜和浸漬麻繩漁網需像原版配方一樣學習（雜誌或技能）。關閉：一開始就已掌握。",
     "Sandbox_Homespun_WoodenLever": "木撬棍",
     "Sandbox_Homespun_WoodenLever_tooltip": "啟用木撬棍（拆除路障）。",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "木撬棍: 雕刻等級",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "骨製帶扣",
     "Sandbox_Homespun_BoneBuckle_tooltip": "皮革和腰帶配方也接受骨製帶扣，並且可以雕刻。",
     "Sandbox_Homespun_WoodenGambrel": "木製屠宰撐架",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "屠宰鉤也接受木製屠宰撐架，並且可以雕刻。"
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "屠宰鉤也接受木製屠宰撐架，並且可以雕刻。",
+    "Sandbox_Homespun_LampDuration": "陶油燈: 持續時間",
+    "Sandbox_Homespun_LampDuration_tooltip": "陶油燈每次加油燃燒時間的倍率。即使在最大值，每份油脂也比防風燈的一次加油燒得短。",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "加固木鉗: 耐久度",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "新製加固木鉗的耐久度。",
+    "Sandbox_Homespun_BoneCombDurability": "磨利骨梳: 耐久度",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "新製磨利骨梳的耐久度（金屬剪羊毛剪：10）。"
 }

@@ -1,8 +1,8 @@
--- Cabeca de maca de pedra (Paulo, 2026-12-05): mantem a regra do jogo (condicao sorteada pela pericia,
+-- Cabeca de maca de pedra: mantem a regra do jogo (condicao sorteada pela pericia,
 -- RecipeCodeOnCreate.minorCondition) e tira 30% depois, por ser feita sem ferramenta de metal.
 -- Shared: o OnCreate roda onde a receita e executada (servidor em multiplayer); syncItemFields manda aos clientes.
 --
--- Tudo dentro de pcall (2026-12-06): o ISHandcraftAction chama o OnCreate ANTES de consumir os materiais e de
+-- Tudo dentro de pcall: o ISHandcraftAction chama o OnCreate ANTES de consumir os materiais e de
 -- seguir para o proximo item do "fazer varios". Se o OnCreate der erro, o item sai mas a pedra nao e gasta e a fila
 -- para. Com o pcall, um erro aqui so deixa a condicao como o jogo sorteou e fica registrado no console.txt.
 

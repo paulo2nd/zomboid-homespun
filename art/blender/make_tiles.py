@@ -24,7 +24,7 @@ ROOT = mm.ROOT
 SHEET = "homespun_01"
 TILEDEF_NAME = "homespun"
 TILESET_ID = 1  # id interno do tileset no arquivo (mods usam 1). O numero do mod.info (tiledef=homespun 7311) e outro.
-TW, TH = 128, 256  # tile 2x (B41); ponytail: confirmar no B42
+TW, TH = 128, 256  # tile 2x
 OUT_ART = os.path.join(ROOT, "art/tiles", SHEET)
 os.makedirs(OUT_ART, exist_ok=True)
 os.makedirs(os.path.join(mm.MEDIA, "texturepacks"), exist_ok=True)
@@ -33,8 +33,8 @@ os.makedirs(os.path.join(mm.MEDIA, "texturepacks"), exist_ok=True)
 # porta = carpentry_01_48-51 (porta de entity WoodenDoorLvl1; walls_logs e porta de mapa e some ao abrir),
 # coletor = carpentry_02_121 (Material2 PlasticBag -> Leather).
 _DOOR = [("CanScrap", ""), ("Material", "Door"), ("Material2", "Wood"), ("Material3", "Nails"), ("MaterialType", "Wood")]
-# Porta primitiva passou a usar os sprites vanilla (2026-12-02): tiles 0-3 ficam vazios e fora do pack,
-# mas o coletor continua nos indices 4-7 para nao mudar os nomes. O desenho da porta segue aqui por referencia.
+# A porta primitiva usa os sprites vanilla: tiles 0-3 ficam vazios e fora do pack, e o coletor fica nos
+# indices 4-7. O desenho da porta segue aqui por referencia.
 USED = range(4, 8)
 PROPS = [{}, {}, {}, {}]
 _COLL = {"BlocksPlacement": "", "CanScrap": "", "CustomName": "Rain Collector", "GroupName": "Leather",

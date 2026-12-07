@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Behandlet hyssing og fiskegarn",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Slår på den talgbehandlede hyssingen og fiskegarnet laget av den.",
     "Sandbox_Homespun_RecipesNeedLearning": "Hermetisering og garn må læres",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Syltetøyglasset med trelokk og garnet av behandlet hyssing må læres som de originale oppskriftene (blad eller ferdighet). Av: kjent fra start.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Grønnsaker i fett og garnet av behandlet hyssing må læres som de originale oppskriftene (blad eller ferdighet). Av: kjent fra start.",
     "Sandbox_Homespun_WoodenLever": "Trespett",
     "Sandbox_Homespun_WoodenLever_tooltip": "Slår på trespetten (fjerner barrikader).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Trespett: spikkenivå",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Beinspenne",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Oppskrifter med lær og belter godtar også beinspennet, som kan spikkes.",
     "Sandbox_Homespun_WoodenGambrel": "Slaktesperre av tre",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Slakterkroken godtar også slaktesperren av tre, som kan spikkes."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Slakterkroken godtar også slaktesperren av tre, som kan spikkes.",
+    "Sandbox_Homespun_LampDuration": "Oljelampe av leire: brenntid",
+    "Sandbox_Homespun_LampDuration_tooltip": "Faktor for hvor lenge en påfylling av oljelampen av leire brenner. Selv på maksimum varer hver talg kortere enn en påfylling av en stormlykt.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Forsterket tretang: holdbarhet",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Holdbarhet for nye forsterkede tretenger.",
+    "Sandbox_Homespun_BoneCombDurability": "Slipt beinkam: holdbarhet",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Holdbarhet for nye slipte beinkammer (saueklipper av metall: 10)."
 }

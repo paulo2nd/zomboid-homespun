@@ -1,4 +1,4 @@
--- Pente de osso afiado para tosquia (Paulo, 2026-12-06). A tosquia e do proprio jogo (o item tem base:shear);
+-- Pente de osso afiado para tosquia. A tosquia e do proprio jogo (o item tem base:shear);
 -- aqui so entram o que o jogo nao faz:
 --   * 2,5x mais demorado que a tesoura manual (timePerLiter da ISShearAnimal);
 --   * exige Cuidado com Animais (Perks.Husbandry) 3. O menu mostra a opcao desabilitada (client/HS_ShearingCombMenu.lua);

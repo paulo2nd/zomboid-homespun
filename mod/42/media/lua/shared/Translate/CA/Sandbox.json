@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Cordill tractat i xarxa de pesca",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Activa el cordill tractat amb sèu i la xarxa de pesca feta amb ell.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conserva i xarxa s'han d'aprendre",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "La conserva amb tapa de fusta i la xarxa de cordill tractat s'aprenen com les receptes originals (revista o habilitat). Desactivat: conegudes des de l'inici.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "La conserva en greix i la xarxa de cordill tractat s'aprenen com les receptes originals (revista o habilitat). Desactivat: conegudes des de l'inici.",
     "Sandbox_Homespun_WoodenLever": "Palanca de fusta",
     "Sandbox_Homespun_WoodenLever_tooltip": "Activa la palanca de fusta (treu barricades).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Palanca de fusta: nivell de talla",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Sivella d'os",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Les receptes de cuir i cinturons també accepten la sivella d'os, que es pot tallar.",
     "Sandbox_Homespun_WoodenGambrel": "Ganxo de fusta per a canals",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "El ganxo de carnisser també accepta el ganxo de fusta, que es pot tallar."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "El ganxo de carnisser també accepta el ganxo de fusta, que es pot tallar.",
+    "Sandbox_Homespun_LampDuration": "Llum d'oli de fang: durada",
+    "Sandbox_Homespun_LampDuration_tooltip": "Multiplicador del temps que crema una recàrrega del llum d'oli de fang. Fins i tot al màxim, cada sèu rendeix menys que una recàrrega del fanal.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Tenalles de fusta reforçades: durabilitat",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Durabilitat de les noves tenalles de fusta reforçades.",
+    "Sandbox_Homespun_BoneCombDurability": "Pinta d'os esmolada: durabilitat",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Durabilitat de les noves pintes d'os esmolades (la tisora d'esquilar de metall: 10)."
 }

@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Barbante tratado e rede de pesca",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Liga o barbante tratado com sebo e a rede de pesca feita com ele.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conserva e rede precisam ser aprendidas",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "A conserva com tampa de madeira e a rede de barbante tratado são aprendidas como no jogo (revista ou nível). Desligado: já vêm conhecidas.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "A conserva em gordura e a rede de barbante tratado são aprendidas como no jogo (revista ou nível). Desligado: já vêm conhecidas.",
     "Sandbox_Homespun_WoodenLever": "Alavanca de madeira",
     "Sandbox_Homespun_WoodenLever_tooltip": "Liga a alavanca de madeira (tira barricadas).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Alavanca de madeira: nível de Entalhe",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Fivela de osso",
     "Sandbox_Homespun_BoneBuckle_tooltip": "As receitas de couro e cinto também aceitam a fivela de osso, e ela pode ser entalhada.",
     "Sandbox_Homespun_WoodenGambrel": "Forquilha de madeira",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "O gancho de açougue também aceita a forquilha de madeira, e ela pode ser entalhada."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "O gancho de açougue também aceita a forquilha de madeira, e ela pode ser entalhada.",
+    "Sandbox_Homespun_LampDuration": "Candeia de barro: duração",
+    "Sandbox_Homespun_LampDuration_tooltip": "Multiplicador do tempo de queima de uma recarga da candeia. Mesmo no máximo, cada sebo rende menos que uma recarga do lampião.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Tenaz de madeira reforçada: durabilidade",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Durabilidade das novas tenazes de madeira reforçadas.",
+    "Sandbox_Homespun_BoneCombDurability": "Pente de osso afiado: durabilidade",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Durabilidade dos novos pentes de osso afiados (a tesoura de tosquia de metal: 10)."
 }

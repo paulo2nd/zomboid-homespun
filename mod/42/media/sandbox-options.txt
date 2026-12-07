@@ -1,4 +1,4 @@
-/* Opcoes de sandbox do Homespun (docs/sandbox-opcoes.md). Comentario so com barra-asterisco; id com exatamente um ponto. */
+/* Opcoes de sandbox do Homespun. Comentario so com barra-asterisco; id com exatamente um ponto. */
 
 VERSION = 1,
 
@@ -113,4 +113,22 @@ option Homespun.WoodenGambrel
 {
     type = boolean, default = true,
     page = Homespun, translation = Homespun_WoodenGambrel,
+}
+
+option Homespun.LampDuration
+{
+    type = double, min = 0.5, max = 1.4, default = 1.0,
+    page = Homespun, translation = Homespun_LampDuration,
+}
+
+option Homespun.ReinforcedTongsDurability
+{
+    type = integer, min = 2, max = 9, default = 5,
+    page = Homespun, translation = Homespun_ReinforcedTongsDurability,
+}
+
+option Homespun.BoneCombDurability
+{
+    type = integer, min = 2, max = 9, default = 5,
+    page = Homespun, translation = Homespun_BoneCombDurability,
 }

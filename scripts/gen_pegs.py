@@ -6,10 +6,9 @@ Rodar de novo sempre que vanilla-ref for atualizado com scripts de uma versao no
 Saida (nao editar a mao):
   mod/42/media/lua/shared/HS_NailRecipes.lua   clear + Load + OnScriptsLoaded em craftRecipes e construcoes.
 Por que tudo em Lua: redeclarar craftRecipe em script SOMA os inputs e quebra o load; redeclarar entity
-da "Tile duplicate" para cada sprite, que o modo debug tolera mas o jogo normal recusa (teste de 2026-12-02).
+da "Tile duplicate" para cada sprite, que o modo debug tolera mas o jogo normal recusa.
 
 So mexe em linhas cujo UNICO item e Base.Nails, Base.Hinge, Base.Doorknob, Base.LargeHook ou Base.Buckle (caixas, anzol, reciclagem ficam de fora).
-Resultado do teste que justifica a divisao: docs/teste-fase1-prego.md.
 """
 import os
 import re
@@ -25,7 +24,7 @@ SUBS = {
     'Base.Nails': ('[Homespun.HS_WoodenPeg;Base.Nails]', 'Homespun.HS_WoodenPeg'),
     'Base.Hinge': ('[Homespun.HS_LeatherHinge;Base.Hinge]', 'Homespun.HS_LeatherHinge'),
     'Base.Doorknob': ('[Base.Doorknob;Homespun.HS_WoodenHandle]', 'Homespun.HS_WoodenHandle'),
-    # Lote 5 (gaps/07-forja-rodada-2.md): forquilha de madeira no gancho de acougue; fivela de osso em todo lugar.
+    # forquilha de madeira no gancho de acougue; fivela de osso em todo lugar.
     'Base.LargeHook': ('[Homespun.HS_WoodenGambrel;Base.LargeHook]', 'Homespun.HS_WoodenGambrel'),
     'Base.Buckle': ('[Homespun.HS_BoneBuckle;Base.Buckle]', 'Homespun.HS_BoneBuckle'),
 }
@@ -36,7 +35,7 @@ DOORS = {'WoodenDoorLvl1': 'door1', 'WoodFenceGate': 'door1',
          'WoodenDoorLvl2': 'doorX', 'WoodenDoorLvl3': 'doorX', 'DoubleDoor': 'doorX'}
 
 # Cavilha: o filtro por nivel e feito em tempo de jogo pela opcao de sandbox PegMaxWoodwork (padrao 3).
-# Aqui so sai o que nunca leva cavilha (Paulo, 2026-12-02): prego como ponta de arma/armadura e o piano.
+# Aqui so sai o que nunca leva cavilha: prego como ponta de arma/armadura e o piano.
 NO_PEG = {'NailSpikeWeapon', 'NailSpikeSmallWeapon', 'SpikeArmorWelding', 'SpikePadding', 'SpikePaddingLarge', 'Piano'}
 LEVEL = re.compile(r'lvl\s*_?([23])', re.I)
 SKILL = re.compile(r'SkillRequired\s*=\s*([^,\n]+)')

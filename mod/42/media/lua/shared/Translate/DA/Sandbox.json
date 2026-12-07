@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Behandlet snor og fiskenet",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Slår den talgbehandlede snor og fiskenettet lavet af den til.",
     "Sandbox_Homespun_RecipesNeedLearning": "Henkogning og net skal læres",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Syltetøjsglasset med trælåg og nettet af behandlet snor skal læres som de originale opskrifter (blad eller færdighed). Fra: kendt fra start.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Grøntsager i fedt og nettet af behandlet snor skal læres som de originale opskrifter (blad eller færdighed). Fra: kendt fra start.",
     "Sandbox_Homespun_WoodenLever": "Træløftestang",
     "Sandbox_Homespun_WoodenLever_tooltip": "Slår træløftestangen til (fjerner barrikader).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Træløftestang: snitteniveau",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Knoglespænde",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Opskrifter med læder og bælter accepterer også knoglespændet, som kan snittes.",
     "Sandbox_Homespun_WoodenGambrel": "Slagtespreder af træ",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Slagterkrogen accepterer også slagtesprederen af træ, som kan snittes."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Slagterkrogen accepterer også slagtesprederen af træ, som kan snittes.",
+    "Sandbox_Homespun_LampDuration": "Olielampe af ler: brændetid",
+    "Sandbox_Homespun_LampDuration_tooltip": "Faktor for hvor længe en påfyldning af olielampen af ler brænder. Selv på maksimum holder hver talg kortere end en påfyldning af en stormlygte.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Forstærket trætang: holdbarhed",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Holdbarhed for nye forstærkede trætænger.",
+    "Sandbox_Homespun_BoneCombDurability": "Slebet benkam: holdbarhed",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Holdbarhed for nye slebne benkamme (fåresaks af metal: 10)."
 }

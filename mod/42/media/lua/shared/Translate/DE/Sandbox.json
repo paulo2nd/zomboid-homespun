@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Getränkte Schnur und Fischernetz",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Aktiviert die talggetränkte Schnur und das daraus hergestellte Fischernetz.",
     "Sandbox_Homespun_RecipesNeedLearning": "Einmachen und Netz müssen erlernt werden",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Das Einmachglas mit Holzdeckel und das Netz aus getränkter Schnur müssen wie die Originalrezepte erlernt werden (Zeitschrift oder Fertigkeit). Aus: von Anfang an bekannt.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Das Gemüse in Fett und das Netz aus getränkter Schnur müssen wie die Originalrezepte erlernt werden (Zeitschrift oder Fertigkeit). Aus: von Anfang an bekannt.",
     "Sandbox_Homespun_WoodenLever": "Holzhebel",
     "Sandbox_Homespun_WoodenLever_tooltip": "Aktiviert den Holzhebel (entfernt Barrikaden).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Holzhebel: Schnitzstufe",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Knochenschnalle",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Leder- und Gürtelrezepte akzeptieren auch die Knochenschnalle, und sie kann geschnitzt werden.",
     "Sandbox_Homespun_WoodenGambrel": "Hölzerner Schlachthaken",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Der Schlachthaken akzeptiert auch den hölzernen Schlachthaken, und er kann geschnitzt werden."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Der Schlachthaken akzeptiert auch den hölzernen Schlachthaken, und er kann geschnitzt werden.",
+    "Sandbox_Homespun_LampDuration": "Tonöllampe: Brenndauer",
+    "Sandbox_Homespun_LampDuration_tooltip": "Multiplikator für die Brenndauer einer Füllung der Tonöllampe. Selbst beim Maximum hält jeder Talg kürzer als eine Füllung der Sturmlaterne.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Verstärkte Holzzange: Haltbarkeit",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Haltbarkeit neuer verstärkter Holzzangen.",
+    "Sandbox_Homespun_BoneCombDurability": "Geschärfter Knochenkamm: Haltbarkeit",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Haltbarkeit neuer geschärfter Knochenkämme (Schafschere aus Metall: 10)."
 }

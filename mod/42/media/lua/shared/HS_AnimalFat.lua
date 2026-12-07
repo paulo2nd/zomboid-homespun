@@ -1,4 +1,4 @@
--- Gordura animal no esquartejamento (ficha 06). So acrescenta uma parte as tabelas vanilla
+-- Gordura animal no esquartejamento. So acrescenta uma parte as tabelas vanilla
 -- (shared/Definitions/animal/AnimalPartsDefinitions.lua), sem trocar arquivo do jogo.
 -- Fica em shared/ porque o esquartejamento roda no servidor no B42.
 
@@ -8,7 +8,7 @@ local FAT = "Homespun.HS_AnimalFat"
 
 -- prefixo do nome do animal -> min, max.
 -- Base pequena: o jogo multiplica por ~2.8 x tamanho x rendimento x pericia (ButcheringUtil.lua).
--- Escala (Paulo, 2026-12-04): baseada na gordura (Lipids) da carne que cada animal rende no vanilla,
+-- Escala baseada na gordura (Lipids) da carne que cada animal rende no vanilla,
 -- dividida pelos 100 de Lipids de uma HS_AnimalFat. 0,3-0,9 -> 0 a 1; 1,1 -> 1; 1,3 -> 1 a 2; 1,9-2,0 -> 2;
 -- 2,7 -> 2 a 3; 3,9 -> 3 a 4. Abaixo de 0,3 (pintinho, rato, camundongo) sem gordura. Mais especifico primeiro.
 local AMOUNTS = {

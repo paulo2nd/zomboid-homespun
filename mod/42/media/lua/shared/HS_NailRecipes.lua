@@ -148,7 +148,7 @@ local ENTITIES = {
 }
 
 
--- Opcoes de sandbox (docs/sandbox-opcoes.md). So sao conhecidas depois que o mundo carrega; no boot valem os padroes.
+-- Opcoes de sandbox. So sao conhecidas depois que o mundo carrega; no boot valem os padroes.
 local function sandbox()
     local sv = SandboxVars and SandboxVars.Homespun or {}
     local function v(key, default) if sv[key] == nil then return default end return sv[key] end

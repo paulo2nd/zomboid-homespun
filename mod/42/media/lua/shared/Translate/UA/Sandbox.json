@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Просочена мотузка й рибальська сітка",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Вмикає мотузку, просочену лоєм, і рибальську сітку з неї.",
     "Sandbox_Homespun_RecipesNeedLearning": "Консерви й сітку треба вивчити",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Банку з дерев'яною кришкою та сітку з просоченої мотузки треба вивчити, як оригінальні рецепти (журнал або навичка). Вимк.: відомі від початку.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Овочі в жирі та сітку з просоченої мотузки треба вивчити, як оригінальні рецепти (журнал або навичка). Вимк.: відомі від початку.",
     "Sandbox_Homespun_WoodenLever": "Дерев'яний важіль",
     "Sandbox_Homespun_WoodenLever_tooltip": "Вмикає дерев'яний важіль (знімає барикади).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Дерев'яний важіль: рівень різьблення",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Кістяна пряжка",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Рецепти зі шкіри та пасків приймають і кістяну пряжку, її можна вирізати.",
     "Sandbox_Homespun_WoodenGambrel": "Дерев'яна розпірка для туш",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Різницький гак приймає і дерев'яну розпірку, її можна вирізати."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Різницький гак приймає і дерев'яну розпірку, її можна вирізати.",
+    "Sandbox_Homespun_LampDuration": "Глиняна олійна лампа: час горіння",
+    "Sandbox_Homespun_LampDuration_tooltip": "Множник часу горіння однієї заправки глиняної олійної лампи. Навіть на максимумі кожен лій горить менше, ніж одна заправка гасового ліхтаря.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Посилені дерев'яні кліщі: міцність",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Міцність нових посилених дерев'яних кліщів.",
+    "Sandbox_Homespun_BoneCombDurability": "Загострений кістяний гребінь: міцність",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Міцність нових загострених кістяних гребенів (металеві ножиці для стрижки овець: 10)."
 }

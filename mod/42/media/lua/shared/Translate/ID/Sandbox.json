@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Tali berlapis dan jaring ikan",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Mengaktifkan tali berlapis gajih dan jaring ikan yang dibuat darinya.",
     "Sandbox_Homespun_RecipesNeedLearning": "Pengawetan dan jaring harus dipelajari",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Toples dengan tutup kayu dan jaring dari tali berlapis harus dipelajari seperti resep aslinya (majalah atau keahlian). Mati: sudah diketahui sejak awal.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Sayur dalam lemak dan jaring dari tali berlapis harus dipelajari seperti resep aslinya (majalah atau keahlian). Mati: sudah diketahui sejak awal.",
     "Sandbox_Homespun_WoodenLever": "Tuas Kayu",
     "Sandbox_Homespun_WoodenLever_tooltip": "Mengaktifkan tuas kayu (melepas barikade).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Tuas Kayu: level ukir",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Gesper Tulang",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Resep kulit dan sabuk juga menerima gesper tulang, dan bisa diukir.",
     "Sandbox_Homespun_WoodenGambrel": "Pengait Kayu Penggantung Daging",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Kait jagal juga menerima pengait kayu, dan bisa diukir."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Kait jagal juga menerima pengait kayu, dan bisa diukir.",
+    "Sandbox_Homespun_LampDuration": "Pelita tanah liat: durasi",
+    "Sandbox_Homespun_LampDuration_tooltip": "Pengali lama satu isi ulang pelita tanah liat menyala. Bahkan di nilai maksimum, setiap lemak bertahan lebih singkat daripada satu isi ulang lentera badai.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Penjepit kayu diperkuat: ketahanan",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Ketahanan penjepit kayu diperkuat yang baru dibuat.",
+    "Sandbox_Homespun_BoneCombDurability": "Sisir tulang tajam: ketahanan",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Ketahanan sisir tulang tajam yang baru dibuat (gunting cukur domba logam: 10)."
 }

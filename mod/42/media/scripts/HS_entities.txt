@@ -4,7 +4,7 @@
 */
 module Homespun
 {
-    /* Coletor de chuva de couro (ficha 03): copia do RainCollector_Tarp com 60% da capacidade; nivel, tempo e xp iguais ao coletor vanilla (Paulo, 2026-12-02).
+    /* Coletor de chuva de couro: copia do RainCollector_Tarp com 60% da capacidade; nivel, tempo e xp iguais ao coletor vanilla.
        4 faces (a vanilla so tem S), para girar na construcao. */
     entity HS_RainCollector_Leather
     {

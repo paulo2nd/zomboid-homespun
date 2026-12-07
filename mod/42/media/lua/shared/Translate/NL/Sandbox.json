@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Behandeld touw en visnet",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Zet het met talg behandelde touw en het visnet daarvan aan.",
     "Sandbox_Homespun_RecipesNeedLearning": "Inmaken en net moeten geleerd worden",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "De inmaakpot met houten deksel en het net van behandeld touw moeten geleerd worden zoals de originele recepten (tijdschrift of vaardigheid). Uit: vanaf het begin bekend.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Groenten in vet en het net van behandeld touw moeten geleerd worden zoals de originele recepten (tijdschrift of vaardigheid). Uit: vanaf het begin bekend.",
     "Sandbox_Homespun_WoodenLever": "Houten hefboom",
     "Sandbox_Homespun_WoodenLever_tooltip": "Zet de houten hefboom aan (haalt barricades weg).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Houten hefboom: snijniveau",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Benen gesp",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Recepten met leer en riemen accepteren ook de benen gesp, die je kunt snijden.",
     "Sandbox_Homespun_WoodenGambrel": "Houten slachtspreider",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "De slagershaak accepteert ook de houten slachtspreider, die je kunt snijden."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "De slagershaak accepteert ook de houten slachtspreider, die je kunt snijden.",
+    "Sandbox_Homespun_LampDuration": "Kleien olielamp: brandduur",
+    "Sandbox_Homespun_LampDuration_tooltip": "Vermenigvuldiger van de brandduur van één vulling van de kleien olielamp. Zelfs op het maximum gaat elke talg korter mee dan een vulling van een stormlantaarn.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Versterkte houten tang: duurzaamheid",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Duurzaamheid van nieuwe versterkte houten tangen.",
+    "Sandbox_Homespun_BoneCombDurability": "Geslepen botkam: duurzaamheid",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Duurzaamheid van nieuwe geslepen botkammen (metalen schapenschaar: 10)."
 }

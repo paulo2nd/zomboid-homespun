@@ -1,4 +1,4 @@
--- Opcoes de sandbox do Homespun (docs/sandbox-opcoes.md) que mexem em receitas e itens do proprio mod.
+-- Opcoes de sandbox do Homespun que mexem em receitas e itens do proprio mod.
 -- As de cavilha e portas ficam em HS_NailRecipes.lua; a gordura no abate em HS_AnimalFat.lua; o barbante tratado
 -- usa OnAddToMenu = HS_TreatedTwineEnabled direto no script.
 -- Shared: roda no servidor e nos clientes. As opcoes so existem depois que o mundo carrega, por isso
@@ -11,12 +11,12 @@ local function opt(key, default)
     return sv[key]
 end
 
--- menu: some a receita do barbante tratado e da rede quando a opcao esta desligada (opcao 21)
+-- menu: some a receita do barbante tratado e da rede quando a opcao TreatedTwine esta desligada
 function HS_TreatedTwineEnabled()
     return opt("TreatedTwine", true)
 end
 
--- lote 5: alavanca, fivela de osso e forquilha (a troca nas receitas vanilla fica em HS_NailRecipes.lua)
+-- alavanca, fivela de osso e forquilha (a troca nas receitas vanilla fica em HS_NailRecipes.lua)
 function HS_WoodenLeverEnabled() return opt("WoodenLever", true) end
 function HS_BoneBuckleEnabled() return opt("BoneBuckle", true) end
 function HS_WoodenGambrelEnabled() return opt("WoodenGambrel", true) end
@@ -50,26 +50,26 @@ end
 local function applyAll(when)
     local r
 
-    -- 2. cavilhas por galho / 3. tempo para entalhar (base 150)
+    -- cavilhas por galho e tempo para entalhar (base 150)
     r = recipe("HS_MakeWoodenPeg")
     if r then
         reload(r, "outputs", "item " .. opt("PegsPerBranch", 3) .. " Homespun.HS_WoodenPeg,")
         setProp(r, "time = " .. math.floor(150 * opt("PegCarveTime", 1.0) + 0.5) .. ",")
     end
 
-    -- 8. gorduras por sebo
+    -- gorduras por sebo
     r = recipe("HS_RenderTallow")
     if r then reload(r, "inputs",
         "item " .. opt("FatPerTallow", 2) .. " [Homespun.HS_AnimalFat] flags[ItemCount],\n" ..
         "item 1 [Base.TinCanEmpty;Base.WaterRationCanEmpty;Base.Saucepan;Base.SaucepanCopper;Base.Pot;Base.PotForged;" ..
         "Base.RoastingPan;Base.ClayJar;Base.ClayJarGlazed;Homespun.HS_ClayCookingPot] mode:keep,") end
 
-    -- 13. tabuas (pranchas brutas) por tora
+    -- tabuas (pranchas brutas) por tora
     r = recipe("HS_SplitLogWedge")
     if r then reload(r, "outputs",
         "item " .. opt("PlanksPerLog", 2) .. " Homespun.HS_RoughPlank,\nitem 1 Base.Splinters,") end
 
-    -- 15. Entalhe exigido para cunhas
+    -- Entalhe exigido para cunhas
     r = recipe("HS_CarveWoodenWedge")
     if r then
         local ok, err = pcall(function()
@@ -79,27 +79,35 @@ local function applyAll(when)
         if not ok then print("[Homespun] sandbox: ERRO no nivel da cunha: " .. tostring(err)) end
     end
 
-    -- 19. cola de couro por conserto
+    -- cola de couro por conserto
     r = recipe("HS_FixWithHideGlue")
     if r then reload(r, "inputs",
         "item 1 tags[base:repairwithglue] mode:keep flags[Prop2;IsDamaged],\n" ..
         "item " .. opt("GluePerRepair", 3) .. " [Homespun.HS_HideGlue] flags[Prop1],") end
 
-    -- 22. conserva na gordura (v0.4, no lugar da conserva com tampa de madeira) e rede de barbante tratado pedem aprender
+    -- conserva na gordura e rede de barbante tratado pedem aprender
     local learn = opt("RecipesNeedLearning", true) and "true" or "false"
     for _, id in ipairs({ "HS_MakeConfitJar", "HS_MakeFishingNetTwine" }) do
         r = recipe(id)
         if r then setProp(r, "NeedToBeLearn = " .. learn .. ",") end
     end
 
-    -- 9. duracao da tocha: base 0.006 por uso; 1,9x ainda gasta mais que a vela do jogo (0.003)
+    -- duracao da tocha: base 0.006 por uso; 1,9x ainda gasta mais que a vela do jogo (0.003)
     local delta = 0.006 / opt("TorchDuration", 1.0)
     for _, id in ipairs({ "Homespun.HS_TallowTorch", "Homespun.HS_TallowTorchLit" }) do
         local item = getScriptManager():getItem(id)
         if item then item:setUseDelta(delta) end
     end
 
-    -- lote 5: Entalhe exigido para a alavanca
+    -- duracao da lamparina de barro: base 0.005 por uso (2 sebos por recarga). No maximo (1,4x) cada sebo
+    -- rende menos que uma recarga do lampiao (0.007).
+    delta = 0.005 / opt("LampDuration", 1.0)
+    for _, id in ipairs({ "Homespun.HS_ClayOilLamp", "Homespun.HS_ClayOilLampLit" }) do
+        local item = getScriptManager():getItem(id)
+        if item then item:setUseDelta(delta) end
+    end
+
+    -- Entalhe exigido para a alavanca
     r = recipe("HS_CarveWoodenLever")
     if r then
         local ok, err = pcall(function()
@@ -109,10 +117,11 @@ local function applyAll(when)
         if not ok then print("[Homespun] sandbox: ERRO no nivel da alavanca: " .. tostring(err)) end
     end
 
-    -- lote 5: durabilidade da enxada de pedra e da pinca de vidro. Muda o script do item no servidor e nos
-    -- clientes ao carregar o mundo (antes de qualquer craft), entao os dois lados criam o item igual.
+    -- durabilidade da enxada de pedra, da pinca de vidro, da tenaz reforcada e do pente de osso. Muda o script do item
+    -- no servidor e nos clientes ao carregar o mundo (antes de qualquer craft), entao os dois lados criam o item igual.
     -- Itens ja feitos guardam a condicao com que nasceram.
-    for _, it in ipairs({ { "Homespun.HS_StoneHoe", "StoneHoeDurability", 4 }, { "Homespun.HS_WoodenJacks", "WoodenJacksDurability", 3 } }) do
+    for _, it in ipairs({ { "Homespun.HS_StoneHoe", "StoneHoeDurability", 4 }, { "Homespun.HS_WoodenJacks", "WoodenJacksDurability", 3 },
+        { "Homespun.HS_ReinforcedWoodenTongs", "ReinforcedTongsDurability", 5 }, { "Homespun.HS_BoneShearingComb", "BoneCombDurability", 5 } }) do
         local item = getScriptManager():getItem(it[1])
         if item then item:setConditionMax(opt(it[2], it[3])) end
     end

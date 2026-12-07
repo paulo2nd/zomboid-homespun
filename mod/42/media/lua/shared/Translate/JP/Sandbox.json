@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "処理したひもと漁網",
     "Sandbox_Homespun_TreatedTwine_tooltip": "獣脂処理したひもと、それで作る漁網を有効にする。",
     "Sandbox_Homespun_RecipesNeedLearning": "瓶詰めと漁網は習得が必要",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "木のふたの瓶詰めと処理したひもの漁網は、元のレシピと同じく習得が必要（雑誌またはスキル）。オフ：最初から使える。",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "脂漬け野菜と処理したひもの漁網は、元のレシピと同じく習得が必要（雑誌またはスキル）。オフ：最初から使える。",
     "Sandbox_Homespun_WoodenLever": "木のてこ棒",
     "Sandbox_Homespun_WoodenLever_tooltip": "木のてこ棒を有効にする（バリケードを外す）。",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "木のてこ棒: 彫刻レベル",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "骨のバックル",
     "Sandbox_Homespun_BoneBuckle_tooltip": "革やベルトのレシピで骨のバックルも使え、彫って作れる。",
     "Sandbox_Homespun_WoodenGambrel": "木製の吊るし具",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "解体用フックで木製の吊るし具も使え、彫って作れる。"
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "解体用フックで木製の吊るし具も使え、彫って作れる。",
+    "Sandbox_Homespun_LampDuration": "土製オイルランプ: 燃焼時間",
+    "Sandbox_Homespun_LampDuration_tooltip": "土製オイルランプの補充1回あたりの燃焼時間の倍率。最大でも、獣脂1つあたりはハリケーンランタンの補充1回より短い。",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "補強した木製トング: 耐久度",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "新しく作る補強した木製トングの耐久度。",
+    "Sandbox_Homespun_BoneCombDurability": "研いだ骨の櫛: 耐久度",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "新しく作る研いだ骨の櫛の耐久度（金属の羊毛刈りばさみ：10）。"
 }

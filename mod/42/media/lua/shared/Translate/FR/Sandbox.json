@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Ficelle traitée et filet de pêche",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Active la ficelle traitée au suif et le filet de pêche fabriqué avec.",
     "Sandbox_Homespun_RecipesNeedLearning": "Conserves et filet à apprendre",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Le bocal avec couvercle en bois et le filet en ficelle traitée doivent être appris comme les recettes d'origine (magazine ou compétence). Désactivé : connus dès le départ.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Les légumes confits et le filet en ficelle traitée doivent être appris comme les recettes d'origine (magazine ou compétence). Désactivé : connus dès le départ.",
     "Sandbox_Homespun_WoodenLever": "Levier en bois",
     "Sandbox_Homespun_WoodenLever_tooltip": "Active le levier en bois (retire les barricades).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Levier en bois: niveau de sculpture",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Boucle en os",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Les recettes de cuir et de ceinture acceptent aussi la boucle en os, qui peut être taillée.",
     "Sandbox_Homespun_WoodenGambrel": "Tinet en bois",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Le crochet de boucher accepte aussi le tinet en bois, qui peut être taillé."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Le crochet de boucher accepte aussi le tinet en bois, qui peut être taillé.",
+    "Sandbox_Homespun_LampDuration": "Lampe à huile en argile : durée",
+    "Sandbox_Homespun_LampDuration_tooltip": "Multiplicateur de la durée de combustion d'une recharge de la lampe à huile en argile. Même au maximum, chaque suif dure moins qu'une recharge de lampe tempête.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Pinces en bois renforcées : durabilité",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Durabilité des nouvelles pinces en bois renforcées.",
+    "Sandbox_Homespun_BoneCombDurability": "Peigne en os affûté : durabilité",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Durabilité des nouveaux peignes en os affûtés (cisailles à tondre en métal : 10)."
 }

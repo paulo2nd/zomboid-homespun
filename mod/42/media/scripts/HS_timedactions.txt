@@ -1,4 +1,4 @@
-/* Acoes com som proprio do Homespun (2026-12-03). Mesmo modulo das vanilla (generated/timedactions.txt). */
+/* Acoes com som proprio do Homespun. Mesmo modulo das vanilla (generated/timedactions.txt). */
 module Base
 {
     /* Rachar tora: agachado batendo no chao (animacao propria em AnimSets/player/actions/HS_SplitLog.xml), um golpe de madeira a cada batida. */

@@ -1,4 +1,4 @@
--- Acender a tocha improvisada por friccao (tabua furada + galho), com as mesmas regras do jogo (Paulo, 2026-12-05).
+-- Acender a tocha improvisada ou a lamparina de barro por friccao (tabua furada + galho), com as mesmas regras do jogo.
 -- Herda a acao vanilla ISBBQLightFromKindle (lareira/churrasqueira por friccao): duracao 1500, nada nos primeiros
 -- 20%, mesma sorte para acender e para quebrar o galho, cansaco, animacao e som. So troca o alvo: em vez de ligar a
 -- churrasqueira, troca a tocha apagada pela acesa e equipa na mao. Valem os tracos dos dois alvos vanilla
@@ -9,7 +9,7 @@ require "TimedActions/ISBBQLightFromKindle"
 
 HS_LightTorchFromKindle = ISBBQLightFromKindle:derive("HS_LightTorchFromKindle")
 
--- apagado -> aceso: tocha improvisada e lamparina de barro (Paulo, 2026-12-06)
+-- apagado -> aceso: tocha improvisada e lamparina de barro
 HS_FRICTION_LIT = {
     ["Homespun.HS_TallowTorch"] = "Homespun.HS_TallowTorchLit",
     ["Homespun.HS_ClayOilLamp"] = "Homespun.HS_ClayOilLampLit",

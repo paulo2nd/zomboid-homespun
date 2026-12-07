@@ -27,7 +27,7 @@ for d in (MESH_DIR, TEX_DIR, ICON_DIR, RENDER_DIR):
 
 MAX_TRIS = 300
 TEX = 128   # textura 128x128, 4 quadrantes de 64x64
-ICON = 32   # ponytail: 32x32 como no B41; trocar aqui se o B42 pedir outro tamanho
+ICON = 32   # icone 32x32
 REGIONS = {0: (0.0, 0.5), 1: (0.5, 0.5), 2: (0.0, 0.0), 3: (0.5, 0.0)}
 
 # ---------- texturas ----------
@@ -483,7 +483,7 @@ def to_hand(bm, grip):
     return bm
 
 
-# ===== Lote 5 (2026-12-04): substitutos dos metais da rodada 2 de forja (gaps/07-forja-rodada-2.md) =====
+# ===== substitutos de forja =====
 
 # --- forquilha de abate (gambrel): galho em Y descascado, pontas entalhadas, amarracao no garfo ---
 def wooden_gambrel():
@@ -632,7 +632,7 @@ def bone_shearing_comb(head=False):
     return finish(bm)
 
 
-# ===== v0.4 (2026-12-07): tenaz reforcada, lamparina de barro, conserva na gordura =====
+# ===== tenaz reforcada, lamparina de barro, conserva na gordura =====
 
 def flame(bm, lay, base, h, w, reg=0):
     """Chama de icosaedro esticado em Z, afinando e tombando de leve na ponta."""
@@ -685,7 +685,7 @@ def clay_oil_lamp(lit=False):
 
 
 # --- conserva na gordura: pote de vidro com legumes, camada branca de sebo e tampa de madeira ---
-LAMP_HAND_YAW = 180  # teste 2026-12-07: com 0 o bico ficava para tras; giro (graus, em torno do eixo vertical) para apontar o bico para a frente; ajustar no teste
+LAMP_HAND_YAW = 180  # giro (graus, em torno do eixo vertical) que aponta o bico para a frente na mao
 
 
 def clay_oil_lamp_hand(lit=False):
@@ -735,7 +735,7 @@ MESHES = {
 # Modelos de mao: (model, mesh, textura, scale). Sem Prop1 (a malha ja esta no espaco do osso, como as armas);
 # Prop2 copiado do model Plank em vanilla-ref/scripts/generated/models_weapons.txt.
 HAND_MODELS = [
-    ("HS_TallowTorch_Hand", "HS_TallowTorch_Hand", "HS_TallowTorch", 0.7),  # Paulo: tocha 30% menor
+    ("HS_TallowTorch_Hand", "HS_TallowTorch_Hand", "HS_TallowTorch", 0.7),
     ("HS_TallowTorchLit_Hand", "HS_TallowTorchLit_Hand", "HS_TallowTorchLit", 0.7),
     ("HS_StoneHoe_Hand", "HS_StoneHoe_Hand", "HS_StoneHoe", 0.6),  # 0,64 m na mao, como a Plank vanilla (0,56 m)
     ("HS_WoodenLever_Hand", "HS_WoodenLever_Hand", "HS_WoodenLever", 0.7),
@@ -743,16 +743,15 @@ HAND_MODELS = [
     ("HS_ClayOilLampLit_Hand", "HS_ClayOilLampLit_Hand", "HS_ClayOilLampLit", 1.0),
 ]
 # Attachments especiais por model de mao (o padrao e o Prop2 da Plank, usado pela tocha).
-# A lamparina usa o padrao: pose da tocha (HoldingUmbrella). A tentativa com a rotacao do
-# Lantern_Hurricane_HandleUp (pose holdingbag) deixou a lamparina virada para tras (teste do Paulo, 2026-12-07).
+# A lamparina usa o padrao: pose da tocha (HoldingUmbrella).
 HAND_ATTACH = {}
 # Export FBX_SCALE_ALL + bake_space_transform: no identidade, vertices em metros, Y para cima.
-# Testes de 2026-12-02 foram inconsistentes (provavel cache de malha sem reiniciar o jogo). Mao em metros, como as armas.
+# Mao em metros, como as armas.
 # Vanilla (vanilla-ref/models/*.x): frame identidade, metros, Y para cima, como o nosso export.
 # Mas o vanilla encolhe itens compridos: Plank.x tem 0,56 m (tabua real ~2,4 m), Candle.x 0,12 m.
 # Itens pequenos ficam em tamanho real; a prancha rachada (1,2 m) vai para a escala da Plank.
 SCALES = {"HS_RoughPlank": 0.5, "HS_TallowTorch": 0.7, "HS_TallowTorchLit": 0.7,
-          # lote 5 calibrado pelo vanilla (Plank.x 0,56 m, Log.x 0,31 m) e pela tocha (0,42 m efetivos)
+          # calibrado pelo vanilla (Plank.x 0,56 m, Log.x 0,31 m) e pela tocha (0,42 m efetivos)
           "HS_WoodenGambrel": 0.6, "HS_StoneHoe": 0.5, "HS_WoodenLever": 0.7, "HS_WoodenJacks": 0.8,
           "HS_ClayBakingTray": 0.85, "HS_ClayBakingTrayUnfired": 0.85,
           "HS_ClayFryingPan": 0.85, "HS_ClayFryingPanUnfired": 0.85}

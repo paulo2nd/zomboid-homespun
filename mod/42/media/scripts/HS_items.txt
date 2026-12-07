@@ -13,9 +13,9 @@ module Homespun
         count = 5,
     }
 
-    /* ---- Lote 1: fogo (ficha 06) ---- */
+    /* ---- Fogo ---- */
 
-    /* Gordura crua do abate. Dura o dobro da carne fresca (Paulo, 2026-12-04), mas estraga. Sai do esquartejamento (lua/shared/HS_AnimalFat.lua). */
+    /* Gordura crua do abate. Dura o dobro da carne fresca, mas estraga. Sai do esquartejamento (lua/shared/HS_AnimalFat.lua). */
     item HS_AnimalFat
     {
         DisplayCategory = Food,
@@ -68,11 +68,11 @@ module Homespun
     }
 
     /* Tocha acesa. Mais fraca que isqueiro/lampiao: gasta o dobro da vela (UseDelta). Luz entre a vela (5 / 1.2) e o lampiao (15 / 1.5).
-       Nao recarrega (Paulo, 2026-12-02): quando a carga acaba ela some e e preciso fazer outra.
+       Nao recarrega: quando a carga acaba ela some e e preciso fazer outra.
        startfire = vale nos 26 fornos sem sobrescrever nada. litlantern = o jogo apaga ao tirar da mao
        (ISInventoryPaneContextMenu.unequipItem / troca de arma -> ISHurricaneLanternExtinguish -> ReplaceOnExtinguish).
        primary/secondaryAnimMask (pose do guarda-chuva, cabo vertical; HandTorch usa HoldingTorch): sem eles o item nao aparece na mao
-       (a vela vanilla, que nao tem, tambem nao aparece; teste do Paulo, 2026-12-02). */
+       (a vela vanilla, que nao tem, tambem nao aparece). */
     item HS_TallowTorchLit
     {
         DisplayCategory = LightSource,
@@ -95,7 +95,7 @@ module Homespun
         DoubleClickRecipe = HS_ExtinguishTallowTorch,
     }
 
-    /* ---- Lote 2: madeira e porta (fichas 01, 02) ---- */
+    /* ---- Madeira e porta ---- */
 
     /* Cunha de madeira: gasta rapido (ConditionLowerChanceOneIn = 3), mais fraca que cunha de metal. */
     item HS_WoodenWedge
@@ -126,7 +126,7 @@ module Homespun
         Tags = base:isfirefuel,
     }
 
-    /* So entra na porta primitiva, nunca na porta vanilla (regra do substituto mais fraco). */
+    /* So entra na porta primitiva, nunca na porta vanilla. */
     item HS_LeatherHinge
     {
         DisplayCategory = Material,
@@ -151,11 +151,11 @@ module Homespun
         Tags = base:isfirefuel,
     }
 
-    /* ---- Lote 3: ferramentas e cozinha (fichas 01-05) ---- */
+    /* ---- Ferramentas e cozinha ---- */
 
     /* Tesoura de osso: na tag base:scissors, vale nos 44 slots so-tesoura sem editar receita.
        Mais fraca: 5 de condicao contra 10 da tesoura de metal; reparo so com cola.
-       Sem base:shear (Paulo, 2026-12-06): a tesoura de metal do jogo tambem nao tosquia. */
+       Sem base:shear: a tesoura de metal do jogo tambem nao tosquia. */
     item HS_BoneShears
     {
         DisplayCategory = Tool,
@@ -170,7 +170,7 @@ module Homespun
         Tags = base:scissors;base:repairwithglue,
     }
 
-    /* Pente de osso afiado para tosquia (Paulo, 2026-12-06): base:shear faz o jogo oferecer "Tosquiar" sozinho.
+    /* Pente de osso afiado para tosquia: base:shear faz o jogo oferecer "Tosquiar" sozinho.
        Mais fraco que a tesoura de tosquia de metal (condicao 10, perde 1 a cada 25 porcoes de la em media):
        condicao 5 e perde 1 a cada 5 porcoes. A perda e a trava de item quebrado sao do proprio jogo
        (IsoAnimal.shearAnimal usa ConditionLowerStandard). Tempo 2,5x e trava de Cuidado com Animais 3:
@@ -335,7 +335,7 @@ module Homespun
         WorldStaticModel = Homespun.HS_TreatedTwine,
     }
 
-    /* ---- Lote 4: vela de sebo e cantil de couro (2026-12-02) ---- */
+    /* ---- Vela de sebo e cantil de couro ---- */
 
     /* Vela de sebo: copia de Candle/CandleLit. Mais fraca: dura metade (UseDelta 0.006 contra 0.003) e ilumina menos. */
     item HS_TallowCandle
@@ -395,7 +395,7 @@ module Homespun
         }
     }
 
-    /* ---- Lote 5: substitutos de forja (gaps/07-forja-rodada-2.md, Paulo 2026-12-04) ---- */
+    /* ---- Substitutos de forja ---- */
 
     /* Forquilha de madeira (gambrel): no lugar do gancho de acougue (Base.LargeHook) na construcao ButcherHook. */
     item HS_WoodenGambrel
@@ -733,7 +733,7 @@ module Homespun
         CookingSound = FryingFood,
     }
 
-    /* ---- v0.4: tenaz reforcada, conserva em sebo e lamparina de barro (Paulo, 2026-12-06) ---- */
+    /* ---- Tenaz reforcada, conserva na gordura e lamparina de barro ---- */
 
     /* Tenaz de madeira reforcada: dois bracos entalhados presos por cavilha (ou prego) e amarrados com couro.
        Na vanilla a CrudeWoodenTongs quebra a cada uso na forja pela tag base:breakonsmithing (nao pela condicao 1).
@@ -808,12 +808,13 @@ module Homespun
 
     /* Lamparina de barro: barro modelado a mao e queimado no forno, queima sebo (ou banha, ou oleo vegetal).
        Mesma ideia do lampiao (Lantern_Hurricane): drainable com DisappearOnUse = false, entao nao some quando a carga
-       acaba e recarrega com 1 sebo. Portatil como o lampiao (base:unlitlantern / base:litlantern: apaga ao sair da mao,
+       acaba e recarrega. Portatil como o lampiao (base:unlitlantern / base:litlantern: apaga ao sair da mao,
        ao ser guardada ou largada, HS_LightSources.lua). Nao fica acesa no inventario como a vela: seria melhor que o
        lampiao de metal, que precisa da mao.
-       Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5. Carga longa (UseDelta 0.005, era 0.01; lampiao 0.007), mas cada recarga
-       custa 2 sebos (Paulo, 2026-12-07): o gasto de sebo por hora fica igual ao da versao anterior.
-       Sem base:startfire: e so luz (a vela e a tocha ja acendem fogo).
+       Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5. Carga longa (UseDelta 0.005; lampiao 0.007), mas cada recarga
+       custa 2 sebos.
+       Acesa tem base:startfire: acende fogueira, forno e o resto, como a tocha. A receita de acender a
+       lamparina usa lista fixa sem ela mesma, pelo mesmo motivo da tocha (HS_recipes.txt).
        Modelos e icones proprios (art/blender/make_models.py). */
     item HS_ClayOilLampUnfired
     {

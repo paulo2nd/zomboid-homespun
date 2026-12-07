@@ -19,9 +19,9 @@ module Homespun
         }
     }
 
-    /* ---- Lote 1: fogo (ficha 06) ---- */
+    /* ---- Fogo ---- */
 
-    /* Recipiente que vai ao fogo, de lata para cima (Paulo, 2026-12-02); a tag base:cookable aceitava copo de vidro, garrafa etc. */
+    /* Recipiente que vai ao fogo, de lata para cima; a tag base:cookable aceitava copo de vidro, garrafa etc. */
     craftRecipe HS_RenderTallow
     {
         timedAction = MixingBowl,
@@ -61,8 +61,8 @@ module Homespun
     }
 
     /* acender: fonte de fogo ou fogueira acesa perto (a friccao fica no botao direito, HS_TorchFriction.lua). Sempre nasce acesa na mao.
-       A fonte de fogo e a lista de base:startfire SEM a propria tocha acesa: com a tag, a tocha acesa
-       mostrava "Acender tocha" no menu dela (Paulo, 2026-12-02). */
+       A fonte de fogo e uma lista fixa SEM a propria tocha acesa: com tags[base:startfire], a tocha acesa
+       mostraria "Acender tocha" no menu dela. */
     craftRecipe HS_LightTallowTorch
     {
         timedAction = Making,
@@ -72,7 +72,7 @@ module Homespun
         inputs
         {
             item 1 [Homespun.HS_TallowTorch] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
-            item 1 [Base.Lighter;Base.LighterDisposable;Base.LighterBBQ;Base.Lighter_Battery;Base.MagnesiumFirestarter;Base.Matchbox;Base.Matches;Base.CandleLit],
+            item 1 [Base.Lighter;Base.LighterDisposable;Base.LighterBBQ;Base.Lighter_Battery;Base.MagnesiumFirestarter;Base.Matchbox;Base.Matches;Base.CandleLit;Homespun.HS_TallowCandleLit;Homespun.HS_ClayOilLampLit],
         }
         outputs
         {
@@ -114,7 +114,7 @@ module Homespun
         }
     }
 
-    /* ---- Lote 2: madeira e porta (fichas 01, 02) ---- */
+    /* ---- Madeira e porta ---- */
 
     craftRecipe HS_CarveWoodenWedge
     {
@@ -212,7 +212,7 @@ module Homespun
         }
     }
 
-    /* ---- Lote 3: ferramentas e cozinha (fichas 01-05) ---- */
+    /* ---- Ferramentas e cozinha ---- */
 
     craftRecipe HS_MakeBoneShears
     {
@@ -235,10 +235,10 @@ module Homespun
         }
     }
 
-    /* Pente de osso afiado para tosquia (Paulo, 2026-12-06), em duas etapas como as armas do jogo:
+    /* Pente de osso afiado para tosquia, em duas etapas como as armas do jogo:
        1) cabeca: Entalhe 4 (osso e entalhe, nao lascamento), osso grande ou comum, faca ou pedra lascada afiada
           (base:sharpknife inclui a pedra de silex lascada);
-       2) montagem: baseada na MakeCrudeKnife vanilla (SmallHandle), mas amarrado so com tira de couro (Paulo), herdando a
+       2) montagem: baseada na MakeCrudeKnife vanilla (SmallHandle), mas amarrado so com tira de couro, herdando a
           condicao da cabeca. */
     craftRecipe HS_MakeBoneShearingCombHead
     {
@@ -279,10 +279,10 @@ module Homespun
         }
     }
 
-    /* Cabeca de maca sem ferramenta de metal (Paulo, 2026-12-02): mesma pericia da vanilla (Masonry 8),
+    /* Cabeca de maca sem ferramenta de metal: mesma pericia da vanilla (Masonry 8),
        mas aceita marreta de pedra e martelos alem da clubhammer, e cinzel de pedra alem do de metal.
        Sai Base.StoneMaceHead, entao a montagem vanilla (AssembleStoneMace) faz a maca de 1 e de 2 maos.
-       Condicao: regra do jogo pela pericia, menos 30% (HS_StoneMaceHeadCondition), e tempo 390 (vanilla 300 + 30%) (Paulo 2026-12-05). */
+       Condicao: regra do jogo pela pericia, menos 30% (HS_StoneMaceHeadCondition), e tempo 390 (vanilla 300 + 30%). */
     craftRecipe HS_MakeStoneMaceHead
     {
         time = 390,
@@ -392,10 +392,6 @@ module Homespun
         }
     }
 
-    /* HS_MakeJarSealed (copia da MakeJar com a tampa de madeira) saiu na v0.4 (Paulo, 2026-12-06): o makeJar do jogo
-       procura uma Base.JarLid gasta e falhava sem ela, e abrir o pote devolvia tampa de metal. Substituida pela
-       HS_MakeConfitJar (conserva na gordura), no fim do arquivo. */
-
     craftRecipe HS_MakeHideGlue
     {
         timedAction = MixingBowl,
@@ -459,7 +455,7 @@ module Homespun
         }
     }
 
-    /* Copia da MakeFishingNet trocando o arame. Tempo 260: 30% mais que os 200 anteriores (Paulo, 2026-12-05); vanilla 150. Mesmo pre-requisito da vanilla: revista FishingMag2 ou sozinha aos 6 de Fishing. */
+    /* Copia da MakeFishingNet trocando o arame. Tempo 260 (vanilla 150). Mesmo pre-requisito da vanilla: revista FishingMag2 ou sozinha aos 6 de Fishing. */
     craftRecipe HS_MakeFishingNetTwine
     {
         timedAction = Knitting,
@@ -480,7 +476,7 @@ module Homespun
         }
     }
 
-    /* ---- Lote 4: vela de sebo e cantil de couro (2026-12-02) ---- */
+    /* ---- Vela de sebo e cantil de couro ---- */
 
     craftRecipe HS_MakeTallowCandle
     {
@@ -553,7 +549,7 @@ module Homespun
         }
     }
 
-    /* ---- Lote 5: substitutos de forja ---- */
+    /* ---- Substitutos de forja ---- */
 
     craftRecipe HS_CarveWoodenGambrel
     {
@@ -904,7 +900,7 @@ module Homespun
         }
     }
 
-    /* ---- v0.4: arame, tenaz reforcada, conserva em sebo e lamparina de barro (Paulo, 2026-12-06) ---- */
+    /* ---- Arame, tenaz reforcada, conserva na gordura e lamparina de barro ---- */
 
     /* Arame na forja primitiva com a fieira (Base.DrawPlate). Na vanilla a fieira sai da Forge_Draw_Plate mas nenhuma
        receita usa, e o arame so vem de loot; sem arame nao ha balde de madeira grande (MakeWoodenBucket), e sem balde nao
@@ -955,8 +951,8 @@ module Homespun
         }
     }
 
-    /* Conserva na gordura: mesmos legumes e mesmo pre-requisito da MakeJar (revista FarmingMag5 ou Cooking 8; opcao 22
-       da sandbox em HS_Sandbox.lua), mas 2 sebos no lugar do vinagre e do sal, e fogo aceso perto. */
+    /* Conserva na gordura: mesmos legumes e mesmo pre-requisito da MakeJar (revista FarmingMag5 ou Cooking 8; opcao
+       RecipesNeedLearning em HS_Sandbox.lua), mas 2 sebos no lugar do vinagre e do sal, e fogo aceso perto. */
     craftRecipe HS_MakeConfitJar
     {
         timedAction = MixingBowl,
@@ -1039,8 +1035,7 @@ module Homespun
     }
 
     /* Encher: 2 sebos (ou banha, ou garrafas de oleo vegetal, misturados) enchem a lamparina, cheia ou nao, como o lampiao com 0,1 L.
-       Sao 2 porque a carga dura o dobro (Paulo, 2026-12-07). Pavio novo a cada recarga (Paulo, 2026-12-07): barbante, como na
-       vela de sebo, ou tira de pano. */
+       Pavio novo a cada recarga: barbante, como na vela de sebo, ou tira de pano. */
     craftRecipe HS_RefillClayOilLamp
     {
         timedAction = Making,
@@ -1059,6 +1054,8 @@ module Homespun
         }
     }
 
+    /* Mesma lista de fontes de fogo da tocha, sem a propria lamparina acesa: com tags[base:startfire] a lamparina
+       acesa mostraria "Acender lamparina" no menu dela. */
     craftRecipe HS_LightClayOilLamp
     {
         timedAction = Making,
@@ -1068,7 +1065,7 @@ module Homespun
         inputs
         {
             item 1 [Homespun.HS_ClayOilLamp] mode:destroy flags[NotEmpty;InheritUses;InheritCondition;ItemCount;AllowFavorite;InheritFavorite],
-            item 1 tags[base:startfire],
+            item 1 [Base.Lighter;Base.LighterDisposable;Base.LighterBBQ;Base.Lighter_Battery;Base.MagnesiumFirestarter;Base.Matchbox;Base.Matches;Base.CandleLit;Homespun.HS_TallowCandleLit;Homespun.HS_TallowTorchLit],
         }
         outputs
         {

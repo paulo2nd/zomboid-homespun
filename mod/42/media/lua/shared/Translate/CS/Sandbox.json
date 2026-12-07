@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Napuštěný provázek a rybářská síť",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Zapne provázek napuštěný lojem a rybářskou síť z něj.",
     "Sandbox_Homespun_RecipesNeedLearning": "Zavařování a síť se musí naučit",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Sklenici s dřevěným víčkem a síť z napuštěného provázku je nutné se naučit jako původní recepty (časopis nebo dovednost). Vyp.: známé od začátku.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Zeleninu v tuku a síť z napuštěného provázku je nutné se naučit jako původní recepty (časopis nebo dovednost). Vyp.: známé od začátku.",
     "Sandbox_Homespun_WoodenLever": "Dřevěná páka",
     "Sandbox_Homespun_WoodenLever_tooltip": "Zapne dřevěnou páku (sundává barikády).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Dřevěná páka: úroveň řezbářství",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Kostěná přezka",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Recepty z kůže a opasků přijímají i kostěnou přezku, kterou lze vyřezat.",
     "Sandbox_Homespun_WoodenGambrel": "Dřevěná rozpěrka na zvěřinu",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Řeznický hák přijímá i dřevěnou rozpěrku, kterou lze vyřezat."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Řeznický hák přijímá i dřevěnou rozpěrku, kterou lze vyřezat.",
+    "Sandbox_Homespun_LampDuration": "Hliněná olejová lampa: doba hoření",
+    "Sandbox_Homespun_LampDuration_tooltip": "Násobič doby hoření jednoho doplnění hliněné olejové lampy. I na maximu vydrží každý lůj méně než jedno doplnění petrolejky.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Zesílené dřevěné kleště: odolnost",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Odolnost nových zesílených dřevěných kleští.",
+    "Sandbox_Homespun_BoneCombDurability": "Nabroušený kostěný hřeben: odolnost",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Odolnost nových nabroušených kostěných hřebenů (kovové nůžky na ovce: 10)."
 }

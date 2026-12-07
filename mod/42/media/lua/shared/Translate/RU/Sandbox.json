@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Пропитанная бечёвка и рыболовная сеть",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Включает бечёвку, пропитанную салом, и рыболовную сеть из неё.",
     "Sandbox_Homespun_RecipesNeedLearning": "Консервы и сеть нужно изучить",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Банку с деревянной крышкой и сеть из пропитанной бечёвки нужно изучить, как исходные рецепты (журнал или навык). Выкл.: известны с начала.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Овощи в жиру и сеть из пропитанной бечёвки нужно изучить, как исходные рецепты (журнал или навык). Выкл.: известны с начала.",
     "Sandbox_Homespun_WoodenLever": "Деревянный рычаг",
     "Sandbox_Homespun_WoodenLever_tooltip": "Включает деревянный рычаг (снимает баррикады).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Деревянный рычаг: уровень резьбы",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Костяная пряжка",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Рецепты из кожи и ремней принимают и костяную пряжку, её можно вырезать.",
     "Sandbox_Homespun_WoodenGambrel": "Деревянная распорка для туш",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Мясницкий крюк принимает и деревянную распорку, её можно вырезать."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Мясницкий крюк принимает и деревянную распорку, её можно вырезать.",
+    "Sandbox_Homespun_LampDuration": "Глиняная масляная лампа: время горения",
+    "Sandbox_Homespun_LampDuration_tooltip": "Множитель времени горения одной заправки глиняной масляной лампы. Даже на максимуме каждое сало горит меньше, чем одна заправка керосинового фонаря.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Усиленные деревянные клещи: прочность",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Прочность новых усиленных деревянных клещей.",
+    "Sandbox_Homespun_BoneCombDurability": "Заточенный костяной гребень: прочность",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Прочность новых заточенных костяных гребней (металлические ножницы для стрижки овец: 10)."
 }

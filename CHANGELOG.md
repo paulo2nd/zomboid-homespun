@@ -2,6 +2,22 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.4.1
+
+### Sandbox options
+- Clay oil lamp duration (0.5x-1.4x, default 1x). Even at the maximum, each tallow lasts less than a hurricane lantern refill.
+- Reinforced wooden tongs durability (2-9, default 5).
+- Sharpened bone comb durability (2-9, default 5).
+
+### Changes
+- The improvised torch can now be lit with a lit tallow candle or a lit clay oil lamp.
+
+### Fixes
+- The lit clay oil lamp no longer offers to light itself in its own menu (same fix the improvised torch got in v0.2.0).
+- The "Preserves and net need learning" sandbox tooltip now names preserving vegetables in fat instead of the old jar with wooden lid.
+- A lit improvised torch, tallow candle or clay oil lamp dragged to the floor or dropped with "Drop" now goes out, like when placed or stored.
+- Lighting the clay oil lamp with the torch (or the other way around) no longer leaves the one taken out of your hand lit in the inventory: it goes out.
+
 ## v0.4.0
 
 ### Changes

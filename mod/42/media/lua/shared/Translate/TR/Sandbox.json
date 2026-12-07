@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "İşlenmiş sicim ve balık ağı",
     "Sandbox_Homespun_TreatedTwine_tooltip": "İç yağıyla işlenmiş sicimi ve onunla yapılan balık ağını açar.",
     "Sandbox_Homespun_RecipesNeedLearning": "Konserve ve ağ öğrenilmeli",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Ahşap kapaklı kavanoz ve işlenmiş sicimden ağ, orijinal tarifler gibi öğrenilmelidir (dergi veya beceri). Kapalı: baştan bilinir.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "Yağda saklanan sebze ve işlenmiş sicimden ağ, orijinal tarifler gibi öğrenilmelidir (dergi veya beceri). Kapalı: baştan bilinir.",
     "Sandbox_Homespun_WoodenLever": "Ahşap Levye",
     "Sandbox_Homespun_WoodenLever_tooltip": "Ahşap levyeyi açar (barikat söker).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Ahşap Levye: oymacılık seviyesi",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Kemik Toka",
     "Sandbox_Homespun_BoneBuckle_tooltip": "Deri ve kemer tarifleri kemik tokayı da kabul eder ve oyulabilir.",
     "Sandbox_Homespun_WoodenGambrel": "Ahşap Kasap Çatalı",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "Kasap kancası ahşap kasap çatalını da kabul eder ve oyulabilir."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "Kasap kancası ahşap kasap çatalını da kabul eder ve oyulabilir.",
+    "Sandbox_Homespun_LampDuration": "Kil kandil: süre",
+    "Sandbox_Homespun_LampDuration_tooltip": "Kil kandilin bir dolumunun yanma süresinin çarpanı. En yüksekte bile her don yağı, fırtına fenerinin bir dolumundan kısa sürer.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Güçlendirilmiş tahta maşa: dayanıklılık",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Yeni güçlendirilmiş tahta maşaların dayanıklılığı.",
+    "Sandbox_Homespun_BoneCombDurability": "Bilenmiş kemik tarak: dayanıklılık",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Yeni bilenmiş kemik tarakların dayanıklılığı (metal koyun kırkma makası: 10)."
 }

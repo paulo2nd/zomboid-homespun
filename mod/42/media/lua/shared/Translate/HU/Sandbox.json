@@ -25,7 +25,7 @@
     "Sandbox_Homespun_TreatedTwine": "Kezelt zsineg és halászháló",
     "Sandbox_Homespun_TreatedTwine_tooltip": "Bekapcsolja a faggyúval kezelt zsineget és a belőle készült halászhálót.",
     "Sandbox_Homespun_RecipesNeedLearning": "Befőzést és hálót tanulni kell",
-    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "A fafedeles befőttet és a kezelt zsineges hálót az eredeti receptekhez hasonlóan meg kell tanulni (magazin vagy képesség). Ki: kezdettől ismert.",
+    "Sandbox_Homespun_RecipesNeedLearning_tooltip": "A zsírba eltett zöldséget és a kezelt zsineges hálót az eredeti receptekhez hasonlóan meg kell tanulni (magazin vagy képesség). Ki: kezdettől ismert.",
     "Sandbox_Homespun_WoodenLever": "Fa emelőrúd",
     "Sandbox_Homespun_WoodenLever_tooltip": "Bekapcsolja a fa emelőrudat (barikádbontás).",
     "Sandbox_Homespun_WoodenLeverCarvingLevel": "Fa emelőrúd: faragási szint",
@@ -37,5 +37,11 @@
     "Sandbox_Homespun_BoneBuckle": "Csontcsat",
     "Sandbox_Homespun_BoneBuckle_tooltip": "A bőr- és övreceptek a csontcsatot is elfogadják, és faragható.",
     "Sandbox_Homespun_WoodenGambrel": "Fa vágóhídi feszítő",
-    "Sandbox_Homespun_WoodenGambrel_tooltip": "A mészároskampó a fa feszítőt is elfogadja, és faragható."
+    "Sandbox_Homespun_WoodenGambrel_tooltip": "A mészároskampó a fa feszítőt is elfogadja, és faragható.",
+    "Sandbox_Homespun_LampDuration": "Agyagmécses: égési idő",
+    "Sandbox_Homespun_LampDuration_tooltip": "Az agyagmécses egy töltésének égési idejére vonatkozó szorzó. Maximumon is minden faggyú rövidebb ideig tart, mint a viharlámpa egy töltése.",
+    "Sandbox_Homespun_ReinforcedTongsDurability": "Megerősített fafogó: tartósság",
+    "Sandbox_Homespun_ReinforcedTongsDurability_tooltip": "Az új megerősített fafogók tartóssága.",
+    "Sandbox_Homespun_BoneCombDurability": "Élezett csontfésű: tartósság",
+    "Sandbox_Homespun_BoneCombDurability_tooltip": "Az új élezett csontfésűk tartóssága (fém birkanyíró olló: 10)."
 }
