@@ -685,6 +685,13 @@ def clay_oil_lamp(lit=False):
 
 
 # --- conserva na gordura: pote de vidro com legumes, camada branca de sebo e tampa de madeira ---
+def clay_oil_lamp_hand(lit=False):
+    """Lamparina para a mao: mesma malha, origem na alca (onde a mao segura)."""
+    bm = clay_oil_lamp(lit)
+    bmesh.ops.translate(bm, verts=bm.verts[:], vec=(0.06, 0, -0.019))
+    return bm
+
+
 def confit_jar(open_=False):
     bm, lay = new_bm()
     if open_:  # sem tampa nem sebo: boca aberta mostrando os legumes
@@ -716,6 +723,7 @@ MESHES = {
     "HS_BoneShearingComb": bone_shearing_comb, "HS_BoneShearingCombHead": lambda: bone_shearing_comb(True),
     "HS_ReinforcedWoodenTongs": reinforced_tongs,
     "HS_ClayOilLamp": clay_oil_lamp, "HS_ClayOilLampLit": lambda: clay_oil_lamp(True),
+    "HS_ClayOilLamp_Hand": clay_oil_lamp_hand, "HS_ClayOilLampLit_Hand": lambda: clay_oil_lamp_hand(True),
     "HS_ConfitJar": confit_jar, "HS_ConfitJar_Open": lambda: confit_jar(True),
 }
 # Modelos de mao: (model, mesh, textura, scale). Sem Prop1 (a malha ja esta no espaco do osso, como as armas);
@@ -725,7 +733,15 @@ HAND_MODELS = [
     ("HS_TallowTorchLit_Hand", "HS_TallowTorchLit_Hand", "HS_TallowTorchLit", 0.7),
     ("HS_StoneHoe_Hand", "HS_StoneHoe_Hand", "HS_StoneHoe", 0.6),  # 0,64 m na mao, como a Plank vanilla (0,56 m)
     ("HS_WoodenLever_Hand", "HS_WoodenLever_Hand", "HS_WoodenLever", 0.7),
+    ("HS_ClayOilLamp_Hand", "HS_ClayOilLamp_Hand", "HS_ClayOilLamp", 1.0),
+    ("HS_ClayOilLampLit_Hand", "HS_ClayOilLampLit_Hand", "HS_ClayOilLampLit", 1.0),
 ]
+# Itens segurados como lampiao (primaryAnimMask holdingbagright): rotacao copiada do model
+# Lantern_Hurricane_HandleUp vanilla (malha em pe, Y para cima, como a nossa). Offset zerado porque
+# a nossa malha de mao ja tem a origem na alca (o vanilla desce 22 cm ate a alca do lampiao).
+_LAMP = [("Bip01_Prop1", "0.015 0.0133 0.0", "-94.8078 -85.9541 174.4184"),
+         ("Bip01_Prop2", "-0.0077 0.0093 0.0", "118.31 -87.603 29.3687")]
+HAND_ATTACH = {"HS_ClayOilLamp_Hand": _LAMP, "HS_ClayOilLampLit_Hand": _LAMP}
 # Export FBX_SCALE_ALL + bake_space_transform: no identidade, vertices em metros, Y para cima.
 # Testes de 2026-12-02 foram inconsistentes (provavel cache de malha sem reiniciar o jogo). Mao em metros, como as armas.
 # Vanilla (vanilla-ref/models/*.x): frame identidade, metros, Y para cima, como o nosso export.
@@ -969,9 +985,11 @@ module Homespun
                      f"        texture = WorldItems/{item},\n        scale = {scale},\n    }}\n\n")
         for model, mesh, tex, hscale in HAND_MODELS:
             fh.write(f"    model {model}\n    {{\n        mesh = WorldItems/{mesh},\n"
-                     f"        texture = WorldItems/{tex},\n        scale = {hscale},\n"
-                     f"        attachment Bip01_Prop2\n        {{\n            offset = {HAND_PROP2[0]},\n"
-                     f"            rotate = {HAND_PROP2[1]},\n        }}\n    }}\n\n")
+                     f"        texture = WorldItems/{tex},\n        scale = {hscale},\n")
+            for bone, off, rot in HAND_ATTACH.get(model, [("Bip01_Prop2", *HAND_PROP2)]):
+                fh.write(f"        attachment {bone}\n        {{\n            offset = {off},\n"
+                         f"            rotate = {rot},\n        }}\n")
+            fh.write("    }\n\n")
         fh.write("}\n")
 
     # ---------- renders e icones ----------
