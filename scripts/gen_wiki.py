@@ -896,6 +896,15 @@ def home_page(version):
     return "\n".join(md)
 
 
+def page_level(items, extra):
+    """Nivel de pericia da receita que a Home resume (a primeira da pagina); 0 se nao pede pericia."""
+    if "HS_AnimalFat" in items:
+        return 0
+    rid = page_recipes(items, extra)[0]
+    r = ENTITIES[rid[7:]]["recipe"] if rid.startswith("entity:") else RECIPES[rid]
+    return max((int(p.split(":")[1]) for p in r.get("SkillRequired", "").split(";") if ":" in p), default=0)
+
+
 def summary(items, extra):
     if "HS_AnimalFat" in items:
         return "Butchering animals"
@@ -935,6 +944,8 @@ def main():
     m = re.search(r"^## \[?v?([\d.]+)", read(os.path.join(ROOT, "CHANGELOG.md")), re.M)
     version = m.group(1) if m else "?"
 
+    # dentro de cada secao: nivel de pericia crescente, depois nome
+    PAGES[:] = [(sec, sorted(pages, key=lambda p: (page_level(p[2], p[3]), p[1]))) for sec, pages in PAGES]
     covered = set()
     files = {}
     for sec, pages in PAGES:
