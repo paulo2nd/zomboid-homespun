@@ -396,6 +396,8 @@ module Homespun
     {
         timedAction = MixingBowl,
         time = 300,
+        SkillRequired = Cooking:2,
+        xpAward = Cooking:3,
         OnTest = RecipeCodeOnTest.openFire,
         Tooltip = Tooltip_Recipe_OpenFire,
         Tags = InHandCraft,
@@ -619,7 +621,7 @@ module Homespun
         SkillRequired = FlintKnapping:3,
         Tags = AnySurfaceCraft;CanBeDoneFromFloor,
         timedAction = HammerStoneStanding,
-        xpAward = Carving:20,
+        xpAward = FlintKnapping:20,
         category = Knapping,
         inputs
         {

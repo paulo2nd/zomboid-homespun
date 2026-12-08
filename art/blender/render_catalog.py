@@ -9,6 +9,8 @@ Saida (so leitura do mod, nao grava nada em mod/):
   art/renders/catalogo/_todos.png    folha com todos, 4 colunas
   art/renders/catalogo/_steam.png    3840x2160 (16:9) para as screenshots da Workshop: um cartao por item, so o
                                      nome em ingles, sem as versoes na mao
+  art/renders/catalogo/_steam_<Categoria>.png  3840x2160, uma por categoria do menu de crafting (CATEGORIES):
+                                     titulo, e cada item com render, nome e dica em ingles
 
 Malhas, texturas e lista de itens vem do make_models.py (ITEMS, VANILLA, HAND_MODELS),
 nomes e descricoes de mod/42/media/lua/shared/Translate/PTBR (ItemName.json e Tooltip.json).
@@ -28,6 +30,7 @@ TR = os.path.join(mm.MEDIA, "lua/shared/Translate/PTBR")
 NAMES = json.load(open(os.path.join(TR, "ItemName.json"), encoding="utf-8"))
 TIPS = json.load(open(os.path.join(TR, "Tooltip.json"), encoding="utf-8"))
 NAMES_EN = json.load(open(os.path.join(mm.MEDIA, "lua/shared/Translate/EN/ItemName.json"), encoding="utf-8"))
+TIPS_EN = json.load(open(os.path.join(mm.MEDIA, "lua/shared/Translate/EN/Tooltip.json"), encoding="utf-8"))
 W, H_IMG, H_CAP = 800, 800, 200
 SUFFIXES = ("Lit", "Unfired", "_Open", "Head", "_Hand")
 
@@ -74,7 +77,7 @@ for item, (_, _, png, _, color) in mm.VANILLA.items():
     texs[item] = mm.tint_png(os.path.join(mm.VREF, png + ".png"), os.path.join(TMP, item + ".png"), color)
 
 
-def shoot_model(ob, path):
+def shoot_model(ob, path, w=W, h=H_IMG):
     sc.display.shading.color_type = "TEXTURE"
     for o in sc.objects:
         o.hide_render = o is not ob and o.type in {"MESH", "FONT"}
@@ -89,7 +92,7 @@ def shoot_model(ob, path):
     cam.data.ortho_scale = 1.15 * max(max(p[k] for p in loc) - min(p[k] for p in loc) for k in (0, 1))
     xs, ys = [p.x for p in loc], [p.y for p in loc]
     cam.location = cam.matrix_world @ Vector(((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, 0))
-    sc.render.resolution_x, sc.render.resolution_y = W, H_IMG
+    sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
 
@@ -223,3 +226,118 @@ for i, card in enumerate(steam_cards):
     sheet[y:y + ch, x:x + SW] = card
 save(sheet, os.path.join(OUT, "_steam.png"))
 print(f"[HS] catalogo pronto: {len(cards)} modelos em {OUT}")
+
+
+
+# uma folha 16:9 por categoria do menu de crafting: a categoria da receita que fabrica o item. Gordura, sopa e
+# ensopado nao saem de receita do mod e entram em Cooking. Estados do mesmo item (cru/queimado, apagado/aceso,
+# fechado/aberto) dividem um cartao, lado a lado, com o nome e a dica do item base (o id mais curto do grupo).
+CATEGORIES = {
+    "Carving": ["HS_WoodenPeg", "HS_WoodenWedge", "HS_WoodenHandle", "HS_WoodenLever", "HS_WoodenGambrel",
+                "HS_WoodenJacks", "HS_ReinforcedWoodenTongs", "HS_SealedLid", "HS_BoneShears",
+                "HS_BoneShearingCombHead", "HS_BoneBuckle"],
+    "Carpentry": ["HS_RoughPlank", "HS_LeatherHinge"],
+    "Assembly": ["HS_BoneShearingComb"],
+    "Knapping": ["HS_StoneHoe"],
+    "Pottery": [("HS_ClayCookingPotUnfired", "HS_ClayCookingPot"), ("HS_ClayFryingPanUnfired", "HS_ClayFryingPan"),
+                ("HS_ClayBakingTrayUnfired", "HS_ClayBakingTray"),
+                ("HS_ClayOilLampUnfired", "HS_ClayOilLamp", "HS_ClayOilLampLit")],
+    "Cooking": ["HS_AnimalFat", "HS_Tallow", "HS_HideGlue", "HS_ClayPotSoup", "HS_ClayPotStew",
+                ("HS_ConfitJar", "HS_ConfitJar_Open")],
+    "Miscellaneous": [("HS_TallowTorch", "HS_TallowTorchLit"), ("HS_TallowCandle", "HS_TallowCandleLit")],
+    "Tailoring": ["HS_TreatedTwine", "HS_LeatherCanteen"],
+}
+TIP_ALIAS = {"HS_LeatherHinge": "HS_DoorParts", "HS_WoodenHandle": "HS_DoorParts", "HS_ClayPotSoup": "HS_ClayCookingPot",
+             "HS_ClayPotStew": "HS_ClayCookingPot", "HS_BoneShearingCombHead": "HS_BoneShearingComb"}
+TITLE_H, CAP_H, STEP = 320, 300, 0.8  # STEP: avanco entre modelos do mesmo cartao, em fracao do quadro (sobrepoe as margens)
+TITLES = {"Miscellaneous": "Fire"}  # titulo da folha quando o nome do menu nao diz nada na Workshop
+GOLD, LIGHT = (1.0, 0.85, 0.55), (0.88, 0.88, 0.88)
+JOB = {model: (mesh, tex) for model, mesh, tex, _ in jobs}
+
+
+def text_block(lines, w, h, path):
+    """Linhas (texto, altura em px, cor) centradas, de cima para baixo, num quadro w x h px (1 unidade = 100 px)."""
+    sc.display.shading.color_type = "OBJECT"
+    for o in sc.objects:
+        o.hide_render = o.type == "MESH"
+    texts, y = [], 100.0 + h / 200 - 0.15
+    for txt, px, col in lines:
+        cu = bpy.data.curves.new("t", "FONT")
+        cu.body, cu.size = txt, px / 100
+        cu.align_x, cu.align_y = "CENTER", "TOP"
+        ob = bpy.data.objects.new("t", cu)
+        ob.location = (100.0, y, 0)
+        ob.color = (*col, 1)
+        sc.collection.objects.link(ob)
+        texts.append(ob)
+        y -= px / 100 * 1.3
+    cam.location = (100.0, 100.0, 10.0)
+    cam.rotation_euler = (0, 0, 0)
+    cam.data.ortho_scale = max(w, h) / 100
+    sc.render.resolution_x, sc.render.resolution_y = w, h
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    for ob in texts:
+        bpy.data.objects.remove(ob)
+    return load(path)
+
+
+def card_w(group, s):
+    return int(s * (1 + STEP * (len(group) - 1))) + 40
+
+
+def layout(groups):
+    """Maior quadro s (px) em que os cartoes, em linhas gulosas de ate SHEET_W - 160, cabem abaixo do titulo."""
+    for s in range(860, 200, -10):
+        rows, w = [[]], 0
+        for g in groups:
+            cw = card_w(g, s)
+            if rows[-1] and w + cw > SHEET_W - 160:
+                rows.append([])
+                w = 0
+            rows[-1].append(g)
+            w += cw
+        if len(rows) * (s + CAP_H) <= SHEET_H - TITLE_H - 120:
+            return s, rows
+    raise ValueError("categoria grande demais para uma folha")
+
+
+a, b = os.path.join(TMP, "_m.png"), os.path.join(TMP, "_c.png")
+for cat, entries in CATEGORIES.items():
+    cat = TITLES.get(cat, cat)
+    groups = [e if isinstance(e, tuple) else (e,) for e in entries]
+    s, rows = layout(groups)
+    ch = s + CAP_H
+    sheet = None
+    top = SHEET_H - TITLE_H - (SHEET_H - TITLE_H - len(rows) * ch) // 2
+    for r, row in enumerate(rows):
+        x = (SHEET_W - sum(card_w(g, s) for g in row)) // 2  # cada linha centrada
+        y = top - (r + 1) * ch  # pixels de baixo para cima: linha 0 fica em cima
+        for g in row:
+            cw = card_w(g, s)
+            card = None
+            for k, model in enumerate(g):
+                mesh, tex = JOB[model]
+                ob = objs[mesh or model]
+                mm.set_tex(ob, texs[tex])
+                shoot_model(ob, a, s, s)
+                m = load(a)
+                if card is None:
+                    bg = m[0, 0].copy()
+                    card = np.tile(bg, (ch, cw, 1))
+                x0 = 20 + int(k * STEP * s)
+                dst = card[CAP_H:, x0:x0 + s]
+                fg = np.abs(m - bg).max(-1) > 0.01  # so o modelo: o fundo nao apaga o vizinho
+                dst[fg] = m[fg]
+            base = min(g, key=len)
+            tip = TIPS_EN.get(f"Tooltip_{TIP_ALIAS.get(base, base)}", "")
+            lines = [(NAMES_EN.get(f"Homespun.{base}", base), 44, GOLD)]
+            lines += [(ln, 30, LIGHT) for ln in textwrap.wrap(tip, (cw - 60) // 15)[:5]]
+            card[:CAP_H] = text_block(lines, cw, CAP_H, b)
+            if sheet is None:
+                sheet = np.tile(bg, (SHEET_H, SHEET_W, 1))
+            sheet[y:y + ch, x:x + cw] = card
+            x += cw
+    sheet[SHEET_H - TITLE_H:] = text_block([(cat, 150, GOLD)], SHEET_W, TITLE_H, os.path.join(TMP, "_t.png"))
+    save(sheet, os.path.join(OUT, f"_steam_{cat}.png"))
+    print(f"[HS] categoria: {cat} ({len(groups)} cartoes, quadro {s} px)")

@@ -2,6 +2,12 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.4.2
+
+### Changes
+- The stone hoe now gives Knapping XP instead of Carving XP, matching the Knapping 3 it requires.
+- Boiling hide glue now requires Cooking 2 and gives a little Cooking XP.
+
 ## v0.4.1
 
 ### Sandbox options
