@@ -311,49 +311,61 @@ ANIMALS = {
 
 # ---------------------------------------------------------------- paginas
 
+# secoes = categorias do menu de crafting (as mesmas das imagens _steam_<Categoria>.png e da descricao da Workshop),
+# mais o menu de construcao e as receitas novas de itens do jogo. Cada pagina fica na categoria do seu item principal.
 # (pagina, titulo, itens HS, receitas extra que produzem item vanilla, secao)
 PAGES = [
-    ("Fire and light", [
-        ("Animal-Fat", "Animal Fat", ["HS_AnimalFat"], []),
-        ("Tallow", "Tallow", ["HS_Tallow"], []),
-        ("Improvised-Torch", "Improvised Torch", ["HS_TallowTorch", "HS_TallowTorchLit"], []),
-        ("Tallow-Candle", "Tallow Candle", ["HS_TallowCandle", "HS_TallowCandleLit"], []),
-        ("Clay-Oil-Lamp", "Clay Oil Lamp", ["HS_ClayOilLampUnfired", "HS_ClayOilLamp", "HS_ClayOilLampLit"], []),
-    ]),
-    ("Wood and building", [
+    ("Carving", [
         ("Wooden-Peg", "Wooden Peg", ["HS_WoodenPeg"], []),
         ("Wooden-Wedge", "Wooden Wedge", ["HS_WoodenWedge"], []),
-        ("Rough-Plank", "Rough Plank", ["HS_RoughPlank"], ["HS_CarveRoughPlank"]),
-        ("Leather-Hinge", "Leather Hinge", ["HS_LeatherHinge"], []),
         ("Wooden-Door-Pull", "Wooden Door Pull", ["HS_WoodenHandle"], []),
-        ("Leather-Rain-Collector", "Leather Rain Collector", [], ["entity:HS_RainCollector_Leather"]),
-    ]),
-    ("Tools", [
-        ("Bone-Shears", "Bone Shears", ["HS_BoneShears"], []),
-        ("Sharpened-Bone-Comb", "Sharpened Bone Comb", ["HS_BoneShearingCombHead", "HS_BoneShearingComb"], []),
-        ("Stone-Hoe", "Stone Hoe", ["HS_StoneHoe"], []),
         ("Wooden-Lever", "Wooden Lever", ["HS_WoodenLever"], []),
+        ("Wooden-Gambrel", "Wooden Gambrel", ["HS_WoodenGambrel"], []),
         ("Wooden-Glass-Jacks", "Wooden Glass Jacks", ["HS_WoodenJacks"], []),
         ("Reinforced-Wooden-Tongs", "Reinforced Wooden Tongs", ["HS_ReinforcedWoodenTongs"], []),
-        ("Stone-Mace-Head", "Stone Mace Head (no metal tools)", [], ["HS_MakeStoneMaceHead"]),
-    ]),
-    ("Crafting materials", [
-        ("Hide-Glue", "Hide Glue", ["HS_HideGlue"], []),
-        ("Tallow-Treated-Twine", "Tallow-Treated Twine", ["HS_TreatedTwine"], []),
-        ("Fishing-Net", "Fishing Net (treated twine)", [], ["HS_MakeFishingNetTwine"]),
+        ("Tallow-Sealed-Lid", "Tallow-Sealed Wooden Lid", ["HS_SealedLid"], []),
+        ("Bone-Shears", "Bone Shears", ["HS_BoneShears"], []),
         ("Bone-Buckle", "Bone Buckle", ["HS_BoneBuckle"], []),
-        ("Wooden-Gambrel", "Wooden Gambrel", ["HS_WoodenGambrel"], []),
-        ("Wire", "Wire (draw plate)", [], ["HS_DrawWire"]),
     ]),
-    ("Kitchen and water", [
+    ("Carpentry", [
+        ("Rough-Plank", "Rough Plank", ["HS_RoughPlank"], ["HS_CarveRoughPlank"]),
+        ("Leather-Hinge", "Leather Hinge", ["HS_LeatherHinge"], []),
+    ]),
+    ("Assembly", [
+        ("Sharpened-Bone-Comb", "Sharpened Bone Comb", ["HS_BoneShearingCombHead", "HS_BoneShearingComb"], []),
+    ]),
+    ("Knapping", [
+        ("Stone-Hoe", "Stone Hoe", ["HS_StoneHoe"], []),
+    ]),
+    ("Pottery", [
         ("Clay-Cooking-Pot", "Clay Cooking Pot", ["HS_ClayCookingPotUnfired", "HS_ClayCookingPot", "HS_ClayPotSoup", "HS_ClayPotStew"], ["HS_ServeClayPot"]),
         ("Clay-Frying-Pan", "Clay Frying Pan", ["HS_ClayFryingPanUnfired", "HS_ClayFryingPan", "HS_ClayPanFriedVegetables"], []),
         ("Clay-Baking-Tray", "Clay Baking Tray and Cookies", ["HS_ClayBakingTrayUnfired", "HS_ClayBakingTray", "HS_ClayCookiesChocolateDough",
                                                              "HS_ClayCookieChocolateChipDough", "HS_ClayCookiesOatmealDough",
                                                              "HS_ClayCookiesSugarDough", "HS_ClayCookiesShortbreadDough"], []),
-        ("Tallow-Sealed-Lid", "Tallow-Sealed Wooden Lid", ["HS_SealedLid"], []),
+        ("Clay-Oil-Lamp", "Clay Oil Lamp", ["HS_ClayOilLampUnfired", "HS_ClayOilLamp", "HS_ClayOilLampLit"], []),
+    ]),
+    ("Cooking", [
+        ("Animal-Fat", "Animal Fat", ["HS_AnimalFat"], []),
+        ("Tallow", "Tallow", ["HS_Tallow"], []),
+        ("Hide-Glue", "Hide Glue", ["HS_HideGlue"], []),
         ("Jar-of-Vegetables-in-Fat", "Jar of Vegetables in Fat", ["HS_ConfitJar", "HS_ConfitJar_Open"], []),
+    ]),
+    ("Fire", [
+        ("Improvised-Torch", "Improvised Torch", ["HS_TallowTorch", "HS_TallowTorchLit"], []),
+        ("Tallow-Candle", "Tallow Candle", ["HS_TallowCandle", "HS_TallowCandleLit"], []),
+    ]),
+    ("Tailoring", [
+        ("Tallow-Treated-Twine", "Tallow-Treated Twine", ["HS_TreatedTwine"], []),
         ("Leather-Canteen", "Leather Canteen", ["HS_LeatherCanteen"], []),
+    ]),
+    ("Building menu", [
+        ("Leather-Rain-Collector", "Leather Rain Collector", [], ["entity:HS_RainCollector_Leather"]),
+    ]),
+    ("New recipes for existing items", [
+        ("Stone-Mace-Head", "Stone Mace Head (no metal tools)", [], ["HS_MakeStoneMaceHead"]),
+        ("Fishing-Net", "Fishing Net (treated twine)", [], ["HS_MakeFishingNetTwine"]),
+        ("Wire", "Wire (draw plate)", [], ["HS_DrawWire"]),
     ]),
 ]
 
