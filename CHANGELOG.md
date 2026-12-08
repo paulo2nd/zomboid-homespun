@@ -7,6 +7,7 @@ All notable changes to Homespun: Pre-Industrial Survival.
 ### Changes
 - The stone hoe now gives Knapping XP instead of Carving XP, matching the Knapping 3 it requires.
 - Boiling hide glue now requires Cooking 2 and gives a little Cooking XP.
+- The stone mace head now needs a stone maul, club hammer or sledgehammer. Regular hammers and hammer stones no longer work.
 
 ## v0.4.1
 

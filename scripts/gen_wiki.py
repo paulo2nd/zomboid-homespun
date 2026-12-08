@@ -396,7 +396,7 @@ NOTES = {
     "Wooden-Glass-Jacks": "Green-wood tongs for glassblowing. They count as pliers but burn up fast.",
     "Reinforced-Wooden-Tongs": "Crude tongs for the forge that last a few crafts instead of breaking on the first. They still wear out "
                                "far faster than iron tongs, and don't work where iron tongs are required.",
-    "Stone-Mace-Head": "The base game's Stone Mace Head, with a new recipe that needs no metal tools: a stone maul or any hammer, "
+    "Stone-Mace-Head": "The base game's Stone Mace Head, with a new recipe that needs no metal tools: a stone maul or a heavy hammer (club hammer or sledgehammer), "
                        "and a crude chisel. Same skill as the base recipe, but slower, and the head comes out with **30% less condition**. "
                        "Assemble the mace with the game's own recipe.",
     "Hide-Glue": "Glue boiled from leather scraps or bones. It repairs the same items as store-bought glue, but each repair uses more.",
