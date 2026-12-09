@@ -2,6 +2,11 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.4.3
+
+### Fixes
+- Making a stone mace head on a multiplayer server now uses up the flat stone and wears the tools again. The head still comes out 30% more worn.
+
 ## v0.4.2
 
 ### Changes

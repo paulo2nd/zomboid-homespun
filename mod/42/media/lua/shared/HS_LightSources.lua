@@ -69,7 +69,7 @@ function ISDropWorldItemAction:complete()
 end
 
 -- Tocha e lamparina acesas so existem na mao. Uma receita que equipa o item aceso na mao (EquipSecondary) tira dali
--- o que estava antes sem apagar: acender a lamparina com a tocha deixava a tocha acesa solta no inventario.
+-- o que estava nela sem apagar (ex.: acender a lamparina com a tocha solta a tocha acesa no inventario).
 -- Depois de cada receita, apaga as que ficaram fora da mao, menos o item que a propria receita acabou de criar
 -- (o equipar da saida pode vir depois).
 local HAND_ONLY = { "Homespun.HS_TallowTorchLit", "Homespun.HS_ClayOilLampLit" }
