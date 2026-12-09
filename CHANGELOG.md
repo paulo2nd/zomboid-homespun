@@ -2,6 +2,11 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.4.4
+
+### Changes
+- Tooltips and sandbox texts now compare with the vanilla candle and glue instead of "store" or "store-bought".
+
 ## v0.4.3
 
 ### Changes
