@@ -50,11 +50,13 @@ end
 local function applyAll(when)
     local r
 
-    -- cavilhas por galho e tempo para entalhar (base 150)
-    r = recipe("HS_MakeWoodenPeg")
-    if r then
-        reload(r, "outputs", "item " .. opt("PegsPerBranch", 3) .. " Homespun.HS_WoodenPeg,")
-        setProp(r, "time = " .. math.floor(150 * opt("PegCarveTime", 1.0) + 0.5) .. ",")
+    -- cavilhas por galho (tabua da 3x) e tempo para entalhar (base 150 do galho, 250 da tabua)
+    for _, p in ipairs({ { "HS_MakeWoodenPeg", 1, 150 }, { "HS_MakeWoodenPegsFromPlank", 3, 250 } }) do
+        r = recipe(p[1])
+        if r then
+            reload(r, "outputs", "item " .. opt("PegsPerBranch", 3) * p[2] .. " Homespun.HS_WoodenPeg,")
+            setProp(r, "time = " .. math.floor(p[3] * opt("PegCarveTime", 1.0) + 0.5) .. ",")
+        end
     end
 
     -- gorduras por sebo

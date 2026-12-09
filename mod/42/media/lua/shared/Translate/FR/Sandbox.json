@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Chevilles : niveau de menuiserie maximal",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Les chevilles en bois remplacent les clous seulement dans les recettes jusqu'à ce niveau de menuiserie. 3 = constructions simples de niveau 1. Les clous fonctionnent toujours.",
     "Sandbox_Homespun_PegsPerBranch": "Chevilles par branche",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Nombre de chevilles en bois qu'une branche donne.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Nombre de chevilles en bois qu'une branche donne. Une planche en donne trois fois plus.",
     "Sandbox_Homespun_PegCarveTime": "Temps de taille des chevilles",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Multiplicateur du temps pour tailler des chevilles en bois.",
     "Sandbox_Homespun_DoorPartsLvl1": "Charnière en cuir et poignée en bois : niveau 1",

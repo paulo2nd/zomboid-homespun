@@ -276,6 +276,7 @@ for m in re.finditer(r"option Homespun\.(\w+)\s*\{(.*?)\}", read(os.path.join(ME
 # opcoes de sandbox que mexem em cada receita (HS_Sandbox.lua / HS_NailRecipes.lua / OnAddToMenu)
 RECIPE_SANDBOX = {
     "HS_MakeWoodenPeg": ["PegsPerBranch", "PegCarveTime"],
+    "HS_MakeWoodenPegsFromPlank": ["PegsPerBranch", "PegCarveTime"],
     "HS_RenderTallow": ["FatPerTallow"],
     "HS_SplitLogWedge": ["PlanksPerLog"],
     "HS_CarveWoodenWedge": ["WedgeCarvingLevel"],

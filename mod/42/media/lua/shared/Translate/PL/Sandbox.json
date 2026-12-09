@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Kołki: maks. poziom stolarstwa",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Drewniane kołki zastępują gwoździe tylko w przepisach do tego poziomu stolarstwa. 3 = proste konstrukcje poziomu 1. Gwoździe zawsze działają.",
     "Sandbox_Homespun_PegsPerBranch": "Kołki z gałęzi",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Ile drewnianych kołków daje jedna gałąź.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Ile drewnianych kołków daje jedna gałąź. Deska daje trzy razy więcej.",
     "Sandbox_Homespun_PegCarveTime": "Czas rzeźbienia kołków",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Mnożnik czasu rzeźbienia drewnianych kołków.",
     "Sandbox_Homespun_DoorPartsLvl1": "Skórzany zawias i drewniany uchwyt: poziom 1",

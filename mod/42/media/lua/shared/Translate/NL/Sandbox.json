@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Houten pennen: max. timmerniveau",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Houten pennen vervangen spijkers alleen in recepten tot dit timmerniveau. 3 = eenvoudige bouwwerken van niveau 1. Spijkers werken altijd.",
     "Sandbox_Homespun_PegsPerBranch": "Pennen per tak",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hoeveel houten pennen één tak oplevert.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hoeveel houten pennen één tak oplevert. Een plank levert drie keer zoveel op.",
     "Sandbox_Homespun_PegCarveTime": "Snijtijd van pennen",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Vermenigvuldiger van de tijd om houten pennen te snijden.",
     "Sandbox_Homespun_DoorPartsLvl1": "Leren scharnier en houten greep: niveau 1",

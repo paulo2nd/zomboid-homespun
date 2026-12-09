@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Trædyvler: maks. tømrerniveau",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Trædyvler erstatter søm kun i opskrifter op til dette tømrerniveau. 3 = simple bygninger på niveau 1. Søm virker altid.",
     "Sandbox_Homespun_PegsPerBranch": "Dyvler pr. gren",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hvor mange trædyvler én gren giver.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hvor mange trædyvler én gren giver. En planke giver tre gange så mange.",
     "Sandbox_Homespun_PegCarveTime": "Tid til at snitte dyvler",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Faktor for tiden til at snitte trædyvler.",
     "Sandbox_Homespun_DoorPartsLvl1": "Læderhængsel og træhåndtag: niveau 1",

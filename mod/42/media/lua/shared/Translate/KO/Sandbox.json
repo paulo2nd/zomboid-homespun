@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "나무 못: 최대 목공 레벨",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "나무 못은 이 목공 레벨까지의 레시피에서만 못을 대신한다. 3 = 1레벨 간단한 건축물. 못은 항상 사용 가능.",
     "Sandbox_Homespun_PegsPerBranch": "가지당 나무 못",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "가지 하나로 만드는 나무 못의 개수.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "가지 하나로 만드는 나무 못의 개수. 판자 하나는 그 3배를 만듭니다.",
     "Sandbox_Homespun_PegCarveTime": "나무 못 깎는 시간",
     "Sandbox_Homespun_PegCarveTime_tooltip": "나무 못을 깎는 시간의 배율.",
     "Sandbox_Homespun_DoorPartsLvl1": "가죽 경첩과 나무 손잡이: 1레벨",

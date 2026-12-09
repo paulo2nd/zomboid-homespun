@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "木钉：最高木工等级",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "木钉只在不超过此木工等级的配方中代替钉子。3 = 1级简单建筑。钉子始终可用。",
     "Sandbox_Homespun_PegsPerBranch": "每根树枝的木钉数",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "一根树枝能做出多少个木钉。",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "一根树枝能做出多少个木钉。一块木板可做出三倍数量。",
     "Sandbox_Homespun_PegCarveTime": "雕刻木钉时间",
     "Sandbox_Homespun_PegCarveTime_tooltip": "雕刻木钉所需时间的倍率。",
     "Sandbox_Homespun_DoorPartsLvl1": "皮革铰链和木把手：1级",

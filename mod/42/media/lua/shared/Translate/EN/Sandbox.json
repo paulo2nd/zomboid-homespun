@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Pegs: max Carpentry level",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Wooden pegs replace nails only in recipes up to this Carpentry level. 3 = simple level 1 builds. Nails always work.",
     "Sandbox_Homespun_PegsPerBranch": "Pegs per branch",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "How many wooden pegs one branch gives.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "How many wooden pegs one branch gives. A plank gives 3 times as many.",
     "Sandbox_Homespun_PegCarveTime": "Peg carving time",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Multiplier on the time to carve wooden pegs.",
     "Sandbox_Homespun_DoorPartsLvl1": "Leather hinge and wooden pull: level 1",

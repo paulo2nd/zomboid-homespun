@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "木釘：大工レベルの上限",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "木釘はこの大工レベルまでのレシピでのみ釘の代わりになる。3 = レベル1の簡単な建築。釘はいつでも使える。",
     "Sandbox_Homespun_PegsPerBranch": "枝1本あたりの木釘",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "枝1本から作れる木釘の数。",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "枝1本から作れる木釘の数。板1枚からはその3倍。",
     "Sandbox_Homespun_PegCarveTime": "木釘を彫る時間",
     "Sandbox_Homespun_PegCarveTime_tooltip": "木釘を彫る時間の倍率。",
     "Sandbox_Homespun_DoorPartsLvl1": "革の蝶番と木の取っ手：レベル1",

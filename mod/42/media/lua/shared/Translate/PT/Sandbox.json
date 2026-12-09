@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Cavilha: nível máximo de Carpintaria",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "A cavilha substitui o prego só em receitas até este nível de Carpintaria. 3 = construções simples de nível 1. O prego sempre vale.",
     "Sandbox_Homespun_PegsPerBranch": "Cavilhas por galho",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Quantas cavilhas um galho rende.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Quantas cavilhas um galho rende. Uma tábua rende o triplo.",
     "Sandbox_Homespun_PegCarveTime": "Tempo para entalhar cavilhas",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Multiplicador do tempo para entalhar cavilhas.",
     "Sandbox_Homespun_DoorPartsLvl1": "Dobradiça de couro e puxador: nível 1",

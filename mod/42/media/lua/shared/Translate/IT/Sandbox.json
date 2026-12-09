@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Tasselli: livello massimo di falegnameria",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "I tasselli di legno sostituiscono i chiodi solo nelle ricette fino a questo livello di falegnameria. 3 = costruzioni semplici di livello 1. I chiodi funzionano sempre.",
     "Sandbox_Homespun_PegsPerBranch": "Tasselli per ramo",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Quanti tasselli di legno dà un ramo.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Quanti tasselli di legno dà un ramo. Un'asse ne dà il triplo.",
     "Sandbox_Homespun_PegCarveTime": "Tempo di intaglio dei tasselli",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Moltiplicatore del tempo per intagliare tasselli di legno.",
     "Sandbox_Homespun_DoorPartsLvl1": "Cerniera di cuoio e maniglia di legno: livello 1",

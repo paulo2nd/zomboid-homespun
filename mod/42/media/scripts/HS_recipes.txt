@@ -19,6 +19,26 @@ module Homespun
         }
     }
 
+    /* Da tabua sai 3x o que sai de um galho, como CarveSmallHandlesFromPlank (12) e Carve4SmallHandles (4) na vanilla. */
+    craftRecipe HS_MakeWoodenPegsFromPlank
+    {
+        time = 250,
+        Tags = AnySurfaceCraft,
+        xpAward = Carving:5,
+        SkillRequired = Carving:1,
+        timedAction = SharpenStakeWood,
+        category = Carving,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.Plank] flags[Prop2],
+        }
+        outputs
+        {
+            item 9 Homespun.HS_WoodenPeg,
+        }
+    }
+
     /* ---- Fogo ---- */
 
     /* Recipiente que vai ao fogo, de lata para cima; a tag base:cookable aceitava copo de vidro, garrafa etc. */
@@ -179,6 +199,8 @@ module Homespun
     {
         timedAction = CraftWeapon1H,
         time = 80,
+        SkillRequired = Tailoring:1,
+        xpAward = Tailoring:10,
         Tags = AnySurfaceCraft,
         category = Carpentry,
         inputs
@@ -196,15 +218,15 @@ module Homespun
     craftRecipe HS_CarveWoodenHandle
     {
         time = 100,
-        SkillRequired = Carving:1,
+        SkillRequired = Carving:2,
         Tags = AnySurfaceCraft,
         timedAction = SharpenStakeWood,
-        xpAward = Carving:5,
+        xpAward = Carving:20,
         category = Carving,
         inputs
         {
             item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
-            item 1 [Base.TreeBranch2;Base.WoodenStick2] flags[Prop2],
+            item 1 [Base.LargeBranch] flags[Prop2],
         }
         outputs
         {
@@ -375,15 +397,15 @@ module Homespun
     craftRecipe HS_CarveSealedLid
     {
         time = 120,
-        SkillRequired = Carving:1,
+        SkillRequired = Carving:3,
         Tags = AnySurfaceCraft,
         timedAction = SharpenStakeWood,
-        xpAward = Carving:5,
+        xpAward = Carving:30,
         category = Carving,
         inputs
         {
             item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
-            item 1 [Base.TreeBranch2;Base.WoodenStick2] flags[Prop2],
+            item 1 [Base.Plank] flags[Prop2],
             item 1 [Homespun.HS_Tallow;Base.Lard] flags[ItemCount],
         }
         outputs
@@ -931,14 +953,14 @@ module Homespun
         }
     }
 
-    /* Tenaz reforcada: Entalhe 2, mais cara que a rustica vanilla (galho + amarracao, sem pericia). */
+    /* Tenaz reforcada: Entalhe 4, mais cara que a rustica vanilla (galho + amarracao, sem pericia). */
     craftRecipe HS_MakeReinforcedWoodenTongs
     {
         time = 250,
-        SkillRequired = Carving:2,
+        SkillRequired = Carving:4,
         Tags = AnySurfaceCraft,
         timedAction = SharpenStakeWood,
-        xpAward = Carving:15,
+        xpAward = Carving:40,
         category = Carving,
         inputs
         {

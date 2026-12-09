@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Нагелі: макс. рівень теслярства",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Дерев'яні нагелі замінюють цвяхи лише в рецептах до цього рівня теслярства. 3 = прості споруди 1 рівня. Цвяхи підходять завжди.",
     "Sandbox_Homespun_PegsPerBranch": "Нагелів з гілки",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Скільки дерев'яних нагелів дає одна гілка.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Скільки дерев'яних нагелів дає одна гілка. Дошка дає втричі більше.",
     "Sandbox_Homespun_PegCarveTime": "Час вирізання нагелів",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Множник часу на вирізання дерев'яних нагелів.",
     "Sandbox_Homespun_DoorPartsLvl1": "Шкіряна завіса й дерев'яна ручка: 1 рівень",

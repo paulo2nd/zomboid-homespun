@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Kavelalar: azami marangozluk seviyesi",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Ahşap kavelalar çivinin yerini yalnızca bu marangozluk seviyesine kadarki tariflerde alır. 3 = 1. seviye basit yapılar. Çiviler her zaman çalışır.",
     "Sandbox_Homespun_PegsPerBranch": "Dal başına kavela",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Bir daldan kaç ahşap kavela çıkar.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Bir daldan kaç ahşap kavela çıkar. Bir tahta üç katını verir.",
     "Sandbox_Homespun_PegCarveTime": "Kavela oyma süresi",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Ahşap kavela oyma süresinin çarpanı.",
     "Sandbox_Homespun_DoorPartsLvl1": "Deri menteşe ve ahşap kulp: 1. seviye",

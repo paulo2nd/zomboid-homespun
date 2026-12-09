@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Clavilles: nivell màxim de fusteria",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Les clavilles de fusta substitueixen els claus només en receptes fins a aquest nivell de fusteria. 3 = construccions senzilles de nivell 1. Els claus sempre serveixen.",
     "Sandbox_Homespun_PegsPerBranch": "Clavilles per branca",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Quantes clavilles de fusta dona una branca.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Quantes clavilles de fusta dona una branca. Un tauló en dona el triple.",
     "Sandbox_Homespun_PegCarveTime": "Temps de tallar clavilles",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Multiplicador del temps per tallar clavilles de fusta.",
     "Sandbox_Homespun_DoorPartsLvl1": "Frontissa de cuir i tirador de fusta: nivell 1",

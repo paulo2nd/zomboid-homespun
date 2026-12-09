@@ -4,6 +4,13 @@ All notable changes to Homespun: Pre-Industrial Survival.
 
 ## v0.4.3
 
+### Changes
+- Wooden pegs can now be carved from a plank: 9 pegs, 3 times what a branch gives (follows the pegs per branch sandbox option).
+- The tallow-sealed wooden lid is now carved from a plank and needs Carving 3 (30 Carving XP).
+- The wooden door pull is now carved from a large branch and needs Carving 2 (20 Carving XP).
+- Reinforced wooden tongs now need Carving 4 (40 Carving XP).
+- The leather hinge now needs Tailoring 1 and gives 10 Tailoring XP.
+
 ### Fixes
 - Making a stone mace head on a multiplayer server now uses up the flat stone and wears the tools again. The head still comes out 30% more worn.
 

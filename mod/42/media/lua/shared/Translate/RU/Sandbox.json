@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Нагели: макс. уровень плотничества",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Деревянные нагели заменяют гвозди только в рецептах до этого уровня плотничества. 3 = простые постройки 1 уровня. Гвозди подходят всегда.",
     "Sandbox_Homespun_PegsPerBranch": "Нагелей с ветки",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Сколько деревянных нагелей даёт одна ветка.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Сколько деревянных нагелей даёт одна ветка. Доска даёт втрое больше.",
     "Sandbox_Homespun_PegCarveTime": "Время вырезания нагелей",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Множитель времени на вырезание деревянных нагелей.",
     "Sandbox_Homespun_DoorPartsLvl1": "Кожаная петля и деревянная ручка: 1 уровень",

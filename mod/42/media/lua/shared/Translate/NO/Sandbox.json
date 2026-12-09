@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Treplugger: maks. snekkernivå",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Treplugger erstatter spiker bare i oppskrifter opp til dette snekkernivået. 3 = enkle bygg på nivå 1. Spiker fungerer alltid.",
     "Sandbox_Homespun_PegsPerBranch": "Plugger per grein",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hvor mange treplugger én grein gir.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hvor mange treplugger én grein gir. En planke gir tre ganger så mange.",
     "Sandbox_Homespun_PegCarveTime": "Tid for å spikke plugger",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Faktor for tiden det tar å spikke treplugger.",
     "Sandbox_Homespun_DoorPartsLvl1": "Lærhengsel og trehåndtak: nivå 1",

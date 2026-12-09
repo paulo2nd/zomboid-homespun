@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Puutapit: puusepäntyön enimmäistaso",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Puutapit korvaavat naulat vain resepteissä tähän puusepäntyön tasoon asti. 3 = tason 1 yksinkertaiset rakennelmat. Naulat toimivat aina.",
     "Sandbox_Homespun_PegsPerBranch": "Tappeja oksaa kohden",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Montako puutappia yhdestä oksasta saa.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Montako puutappia yhdestä oksasta saa. Lauta antaa kolminkertaisen määrän.",
     "Sandbox_Homespun_PegCarveTime": "Tappien veistoaika",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Puutappien veistoajan kerroin.",
     "Sandbox_Homespun_DoorPartsLvl1": "Nahkasarana ja puukahva: taso 1",

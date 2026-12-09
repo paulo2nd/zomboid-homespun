@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Cuie de lemn: nivel maxim de tâmplărie",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Cuiele de lemn înlocuiesc cuiele de metal doar în rețetele până la acest nivel de tâmplărie. 3 = construcții simple de nivel 1. Cuiele de metal funcționează mereu.",
     "Sandbox_Homespun_PegsPerBranch": "Cuie de lemn pe creangă",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Câte cuie de lemn dă o creangă.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Câte cuie de lemn dă o creangă. O scândură dă de trei ori mai multe.",
     "Sandbox_Homespun_PegCarveTime": "Timp de cioplire a cuielor",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Multiplicator al timpului de cioplire a cuielor de lemn.",
     "Sandbox_Homespun_DoorPartsLvl1": "Balama de piele și mâner de lemn: nivel 1",

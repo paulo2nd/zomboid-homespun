@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Holzdübel: maximale Tischlerei-Stufe",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Holzdübel ersetzen Nägel nur in Rezepten bis zu dieser Tischlerei-Stufe. 3 = einfache Bauten der Stufe 1. Nägel funktionieren immer.",
     "Sandbox_Homespun_PegsPerBranch": "Holzdübel pro Ast",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Wie viele Holzdübel ein Ast ergibt.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Wie viele Holzdübel ein Ast ergibt. Ein Brett ergibt dreimal so viele.",
     "Sandbox_Homespun_PegCarveTime": "Schnitzzeit für Holzdübel",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Multiplikator für die Zeit zum Schnitzen von Holzdübeln.",
     "Sandbox_Homespun_DoorPartsLvl1": "Lederscharnier und Holzgriff: Stufe 1",

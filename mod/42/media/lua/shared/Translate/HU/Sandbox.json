@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Faszegek: max. ácsszint",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "A faszegek csak eddig az ácsszintig helyettesítik a szöget a receptekben. 3 = egyszerű 1. szintű építmények. A szög mindig használható.",
     "Sandbox_Homespun_PegsPerBranch": "Faszeg áganként",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hány faszeget ad egy ág.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Hány faszeget ad egy ág. Egy deszka háromszor annyit ad.",
     "Sandbox_Homespun_PegCarveTime": "Faszegfaragási idő",
     "Sandbox_Homespun_PegCarveTime_tooltip": "A faszegek faragási idejének szorzója.",
     "Sandbox_Homespun_DoorPartsLvl1": "Bőrzsanér és fa fogantyú: 1. szint",

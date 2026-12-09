@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Clavijas: nivel máximo de carpintería",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Las clavijas de madera sustituyen a los clavos solo en recetas hasta este nivel de carpintería. 3 = construcciones sencillas de nivel 1. Los clavos siempre sirven.",
     "Sandbox_Homespun_PegsPerBranch": "Clavijas por rama",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Cuántas clavijas de madera da una rama.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Cuántas clavijas de madera da una rama. Una tabla da el triple.",
     "Sandbox_Homespun_PegCarveTime": "Tiempo de tallado de clavijas",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Multiplicador del tiempo para tallar clavijas de madera.",
     "Sandbox_Homespun_DoorPartsLvl1": "Bisagra de cuero y tirador de madera: nivel 1",

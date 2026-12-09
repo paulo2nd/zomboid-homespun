@@ -3,7 +3,7 @@
     "Sandbox_Homespun_PegMaxWoodwork": "Pasak kayu: level pertukangan maksimum",
     "Sandbox_Homespun_PegMaxWoodwork_tooltip": "Pasak kayu menggantikan paku hanya di resep sampai level pertukangan ini. 3 = bangunan sederhana level 1. Paku selalu bisa dipakai.",
     "Sandbox_Homespun_PegsPerBranch": "Pasak per dahan",
-    "Sandbox_Homespun_PegsPerBranch_tooltip": "Berapa pasak kayu yang dihasilkan satu dahan.",
+    "Sandbox_Homespun_PegsPerBranch_tooltip": "Berapa pasak kayu yang dihasilkan satu dahan. Satu papan menghasilkan tiga kali lipat.",
     "Sandbox_Homespun_PegCarveTime": "Waktu mengukir pasak",
     "Sandbox_Homespun_PegCarveTime_tooltip": "Pengali waktu untuk mengukir pasak kayu.",
     "Sandbox_Homespun_DoorPartsLvl1": "Engsel kulit dan gagang kayu: level 1",
