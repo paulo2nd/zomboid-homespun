@@ -818,21 +818,28 @@ def main():
     files["Vanilla-Recipes-Accepting-Homespun-Items"] = subs_page()
     files["Sandbox-Options"] = sandbox_page()
     files["How-To-Read-Recipes"] = T("howto")
-    side = ["**[%s](Home)**" % T("home"), ""]
+    side = [T("side_lang"), "", "**[%s](Home)**" % T("home"), ""]
     for sec, pages in PAGES:
         side += ["**%s**" % L["sections"][sec], ""] + ["- [%s](%s)" % (page_title(s), s) for s, i, e in pages] + [""]
     side += ["**%s**" % T("h_more"), "", T("side_more"), ""]
     files["_Sidebar"] = "\n".join(side)
     files["_Footer"] = T("footer", version=version, workshop=WORKSHOP, repo=REPO) + "\n"
-    # links internos e nomes de arquivo levam o sufixo do idioma (vazio no EN); _Sidebar e _Footer sao nomes fixos do GitHub
+    # links internos e nomes de arquivo levam o sufixo do idioma (vazio no EN).
+    # _Sidebar e _Footer valem para a wiki inteira (o GitHub so aceita um de cada), entao so o EN os escreve.
     suffix = L["slug_suffix"]
     slugs = {k for k in files if not k.startswith("_")}
 
     def relink(m):
         return "](%s%s%s)" % (m.group(1), suffix, m.group(2) or "") if m.group(1) in slugs else m.group(0)
     for name, text in files.items():
-        text = re.sub(r"\]\(([\w-]+)(#[^)]*)?\)", relink, text) if suffix else text
-        with open(os.path.join(out, (name if name.startswith("_") else name + suffix) + ".md"), "w", encoding="utf-8") as f:
+        if name.startswith("_"):
+            if suffix:
+                continue
+        else:
+            text = re.sub(r"\]\(([\w-]+)(#[^)]*)?\)", relink, text) if suffix else text
+            # link para a mesma pagina no outro idioma; entra depois do relink porque aponta para fora deste idioma
+            text = T("page_lang", slug=name) + "\n\n" + text
+        with open(os.path.join(out, name + suffix + ".md"), "w", encoding="utf-8") as f:
             f.write(text)
     print("%d paginas em %s (versao %s)" % (len(files), out, version))
 
