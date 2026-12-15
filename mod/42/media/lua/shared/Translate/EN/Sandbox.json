@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Fat per tallow",
     "Sandbox_Homespun_FatPerTallow_tooltip": "How much animal fat it takes to render one tallow.",
     "Sandbox_Homespun_TorchDuration": "Improvised torch duration",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplier on how long the improvised torch burns. Even at the maximum it burns faster than the vanilla candle.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplier on how long the improvised torch burns. Even at the maximum it burns for less time than the hurricane lantern.",
     "Sandbox_Homespun_PlanksPerLog": "Rough planks per log",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "How many rough planks splitting a log with wedges gives (a metal saw gives 3 planks).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Carving level for wedges",

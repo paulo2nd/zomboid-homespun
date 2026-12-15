@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Greix per sèu",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Quant greix animal cal per fondre un sèu.",
     "Sandbox_Homespun_TorchDuration": "Durada de la torxa improvisada",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplicador del temps que crema la torxa improvisada. Fins i tot al màxim es consumeix abans que l'espelma vanilla.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplicador del temps que crema la torxa improvisada. Fins i tot al màxim dura menys que el fanal d'oli.",
     "Sandbox_Homespun_PlanksPerLog": "Taulons toscos per tronc",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Quants taulons toscos dona partir un tronc amb falques (una serra de metall en dona 3).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Nivell de talla per a falques",

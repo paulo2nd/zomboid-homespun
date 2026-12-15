@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Rasvaa talia kohden",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Paljonko eläinrasvaa tarvitaan yhden talin sulattamiseen.",
     "Sandbox_Homespun_TorchDuration": "Improvisoidun soihdun paloaika",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Improvisoidun soihdun paloajan kerroin. Enimmilläänkin se palaa nopeammin loppuun kuin vanilla-kynttilä.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Improvisoidun soihdun paloajan kerroin. Enimmilläänkin se palaa lyhyemmän ajan kuin lyhty.",
     "Sandbox_Homespun_PlanksPerLog": "Karkeita lautoja tukkia kohden",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Montako karkeaa lautaa tukin halkaisu kiiloilla antaa (metallisaha antaa 3 lautaa).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Veistotaso kiiloille",

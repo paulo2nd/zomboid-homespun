@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Grasso per sego",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Quanto grasso animale serve per sciogliere un sego.",
     "Sandbox_Homespun_TorchDuration": "Durata della torcia improvvisata",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Moltiplicatore della durata della torcia improvvisata. Anche al massimo si consuma prima della candela vanilla.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Moltiplicatore della durata della torcia improvvisata. Anche al massimo dura meno della lanterna antivento.",
     "Sandbox_Homespun_PlanksPerLog": "Assi grezze per tronco",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Quante assi grezze si ottengono spaccando un tronco con i cunei (una sega di metallo dà 3 assi).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Livello di intaglio per i cunei",

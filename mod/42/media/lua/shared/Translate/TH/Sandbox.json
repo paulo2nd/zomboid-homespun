@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "ไขมันต่อไขสัตว์",
     "Sandbox_Homespun_FatPerTallow_tooltip": "ต้องใช้ไขมันสัตว์เท่าไรในการเคี่ยวไขสัตว์หนึ่งก้อน",
     "Sandbox_Homespun_TorchDuration": "ระยะเวลาคบเพลิงชั่วคราว",
-    "Sandbox_Homespun_TorchDuration_tooltip": "ตัวคูณเวลาที่คบเพลิงชั่วคราวลุกไหม้ แม้ที่ค่าสูงสุดก็ยังหมดเร็วกว่าเทียนของเกมต้นฉบับ (vanilla)",
+    "Sandbox_Homespun_TorchDuration_tooltip": "ตัวคูณเวลาที่คบเพลิงชั่วคราวลุกไหม้ แม้ที่ค่าสูงสุดก็ยังลุกไหม้ได้สั้นกว่าตะเกียงพายุ",
     "Sandbox_Homespun_PlanksPerLog": "แผ่นไม้หยาบต่อท่อนซุง",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "ผ่าท่อนซุงด้วยลิ่มได้แผ่นไม้หยาบกี่แผ่น (เลื่อยโลหะได้ 3 แผ่น)",
     "Sandbox_Homespun_WedgeCarvingLevel": "ระดับการแกะสลักสำหรับลิ่ม",

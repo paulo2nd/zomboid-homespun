@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Vet per talg",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Hoeveel dierlijk vet nodig is om één talg uit te smelten.",
     "Sandbox_Homespun_TorchDuration": "Brandduur geïmproviseerde fakkel",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Vermenigvuldiger van de brandduur van de geïmproviseerde fakkel. Zelfs op het maximum brandt hij sneller op dan de vanilla-kaars.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Vermenigvuldiger van de brandduur van de geïmproviseerde fakkel. Zelfs op het maximum brandt hij korter dan de stormlantaarn.",
     "Sandbox_Homespun_PlanksPerLog": "Ruwe planken per stam",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Hoeveel ruwe planken het splijten van een stam met wiggen oplevert (een metalen zaag geeft 3 planken).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Snijniveau voor wiggen",

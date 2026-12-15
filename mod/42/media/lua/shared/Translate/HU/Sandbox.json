@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Zsír faggyúnként",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Mennyi állati zsír kell egy faggyú kiolvasztásához.",
     "Sandbox_Homespun_TorchDuration": "Rögtönzött fáklya égési ideje",
-    "Sandbox_Homespun_TorchDuration_tooltip": "A rögtönzött fáklya égési idejének szorzója. Még a maximumon is gyorsabban ég el, mint a vanilla gyertya.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "A rögtönzött fáklya égési idejének szorzója. Még a maximumon is rövidebb ideig ég, mint a viharlámpás.",
     "Sandbox_Homespun_PlanksPerLog": "Durva deszka rönkönként",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Hány durva deszkát ad egy rönk ékekkel hasítása (a fémfűrész 3 deszkát ad).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Faragási szint az ékekhez",

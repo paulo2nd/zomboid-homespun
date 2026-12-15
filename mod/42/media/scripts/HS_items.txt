@@ -56,7 +56,7 @@ module Homespun
         Weight = 0.4,
         Icon = HS_TallowTorch,
         Tooltip = Tooltip_HS_TallowTorch,
-        UseDelta = 0.006,
+        UseDelta = 0.04,
         cantBeConsolided = true,
         UseWhileEquipped = false,
         primaryAnimMask = HoldingUmbrellaRight,
@@ -67,7 +67,7 @@ module Homespun
         DoubleClickRecipe = HS_LightTallowTorch,
     }
 
-    /* Tocha acesa. Mais fraca que isqueiro/lampiao: gasta o dobro da vela (UseDelta). Luz entre a vela (5 / 1.2) e o lampiao (15 / 1.5).
+    /* Tocha acesa. Na mao gasta 1 uso a cada 10 min de jogo: UseDelta 0.04 = 25 usos, ~4h (lampiao 0.007 = ~23h40). Luz entre a vela (5 / 1.2) e o lampiao (15 / 1.5).
        Nao recarrega: quando a carga acaba ela some e e preciso fazer outra.
        startfire = vale nos 26 fornos sem sobrescrever nada. litlantern = o jogo apaga ao tirar da mao
        (ISInventoryPaneContextMenu.unequipItem / troca de arma -> ISHurricaneLanternExtinguish -> ReplaceOnExtinguish).
@@ -84,7 +84,7 @@ module Homespun
         LightDistance = 11,
         LightStrength = 1.4,
         TorchCone = false,
-        UseDelta = 0.006,
+        UseDelta = 0.04,
         cantBeConsolided = true,
         primaryAnimMask = HoldingUmbrellaRight,
         secondaryAnimMask = HoldingUmbrellaLeft,
@@ -811,8 +811,8 @@ module Homespun
        acaba e recarrega. Portatil como o lampiao (base:unlitlantern / base:litlantern: apaga ao sair da mao,
        ao ser guardada ou largada, HS_LightSources.lua). Nao fica acesa no inventario como a vela: seria melhor que o
        lampiao de metal, que precisa da mao.
-       Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5. Carga longa (UseDelta 0.005; lampiao 0.007), mas cada recarga
-       custa 2 sebos.
+       Mais fraca que o lampiao: luz 9 / 1.2 contra 15 / 1.5. Carga menor: UseDelta 0.0125 = 80 usos, ~13h20 na mao
+       (lampiao 0.007 = ~23h40), e cada recarga custa 2 sebos.
        Acesa tem base:startfire: acende fogueira, forno e o resto, como a tocha. A receita de acender a
        lamparina usa lista fixa sem ela mesma, pelo mesmo motivo da tocha (HS_recipes.txt).
        Modelos e icones proprios (art/blender/make_models.py). */
@@ -834,7 +834,7 @@ module Homespun
         Icon = HS_ClayOilLamp,
         Tooltip = Tooltip_HS_ClayOilLamp,
         DisappearOnUse = false,
-        UseDelta = 0.005,
+        UseDelta = 0.0125,
         cantBeConsolided = true,
         UseWhileEquipped = false,
         primaryAnimMask = HoldingUmbrellaRight,
@@ -857,7 +857,7 @@ module Homespun
         LightDistance = 9,
         LightStrength = 1.2,
         TorchCone = false,
-        UseDelta = 0.005,
+        UseDelta = 0.0125,
         cantBeConsolided = true,
         primaryAnimMask = HoldingUmbrellaRight,
         secondaryAnimMask = HoldingUmbrellaLeft,

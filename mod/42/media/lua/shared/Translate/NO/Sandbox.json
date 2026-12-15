@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Fett per talg",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Hvor mye dyrefett som trengs for å smelte én talg.",
     "Sandbox_Homespun_TorchDuration": "Brenntid for improvisert fakkel",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Faktor for brenntiden til den improviserte fakkelen. Selv på maksimum brenner den raskere ut enn vanilla-lyset.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Faktor for brenntiden til den improviserte fakkelen. Selv på maksimum brenner den kortere enn stormlykta.",
     "Sandbox_Homespun_PlanksPerLog": "Grove planker per stokk",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Hvor mange grove planker kløyving av en stokk med kiler gir (en metallsag gir 3 planker).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Spikkenivå for kiler",

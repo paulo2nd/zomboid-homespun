@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Gordura por sebo",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Quantas gorduras são precisas para derreter um sebo.",
     "Sandbox_Homespun_TorchDuration": "Duração da tocha improvisada",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplicador do tempo de queima da tocha. Mesmo no máximo ela gasta mais rápido que a vela vanilla.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplicador do tempo de queima da tocha. Mesmo no máximo arde menos tempo que a lanterna de emergência.",
     "Sandbox_Homespun_PlanksPerLog": "Pranchas brutas por tora",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Quantas pranchas brutas rachar uma tora com cunhas rende (a serra de metal dá 3 tábuas).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Entalhe para cunhas",

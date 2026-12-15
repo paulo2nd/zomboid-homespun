@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Tłuszcz na łój",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Ile tłuszczu zwierzęcego trzeba, by wytopić jeden łój.",
     "Sandbox_Homespun_TorchDuration": "Czas palenia prowizorycznej pochodni",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Mnożnik czasu palenia prowizorycznej pochodni. Nawet na maksimum spala się szybciej niż świeca vanilla.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Mnożnik czasu palenia prowizorycznej pochodni. Nawet na maksimum pali się krócej niż lampa naftowa.",
     "Sandbox_Homespun_PlanksPerLog": "Surowe deski z kłody",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Ile surowych desek daje rozłupanie kłody klinami (metalowa piła daje 3 deski).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Poziom rzeźbienia dla klinów",

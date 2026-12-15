@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "每份牛脂所需脂肪",
     "Sandbox_Homespun_FatPerTallow_tooltip": "熬制一份牛脂需要多少动物脂肪。",
     "Sandbox_Homespun_TorchDuration": "简易火把持续时间",
-    "Sandbox_Homespun_TorchDuration_tooltip": "简易火把燃烧时间的倍率。即使在最大值，也比原版蜡烛燃烧得快。",
+    "Sandbox_Homespun_TorchDuration_tooltip": "简易火把燃烧时间的倍率。即使在最大值，也比防风提灯燃烧的时间短。",
     "Sandbox_Homespun_PlanksPerLog": "每根原木的粗木板",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "用木楔劈开一根原木得到多少块粗木板（金属锯可得3块木板）。",
     "Sandbox_Homespun_WedgeCarvingLevel": "木楔所需雕刻等级",

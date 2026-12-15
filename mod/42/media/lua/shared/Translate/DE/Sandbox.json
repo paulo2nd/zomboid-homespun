@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Fett pro Talg",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Wie viel Tierfett für einen Talg nötig ist.",
     "Sandbox_Homespun_TorchDuration": "Brenndauer der improvisierten Fackel",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplikator für die Brenndauer der improvisierten Fackel. Selbst beim Maximum brennt sie schneller ab als die Vanilla-Kerze.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplikator für die Brenndauer der improvisierten Fackel. Selbst beim Maximum brennt sie kürzer als die Sturmlampe.",
     "Sandbox_Homespun_PlanksPerLog": "Grobe Bretter pro Stamm",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Wie viele grobe Bretter das Spalten eines Stamms mit Keilen ergibt (eine Metallsäge ergibt 3 Bretter).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Schnitzstufe für Keile",

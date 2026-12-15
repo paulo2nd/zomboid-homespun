@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Жира на сало",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Сколько животного жира нужно, чтобы перетопить одно сало.",
     "Sandbox_Homespun_TorchDuration": "Время горения самодельного факела",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Множитель времени горения самодельного факела. Даже на максимуме он сгорает быстрее ванильной свечи.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Множитель времени горения самодельного факела. Даже на максимуме он горит меньше, чем керосиновая лампа.",
     "Sandbox_Homespun_PlanksPerLog": "Грубых досок с бревна",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Сколько грубых досок даёт раскалывание бревна клиньями (металлическая пила даёт 3 доски).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Уровень резьбы для клиньев",

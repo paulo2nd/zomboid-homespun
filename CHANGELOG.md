@@ -6,6 +6,10 @@ All notable changes to Homespun: Pre-Industrial Survival.
 
 ### Changes
 - Tooltips and sandbox texts now compare with the vanilla candle and glue instead of "store" or "store-bought".
+- The improvised torch now burns for about 4 hours instead of about 27, and the clay oil lamp for about 13 hours per refill instead of about 33. Both used to last longer than the hurricane lantern (about 23 hours). The duration sandbox options still apply on top of this.
+
+### Fixes
+- A lit torch or clay oil lamp no longer stays lit in the inventory when another action takes it out of your hand, such as equipping a shovel to dig a grave. It now goes out, as it does when you unequip it.
 
 ## v0.4.3
 

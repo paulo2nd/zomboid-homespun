@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "獣脂1つあたりの脂肪",
     "Sandbox_Homespun_FatPerTallow_tooltip": "獣脂1つを溶かすのに必要な動物の脂肪の数。",
     "Sandbox_Homespun_TorchDuration": "即席たいまつの燃焼時間",
-    "Sandbox_Homespun_TorchDuration_tooltip": "即席たいまつの燃焼時間の倍率。最大でもバニラのろうそくより早く燃え尽きる。",
+    "Sandbox_Homespun_TorchDuration_tooltip": "即席たいまつの燃焼時間の倍率。最大でもハリケーンランタンより燃焼時間が短い。",
     "Sandbox_Homespun_PlanksPerLog": "丸太1本あたりの粗い板",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "くさびで丸太を割ったときの粗い板の数（金属ののこぎりなら板3枚）。",
     "Sandbox_Homespun_WedgeCarvingLevel": "くさびに必要な彫刻レベル",

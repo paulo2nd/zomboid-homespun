@@ -6,6 +6,9 @@
 require "TimedActions/ISTransferAction"
 require "TimedActions/ISDropWorldItemAction"
 require "Entity/TimedActions/ISHandcraftAction"
+require "TimedActions/ISEquipWeaponAction"
+require "TimedActions/ISUnequipAction"
+require "TimedActions/ISEquipHeavyItem"
 
 local UNLIT = {
     ["Homespun.HS_TallowTorchLit"] = "Homespun.HS_TallowTorch",
@@ -105,3 +108,33 @@ function ISHandcraftAction:performRecipe()
     end)
     if not ok then print("[Homespun] extinguishLoose: ERRO " .. tostring(err)) end
 end
+
+-- Acoes que trocam o que esta na mao (equipar outra ferramenta, como a pa ao cavar uma cova, desequipar, pegar
+-- item pesado) tiram a tocha ou a lamparina da mao sem passar pelo apagar do menu de contexto.
+local function extinguishAfter(class)
+    local original = class.complete
+    class.complete = function(self)
+        local result = original(self)
+        if self.character then extinguishLoose(self.character, {}) end
+        return result
+    end
+end
+extinguishAfter(ISEquipWeaponAction)
+extinguishAfter(ISUnequipAction)
+extinguishAfter(ISEquipHeavyItem)
+
+-- Rede de seguranca para outros caminhos que tiram o item da mao: a cada minuto de jogo, no servidor
+-- (ou no jogo solo), apaga a tocha e a lamparina acesas que estejam no inventario fora da mao.
+local function sweepPlayers()
+    if isClient() then return end
+    if isServer() then
+        local players = getOnlinePlayers()
+        for i = 0, players:size() - 1 do extinguishLoose(players:get(i), {}) end
+    else
+        for i = 0, getNumActivePlayers() - 1 do
+            local player = getSpecificPlayer(i)
+            if player and not player:isDead() then extinguishLoose(player, {}) end
+        end
+    end
+end
+Events.EveryOneMinute.Add(sweepPlayers)

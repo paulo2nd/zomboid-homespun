@@ -15,7 +15,7 @@
     "Sandbox_Homespun_FatPerTallow": "Grasa por sebo",
     "Sandbox_Homespun_FatPerTallow_tooltip": "Cuánta grasa animal hace falta para derretir un sebo.",
     "Sandbox_Homespun_TorchDuration": "Duración de la antorcha improvisada",
-    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplicador de cuánto arde la antorcha improvisada. Incluso al máximo se consume antes que la vela vanilla.",
+    "Sandbox_Homespun_TorchDuration_tooltip": "Multiplicador de cuánto arde la antorcha improvisada. Incluso al máximo dura menos que la linterna de gas.",
     "Sandbox_Homespun_PlanksPerLog": "Tablones toscos por tronco",
     "Sandbox_Homespun_PlanksPerLog_tooltip": "Cuántos tablones toscos da partir un tronco con cuñas (una sierra de metal da 3 tablones).",
     "Sandbox_Homespun_WedgeCarvingLevel": "Nivel de tallado para cuñas",

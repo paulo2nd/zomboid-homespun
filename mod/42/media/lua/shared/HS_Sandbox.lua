@@ -94,16 +94,16 @@ local function applyAll(when)
         if r then setProp(r, "NeedToBeLearn = " .. learn .. ",") end
     end
 
-    -- duracao da tocha: base 0.006 por uso; 1,9x ainda gasta mais que a vela do jogo (0.003)
-    local delta = 0.006 / opt("TorchDuration", 1.0)
+    -- duracao da tocha: base 0.04 por uso (25 usos de 10 min, ~4h); 1,9x da ~7h50, menos que o lampiao (~23h40)
+    local delta = 0.04 / opt("TorchDuration", 1.0)
     for _, id in ipairs({ "Homespun.HS_TallowTorch", "Homespun.HS_TallowTorchLit" }) do
         local item = getScriptManager():getItem(id)
         if item then item:setUseDelta(delta) end
     end
 
-    -- duracao da lamparina de barro: base 0.005 por uso (2 sebos por recarga). No maximo (1,4x) cada sebo
-    -- rende menos que uma recarga do lampiao (0.007).
-    delta = 0.005 / opt("LampDuration", 1.0)
+    -- duracao da lamparina de barro: base 0.0125 por uso (80 usos de 10 min, ~13h20 por recarga de 2 sebos).
+    -- No maximo (1,4x) da ~18h30, menos que uma recarga do lampiao (~23h40).
+    delta = 0.0125 / opt("LampDuration", 1.0)
     for _, id in ipairs({ "Homespun.HS_ClayOilLamp", "Homespun.HS_ClayOilLampLit" }) do
         local item = getScriptManager():getItem(id)
         if item then item:setUseDelta(delta) end
