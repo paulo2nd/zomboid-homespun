@@ -77,7 +77,52 @@ end
 -- (o equipar da saida pode vir depois).
 local HAND_ONLY = { "Homespun.HS_TallowTorchLit", "Homespun.HS_ClayOilLampLit" }
 
+-- Carga no fim. A tocha e a vela somem, como a vela vanilla. A lamparina vira a apagada vazia e continua na mesma
+-- mao, pronta para recarregar. O motor ja tira itens drenaveis zerados sozinho, mas a tocha acesa chegou a ficar
+-- no inventario com carga zero, sem poder apagar nem largar.
+local BURN_AWAY = { "Homespun.HS_TallowTorchLit", "Homespun.HS_TallowTorch", "Homespun.HS_TallowCandleLit", "Homespun.HS_TallowCandle" }
+
+local function burnOut(character)
+    local inv = character:getInventory()
+    local handsChanged = false
+    for _, fullType in ipairs(BURN_AWAY) do
+        local items = inv:getItemsFromFullType(fullType)
+        for i = items:size() - 1, 0, -1 do
+            local item = items:get(i)
+            if item:getCurrentUses() <= 0 then
+                if character:isEquipped(item) then
+                    character:removeFromHands(item)
+                    handsChanged = true
+                end
+                inv:Remove(item)
+                sendRemoveItemFromContainer(inv, item)
+            end
+        end
+    end
+    local lamps = inv:getItemsFromFullType("Homespun.HS_ClayOilLampLit")
+    for i = lamps:size() - 1, 0, -1 do
+        local lit = lamps:get(i)
+        if lit:getCurrentUses() <= 0 then
+            local unlit = unlitCopy(lit, "Homespun.HS_ClayOilLamp")
+            inv:AddItem(unlit)
+            sendAddItemToContainer(inv, unlit)
+            if character:getPrimaryHandItem() == lit then
+                character:setPrimaryHandItem(unlit)
+                handsChanged = true
+            end
+            if character:getSecondaryHandItem() == lit then
+                character:setSecondaryHandItem(unlit)
+                handsChanged = true
+            end
+            inv:Remove(lit)
+            sendRemoveItemFromContainer(inv, lit)
+        end
+    end
+    if handsChanged and isServer() then sendEquip(character) end
+end
+
 local function extinguishLoose(character, created)
+    burnOut(character)
     local inv = character:getInventory()
     for _, fullType in ipairs(HAND_ONLY) do
         local items = inv:getItemsFromFullType(fullType)
@@ -124,7 +169,8 @@ extinguishAfter(ISUnequipAction)
 extinguishAfter(ISEquipHeavyItem)
 
 -- Rede de seguranca para outros caminhos que tiram o item da mao: a cada minuto de jogo, no servidor
--- (ou no jogo solo), apaga a tocha e a lamparina acesas que estejam no inventario fora da mao.
+-- (ou no jogo solo), apaga a tocha e a lamparina acesas que estejam no inventario fora da mao e trata as que
+-- ficaram sem carga.
 local function sweepPlayers()
     if isClient() then return end
     if isServer() then

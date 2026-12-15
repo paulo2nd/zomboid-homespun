@@ -2,6 +2,12 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.4.5
+
+### Fixes
+- A torch that burns out no longer stays lit in your hand with no charge, impossible to put out or drop. It now burns away, like the vanilla candle. The same goes for the tallow candle.
+- A clay oil lamp that runs out of fuel now goes out and stays in your hand, empty and ready to refill.
+
 ## v0.4.4
 
 ### Changes
