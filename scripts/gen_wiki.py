@@ -187,10 +187,11 @@ EVOLVED = {k: top_fields(v) for k, v in blocks(strip_comments(read(os.path.join(
 
 # revistas que ensinam receitas do mod
 MAGAZINES = {}
-for _k, _v in blocks(strip_comments(read(os.path.join(SCRIPTS, "HS_override_items.txt"))), "item").items():
-    for rid in top_fields(_v).get("LearnedRecipes", "").split(";"):
-        if rid.startswith("HS_"):
-            MAGAZINES.setdefault(rid, []).append("Base." + _k)
+_over = read(os.path.join(MEDIA, "lua", "shared", "HS_ItemOverrides.lua"))
+_learned = re.search(r"local LEARNED = \{(.*?)\n\}", _over, re.S).group(1)
+for _mag, _ids in re.findall(r'\["(Base\.\w+)"\] = \{(.*?)\}', _learned, re.S):
+    for rid in re.findall(r'"(HS_\w+)"', _ids):
+        MAGAZINES.setdefault(rid, []).append(_mag)
 
 # receitas e construcoes vanilla que aceitam itens do Homespun (HS_NailRecipes.lua, gerado por gen_pegs.py)
 VANILLA_SUBS = []  # (tipo, id, nivel carpintaria, qtd, item vanilla, item HS, regra)
@@ -299,6 +300,7 @@ PAGES = [
         ("Stone-Mace-Head", [], ["HS_MakeStoneMaceHead"]),
         ("Fishing-Net", [], ["HS_MakeFishingNetTwine"]),
         ("Wire", [], ["HS_DrawWire"]),
+        ("Rake-Head", [], ["HS_ForgeRakeHead"]),
     ]),
 ]
 

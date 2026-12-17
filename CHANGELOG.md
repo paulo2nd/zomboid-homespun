@@ -2,6 +2,14 @@
 
 All notable changes to Homespun: Pre-Industrial Survival.
 
+## v0.5.0
+
+### New
+- Rake head (Blacksmithing 8): forged at the advanced forge with the same steel block and tools as the vanilla garden fork head, but 8 charcoal instead of 6 and 50% more time. The base game has no way to forge one. Learned at Blacksmithing 10, like the fork head, or by researching a rake or a rake head. Put it on a long stick with the vanilla recipe to make a rake.
+
+### Changes
+- Homespun no longer replaces the vanilla magazines, cigarettes, cigars, pipes, rake and rake head with its own copies. It now only adds its recipes and the tallow candle to them, so changes the game makes to these items in future updates are kept.
+
 ## v0.4.5
 
 ### Fixes

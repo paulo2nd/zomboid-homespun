@@ -20,7 +20,8 @@
     "Leather-Rain-Collector": "Leather Rain Collector",
     "Stone-Mace-Head": "Stone Mace Head (no metal tools)",
     "Fishing-Net": "Fishing Net (treated twine)",
-    "Wire": "Wire (draw plate)"
+    "Wire": "Wire (draw plate)",
+    "Rake-Head": "Rake Head (forge)"
   },
   "notes": {
     "Animal-Fat": "Raw fat you get when butchering an animal. It spoils like meat, so render it into [Tallow](Tallow) soon. The amount depends on the animal (based on how fatty its meat is in the base game); the game then scales it by the animal's size, the butchering yield and your skill.",
@@ -47,6 +48,7 @@
     "Bone-Buckle": "Carved bone buckle. Works like a buckle in every leather, belt and armor recipe that asks for one.",
     "Wooden-Gambrel": "A carved spreader pole tied with twine. Replaces the large hook in the butcher hook build.",
     "Wire": "In the base game the draw plate can be forged but nothing uses it, and wire only comes from loot. Without wire there is no large wooden bucket, and without the bucket no Forge. This recipe draws a quarter bar into a spool of wire at the primitive forge (one spool = 10 nails, the same as forging nails from that iron directly).",
+    "Rake-Head": "The base game has no recipe to forge a rake head, only the garden fork head. This one copies the vanilla garden fork head recipe at the advanced forge, like the vanilla pick axe head that also uses a pierced steel block. Same steel block and the same tools, but 8 charcoal instead of 6 and 50% more time, since the rake head is wider. Like the fork head, it needs Blacksmithing 8 and is learned automatically at Blacksmithing 10, or by researching a rake or a rake head. Put the head on a long stick with the vanilla assembly recipe to get a rake.",
     "Clay-Cooking-Pot": "Shape it on the pottery wheel, fire it in a kiln, then cook soups and stews in it over a fire. Holds 1 L. Fits 4 ingredients (the metal pot fits 6) and serves 2 bowls (the metal pot serves up to 4).",
     "Clay-Frying-Pan": "Shape it on the pottery wheel and fire it in a kiln. Holds a stir-fry of up to 3 ingredients (the metal pan holds 4). It is not a weapon.",
     "Clay-Baking-Tray": "Shape it on the pottery wheel and fire it in a kiln, then use it for the five cookie recipes. The cookie recipes are learned like the base ones (magazine or Cooking 7). Bake the tray, then take the cookies out.",
@@ -91,7 +93,9 @@
     "base:scissors": "scissors",
     "base:saw": "saw",
     "base:smallsaw": "small saw",
-    "base:crudesaw": "crude saw"
+    "base:crudesaw": "crude saw",
+    "base:ballpeenhammer": "ball-peen hammer",
+    "base:metalworkingpunch": "metalworking punch"
   },
   "item_tags": {
     "base:scissors": "Counts as **scissors** in every recipe that asks for them.",
@@ -111,7 +115,8 @@
     "AnySurfaceCraft": "Any surface (table, counter, crate...)",
     "PotteryWheel": "Pottery wheel",
     "KilnSmall": "Pottery kiln (small or large)",
-    "PrimitiveForge": "Primitive forge"
+    "PrimitiveForge": "Primitive forge",
+    "AdvancedForge": "Advanced forge"
   },
   "extra_tags": {
     "CanBeDoneFromFloor": "can also be done on the floor",

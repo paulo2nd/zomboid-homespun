@@ -953,6 +953,33 @@ module Homespun
         }
     }
 
+    /* Cabeca de ancinho: mesmo metal e ferramentas da forge_garden_fork_head vanilla, com 8 carvoes em vez de 6 e 50% mais
+       tempo, na forja avancada (como a Forge_Pick_Axe_Head, que tambem usa bloco de aco perfurado). Sai o Base.RakeHead
+       vanilla, que a receita vanilla de montagem ja transforma em ancinho. */
+    craftRecipe HS_ForgeRakeHead
+    {
+        time = 600,
+        SkillRequired = Blacksmith:8,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:45,
+        AutoLearnAll = Blacksmith:10,
+        Tags = AdvancedForge,
+        category = Tools,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.PiercedSteelBlock],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:metalworkingpunch] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.RakeHead,
+        }
+    }
+
     /* Tenaz reforcada: Entalhe 4, mais cara que a rustica vanilla (galho + amarracao, sem pericia). */
     craftRecipe HS_MakeReinforcedWoodenTongs
     {

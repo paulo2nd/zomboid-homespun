@@ -67,5 +67,5 @@ Pode copiar, modificar e redistribuir, inclusive em outros mods, **desde que dê
 - **Código** (`.lua`, `.py`, `.sh`, scripts `.txt` e traduções `.json` do mod): [MIT](LICENSE).
 - **Arte e textos** (modelos `.fbx`, texturas e ícones `.png`, tileset, imagens de `art/` e `workshop/`,
   descrição da Workshop): [CC BY 4.0](LICENSE-ART.md).
-- **Exceção:** trechos copiados dos scripts do jogo (as revistas em `HS_override_items.txt` e as linhas de
+- **Exceção:** trechos copiados dos scripts do jogo (a lista vanilla de fontes de fogo em `HS_ItemOverrides.lua` e as linhas de
   receita vanilla em `HS_NailRecipes.lua`) continuam da The Indie Stone e não entram nessas licenças.
